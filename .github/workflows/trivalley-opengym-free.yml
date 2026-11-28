@@ -300,18 +300,83 @@ jobs:
                   assert blob(expected) == prior[name], 'Diagnostic reference HTML must match prior source'
                   print('WIX_SHARED_HOST_HTML_DELTA', json.dumps({'path': name, **html_delta(expected, live_bytes[name])}, sort_keys=True), flush=True)
           print('WIX_SHARED_HOST_BLOB_DIAGNOSTIC', json.dumps({name: {'live': live[name], 'prior': prior[name], 'candidate': bundled[name]} for name in prior}, sort_keys=True), flush=True)
-          assert live == prior or live == bundled, 'STOP-SHIP: unknown or mixed hosted coaching source; no eligible guest upload'
+          # Wix documents one automatic site-script tag on uploaded static sites:
+          # https://dev.wix.com/docs/go-headless/self-managed-headless/site-scripts/load-site-scripts-on-a-self-managed-project
+          # Nov 28: independently queried the companion's sole public OAuth client ID.
+          # Exact documented tag SHA256 and BOTH reconstructed full served HTML blob
+          # hashes match two independent Nov 27 CI observations. No normalization,
+          # generic tag removal, arbitrary external host, or unknown hash is allowed.
+          TAG = b'<script id="wix-site-script" src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" data-client-id="d2516fa2-517a-4db0-a7c0-3df25bea8ea3" async></script>'
+          assert len(TAG) == 192 and hashlib.sha256(TAG).hexdigest() == 'fe29edb7450f3756bcb385ad5868b67c5fd71278c7f1920bf33bf69522d1e449'
+          def hosted_html(source):
+              assert source.count(b'</head>') == 1 and b'id="wix-site-script"' not in source
+              before, after = source.split(b'</head>', 1)
+              # Keep existing early CSP restrictive; never permit the injected script.
+              assert b'http-equiv="Content-Security-Policy"' in before and b"script-src 'self';" in before
+              return before + TAG + b'</head>' + after
+          def classify(live, prior, bundled, served_prior, served_bundled):
+              for state, mode, expected in [
+                  ('candidate_matches_host', 'raw', bundled),
+                  ('prior_host_candidate_not_deployed', 'raw', prior),
+                  ('candidate_matches_host', 'wix_documented_tag', served_bundled),
+                  ('prior_host_candidate_not_deployed', 'wix_documented_tag', served_prior),
+              ]:
+                  if live == expected:
+                      return state, mode
+              return None
+          s = b'<html><head><meta http-equiv="Content-Security-Policy" content="script-src \'self\';"></head><body>test</body></html>'
+          trans = hosted_html(s)
+          p = {'a': s, 'b': s, 'm': b'prior'}
+          c = {**p, 'm': b'candidate'}
+          sp = {**p, 'a': trans, 'b': trans}
+          sc = {**sp, 'm': b'candidate'}
+          assert classify(p,p,c,sp,sc) == ('prior_host_candidate_not_deployed','raw')
+          assert classify(c,p,c,sp,sc) == ('candidate_matches_host','raw')
+          assert classify(sp,p,c,sp,sc) == ('prior_host_candidate_not_deployed','wix_documented_tag')
+          assert classify(sc,p,c,sp,sc) == ('candidate_matches_host','wix_documented_tag')
+          for bad in [{**sp,'a':trans.replace(b'd2516fa2',b'd2516fa3')},
+                      {**sp,'a':trans+b' '}, {**sp,'a':s}, {**sp,'m':b'unknown'},
+                      {**sp,'a':trans.replace(b"script-src 'self';",b"script-src *;")},
+                      {**sp,'a':trans.replace(b'test',b'evil')}, {'a':trans,'m':b'prior'},
+                      {**sp,'a':trans.replace(TAG,TAG+TAG)}]:
+              assert classify(bad,p,c,sp,sc) is None
+          for bad in [s.replace(b'</head>',b'</head></head>'),s.replace(b"script-src 'self';",b"script-src *;"),trans]:
+              try:
+                  hosted_html(bad)
+              except AssertionError:
+                  pass
+              else:
+                  raise AssertionError('unsafe source accepted')
+          print('WIX_DOCUMENTED_HOST_TAG_FIXTURES_PASS 15', flush=True)
+          served_prior, served_bundled = dict(prior), dict(bundled)
+          exact_html = {}
+          for name in prior:
+              if name.endswith('.html'):
+                  expected = (Path('upstream/frontend/dist') / name).read_bytes()
+                  assert blob(expected) == prior[name] == bundled[name], 'HTML source pin changed; review required'
+                  exact_html[name] = hosted_html(expected)
+                  served_prior[name] = served_bundled[name] = blob(exact_html[name])
+          assert served_prior['coach-login.html'] == 'b49a6d5f20db922c2b492b076a22aaf94607ec0b'
+          assert served_prior['coach-client.html'] == '4911c442e0a265d06fa70ef014bf453c5131af2a'
+          classification = classify(live, prior, bundled, served_prior, served_bundled)
+          assert classification is not None, 'STOP-SHIP: unknown or mixed hosted coaching source; no eligible guest upload'
+          state, hosting_mode = classification
+          if hosting_mode == 'wix_documented_tag':
+              assert all(live_bytes[name] == expected for name,expected in exact_html.items()), 'STOP-SHIP: raw HTML does not match exact reconstruction'
+          print('WIX_SHARED_HOST_EXACT_CLASSIFICATION', state, hosting_mode, flush=True)
           manifest = json.loads(read('tv-release.json'))
           assert manifest.get('product') == 'TriValley FIT'
           assert manifest.get('storage') == 'browser-local; no client cloud sync'
           assert manifest.get('backend') == 'disabled'
           assert manifest.get('version') and manifest.get('sourceCommit')
-          state = 'candidate_matches_host' if live == bundled else 'prior_host_candidate_not_deployed'
           receipt = {
               'state': state,
               'guestVersion': manifest['version'],
               'guestSourceCommit': manifest['sourceCommit'],
               'coachCandidateCommit': '12a5a865f9f23a2dd66523d155f1d2819f6d741a',
+              'hostingMode': hosting_mode,
+              'expectedServedPriorBlobs': served_prior,
+              'expectedServedCandidateBlobs': served_bundled,
               'liveCoachBlobs': live,
               'bundledCoachBlobs': bundled,
               'uploadAuthorized': False,
