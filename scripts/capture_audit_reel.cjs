@@ -20,7 +20,7 @@ const dir=path.join(repo,'output','evidence-'+path.basename(taskPath,'.json'));f
  try{
   const context=await browser.newContext({...devices['iPhone 14'],viewport:{width:540,height:960},deviceScaleFactor:1,ignoreHTTPSErrors:tls,recordVideo:{dir,size:{width:540,height:960}}});
   const page=await context.newPage();
-  await page.goto('https://www.trivalley.fit/?utm_source=trivalley_qa',{waitUntil:'domcontentloaded',timeout:45000});
+  await page.goto('https://www.trivalley.fit/?utm_source=trivalley_qa&tv_qa_capture='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
   const button=page.locator('#tv-coaching-hero .primary');await button.waitFor();
   if(await button.getAttribute('href')!=='/coaching#tv-coaching-application')throw new Error('Live application route changed');
   await button.click();
@@ -34,9 +34,9 @@ const dir=path.join(repo,'output','evidence-'+path.basename(taskPath,'.json'));f
   await page.waitForTimeout(1600);
   await page.evaluate(()=>{const h=document.getElementById('tv-coaching-application');h.scrollIntoView({block:'start'});h.focus({preventScroll:true});});
   await page.waitForTimeout(300);
-  const evidence=await page.evaluate(()=>{const h=document.getElementById('tv-coaching-application'),f=document.forms[0],field=f.querySelector('input:not([type="hidden"])');return{url:location.href,focusedId:document.activeElement.id,formFields:f.elements.length,headingTop:h.getBoundingClientRect().top,firstFieldTop:field.getBoundingClientRect().top,viewportHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};});
+  const evidence=await page.evaluate(()=>{const h=document.getElementById('tv-coaching-application'),f=document.getElementById('form-7cd5eadd-6db0-4e9f-9200-ab0e38475a88'),field=[...f.querySelectorAll('input:not([type="hidden"])')].find(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'});return{url:location.href,focusedId:document.activeElement.id,formFields:f.elements.length,headingTop:h.getBoundingClientRect().top,firstFieldTop:field?.getBoundingClientRect().top,headingBelongsToForm:f.contains(h),viewportHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};});
   if(evidence.formFields!==8||evidence.documentWidth>evidence.viewportWidth+2)throw new Error('Capture acceptance failed');
-  if(evidence.headingTop< -1||evidence.headingTop>=evidence.viewportHeight||evidence.firstFieldTop>=evidence.viewportHeight)throw new Error('Application is not visibly framed');
+  if(evidence.headingTop< -1||evidence.headingTop>=evidence.viewportHeight||evidence.firstFieldTop>=evidence.viewportHeight)throw new Error('Application is not visibly framed: '+JSON.stringify(evidence));
   await page.waitForTimeout(2400);
   await page.evaluate(()=>window.scrollBy({top:180,behavior:'smooth'}));
   await page.waitForTimeout(3400);
