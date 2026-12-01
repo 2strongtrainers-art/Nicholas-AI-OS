@@ -1,5 +1,8 @@
 # Producer and review
 
+## Creative Council
+For new substantial video or premium creative work, follow the [Creative Council standard](creative-council.md) before production and at final-file review. Use the existing Chief/Council, existing renderer and independent reviewer; do not create a second agent runtime or publish automatically.
+
 ## Interview and content package
 
 Use the guest or topic, intended audience, format, and publication goal. Make a reasonable assumption for a missing low-stakes input and label it. Verify public roles and factual claims from primary material when available. Build an angle and short interview arc, a private prep guide with follow-ups, and a guest-safe outline ready to review. Track open claims separately. Do not contact the guest during prep.
