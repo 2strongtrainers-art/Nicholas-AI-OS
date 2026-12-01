@@ -6,6 +6,15 @@ on:
       - 'jobs/**/*.json'
       - '!jobs/openmontage/**'
       - 'scripts/render_video.py'
+      - 'scripts/render_evidence_reel.py'
+      - 'scripts/capture_audit_reel.cjs'
+      - '.github/workflows/render-video.yml'
+  pull_request:
+    paths:
+      - 'scripts/render_video.py'
+      - 'scripts/render_evidence_reel.py'
+      - 'scripts/capture_audit_reel.cjs'
+      - 'tests/test_evidence_reel.py'
       - '.github/workflows/render-video.yml'
   workflow_dispatch:
     inputs:
@@ -15,8 +24,19 @@ on:
         default: 'jobs/demo-plugin-github-proof.json'
 
 jobs:
-  render:
+  test:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core python3-pil python3-numpy
+      - run: /usr/bin/python3 -m unittest discover -s tests -p test_evidence_reel.py -v
+  render:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
 
@@ -42,11 +62,13 @@ jobs:
 
       - name: Select job file
         id: job
+        env:
+          REQUESTED_JOB_PATH: ${{ inputs.job_path }}
         shell: bash
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            JOB_PATH='${{ inputs.job_path }}'
+            JOB_PATH="$REQUESTED_JOB_PATH"
           else
             JOB_PATH=$(git show --pretty='' --name-only "$GITHUB_SHA" \
               | grep '^jobs/.*\.json$' \
@@ -59,13 +81,28 @@ jobs:
             exit 0
           fi
           test -f "$JOB_PATH"
+          [[ "$JOB_PATH" =~ ^jobs/[a-zA-Z0-9_./-]+\.json$ ]]
+          MODE=$(python3 -c 'import json,pathlib,sys; p=pathlib.Path(sys.argv[1]).resolve(); p.relative_to(pathlib.Path("jobs").resolve()); m=json.load(open(p)).get("visual_mode", "proof"); assert m in ("proof", "evidence_reel_v1"); print(m)' "$JOB_PATH")
           echo "path=$JOB_PATH" >> "$GITHUB_OUTPUT"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "skip=false" >> "$GITHUB_OUTPUT"
           echo "Selected $JOB_PATH"
 
+      - name: Install the evidence-production dependencies
+        if: steps.job.outputs.skip != 'true' && steps.job.outputs.mode == 'evidence_reel_v1'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil python3-numpy
+          npm ci --prefix tests/trivalley-site --ignore-scripts
+          node tests/trivalley-site/node_modules/playwright/cli.js install --with-deps chromium
+
+      - name: Capture the allowlisted public application journey
+        if: steps.job.outputs.skip != 'true' && steps.job.outputs.mode == 'evidence_reel_v1'
+        run: node scripts/capture_audit_reel.cjs "${{ steps.job.outputs.path }}"
+
       - name: Render vertical MP4
         if: steps.job.outputs.skip != 'true'
-        run: python3 scripts/render_video.py "${{ steps.job.outputs.path }}"
+        run: /usr/bin/python3 scripts/render_video.py "${{ steps.job.outputs.path }}"
 
       - name: Upload rendered video and QA manifest
         if: steps.job.outputs.skip != 'true'
@@ -75,5 +112,8 @@ jobs:
           path: |
             output/*.mp4
             output/*.manifest.json
+            output/*_Cover.png
+            output/*.srt
           if-no-files-found: error
           retention-days: 14
+

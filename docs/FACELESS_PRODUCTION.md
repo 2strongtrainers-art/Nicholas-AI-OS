@@ -1,0 +1,39 @@
+# Faceless evidence production
+
+This is an optional production mode in the existing `render-video.yml` / `render_video.py` route. It does not create a second renderer service, social scheduler, voice identity or content studio. Existing proof jobs keep their original behavior. The staged Content Studio work in PR #188 is not merged by this change.
+
+## Run
+
+1. Author one public-safe job JSON under `jobs/`, using the reviewed `evidence_reel_v1` example.
+2. A push triggers the existing renderer. The evidence mode installs the locked Playwright dependency, records only the allowlisted public TriValley application path, then composes the film.
+3. The artifact contains the 1080x1920 H.264/AAC MP4, cover PNG, timed on-screen-text SRT and media manifest. It is retained for 14 days. Copy a verified final file to the owner's durable private delivery destination before that retention expires.
+4. Verify the run, actual artifact, full decode, visual frames and audio measurements. Review the actual MP4 before publishing.
+
+The local development route uses `CAPTURE_NODE_MODULES` for an installed Playwright and optional process-scoped proxy configuration. CI uses the locked existing website-test package and normal TLS verification. Never enable the local proxy certificate workaround in production.
+
+## What changed
+
+- Six paced scenes with motion, a measured file-size comparison and a genuine public-site screen recording.
+- Consistent charcoal/gold design, mobile text budget, one clear closing action and a cover from the same composition.
+- Original synthesized music and transition cues. This preset is text-led and has **no narration**; it does not claim to use August Nick.
+- Full output decoding, stream/dimension/duration checks, source and file-hash receipts.
+- No generative-media API call or social publication in this mode. GitHub compute usage remains subject to the account's actual allowance.
+
+The scope is a faceless proof/explainer format, not a replacement for bespoke 3D animation or live action. Professional editorial, illustration and sound judgment still matter. The artifact's `qa: passed` reports deterministic media checks; it is not a claim of creative excellence or physical-device playback.
+
+## Inputs and boundaries
+
+`automatic_publish` and `allow_paid_media` must both be false. Unsupported capture targets, output traversal, impossible byte savings and oversized on-screen copy are rejected. The recorder clicks only the existing application navigation link, observes focus and scrolls a blank form. It does not enter or submit client information, alter a cart or start an AI conversation.
+
+The pilot's 2,286,308→84,831-byte comparison comes from the dated website repair in PR #215. It measures image data, not rankings, sales or total page-load improvement. New episodes need their own evidence and claims. Do not re-label this historical case as a fresh result.
+
+Publishing requires the intended professional Instagram account and an authorized publishing connection. No account is registered, connected, or posted to by the renderer. The current repository cost/outbound controls stay in force.
+
+## Professional process references
+
+- Kurzgesagt: https://kurzgesagt.org/what-we-do?visit=videos — researched claims, repeated script editing, scene design, animation and tailored sound.
+- Ordinary Folk: https://www.ordinaryfolk.co/process — message, design, animation and audio as coordinated stages.
+- Cleo Abram's reported Adobe use: https://blog.adobe.com/en/publish/2025/09/30/now-available-adobe-premiere-iphone-brings-pro-quality-video-editing-creators — a creator's first-party account, published by the vendor.
+- Google ABCD playbook: https://www.thinkwithgoogle.com/_qs/documents/15987/ABCDs_PDFPlaybook_April2022_Final.pdf — attention, branding, connection and direction. YouTube ad guidance, not a guaranteed Instagram outcome.
+
+These sources support the production method. They do not endorse this project, certify its quality or establish those creators' prices.

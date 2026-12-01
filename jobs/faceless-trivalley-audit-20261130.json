@@ -1,0 +1,58 @@
+{
+  "workflow_id": "ai-with-nick-faceless-audit-v1",
+  "request": "Create the first owner-private faceless production example from verified TriValley.fit repairs.",
+  "created_at": "2026-12-01T02:34:05.714313+00:00",
+  "visual_mode": "evidence_reel_v1",
+  "automatic_publish": false,
+  "allow_paid_media": false,
+  "brand": "AI WITH NICK",
+  "case_label": "TRIVALLEY.FIT / NOV 30, 2026",
+  "output_filename": "AI_With_Nick_Faceless_Audit_v1.mp4",
+  "capture": {
+    "target": "trivalley-local-application"
+  },
+  "evidence": {
+    "before_image_bytes": 2286308,
+    "after_image_bytes": 84831,
+    "source_url": "https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/215",
+    "claim_limit": "Image-byte reduction only; not a page-speed, ranking or conversion uplift."
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Looks good. Works well?",
+      "body": "Three checks worth making before a redesign.",
+      "seconds": 3.5
+    },
+    {
+      "kind": "weight",
+      "headline": "Small image. Heavy download.",
+      "body": "Same portrait. A smaller file.",
+      "seconds": 6.5
+    },
+    {
+      "kind": "screen",
+      "headline": "Make the next step clear.",
+      "body": "Actual application on TriValley.fit.",
+      "seconds": 8
+    },
+    {
+      "kind": "labels",
+      "headline": "Buttons need clear names.",
+      "body": "Make visible text and accessible names agree.",
+      "seconds": 5
+    },
+    {
+      "kind": "recap",
+      "headline": "Check. Fix. Verify.",
+      "body": "Image weight. Control names. The next step.",
+      "seconds": 4.5
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this before your next redesign.",
+      "body": "AI With Nick / practical systems, real evidence.",
+      "seconds": 4.5
+    }
+  ]
+}
