@@ -14,6 +14,9 @@ TriValley.fit's operating workflow for owner briefings, plan-based decisions, an
 | “Run my revenue pilot.” | Verify one offer, identify eligible warm inquiries, prepare drafts, and report attributed cash separately from leads. |
 | “Audit this workflow across these recent runs.” | Numbered changes with before/after copy and regression examples. |
 
+## Creative Council — production quality
+Use the [Creative Council V2 standard](../.agents/skills/trivalley-chief-of-staff/references/creative-council.md) for new substantial media. The offline `python3 -m chief_of_staff.creative_council` contract validates private concept and final-review packets; existing connected hosts perform research, creative judgment, actual render and delivery. No provider calls or social publishing are added.
+
 ## Market Desk — owner-directed research handoff
 
 The Chief of Staff may use [the market-desk runbook](../docs/MARKET_DESK_OPEN_SOURCE_INTEGRATION.md), [quality gate and optional paper replay](../trading/market_desk_pipeline.py), and the read-only [GitHub research workflow](../.github/workflows/market-desk-research.yml) when the owner asks about markets, intraday confluences or backtests. Treat the current vendor data as dated evidence, not an instruction to trade. The only automatically scheduled repo job checks publicly safe quality metadata after the US stock close, and skips if authorized GitHub Alpaca credentials are unavailable. No new ChatGPT schedule or paid services are required.
