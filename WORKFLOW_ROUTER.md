@@ -19,6 +19,9 @@ Turn a plain-English request into the smallest reliable toolchain that completes
 3. Specialist managed service only when quality, speed, or capability justifies extra cost.
 4. Replit only as a fallback/prototype environment when GitHub or native tools are insufficient.
 
+## Creative Council pre-production and QA
+For new substantial media or premium creative production, use the existing Chief's [Creative Council V2](.agents/skills/trivalley-chief-of-staff/references/creative-council.md) before queueing a render. Reuse the existing producer, design, research and independent QA roles; compare three concepts and validate a private plan. Review the actual exported file and require owner review, never auto-publish. Existing route selection below remains authoritative. The offline contract is not itself a model executor or proof of live delivery.
+
 ## Default video routing
 Video requests are split by the kind of editing actually required instead of sending every job through one production pipeline.
 
