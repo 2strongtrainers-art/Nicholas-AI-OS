@@ -358,8 +358,71 @@ jobs:
           assert manifest.get('storage') == 'browser-local; no client cloud sync'
           assert manifest.get('backend') == 'disabled'
           assert manifest.get('version') and manifest.get('sourceCommit')
+          import re
+
+          def checked_art_map(document, label):
+              if document.get('product') != 'TriValley FIT' or document.get('backend') != 'disabled' or document.get('storage') != 'browser-local; no client cloud sync':
+                  raise ValueError(label + ': invalid guest manifest identity or storage')
+              rows = document.get('movementIllustrations')
+              if not isinstance(rows, list) or not rows:
+                  raise ValueError(label + ': missing artwork entries')
+              reviewed = document.get('catalogueIllustrated')
+              queued = document.get('catalogueQueued')
+              if type(reviewed) is not int or type(queued) is not int or reviewed != len(rows) or queued < 0 or reviewed + queued != 1324:
+                  raise ValueError(label + ': inconsistent catalogue counts')
+              result = {}
+              for entry in rows:
+                  if not isinstance(entry, dict):
+                      raise ValueError(label + ': invalid artwork entry')
+                  ident, digest = entry.get('id'), entry.get('sha256')
+                  if not isinstance(ident, str) or not re.fullmatch(r'[0-9]{4}', ident) or ident in result:
+                      raise ValueError(label + ': invalid or duplicate exercise ID')
+                  if not isinstance(digest, str) or not re.fullmatch(r'[a-f0-9]{64}', digest):
+                      raise ValueError(label + ': invalid artwork SHA-256')
+                  result[ident] = digest
+              return result
+
+          def verify_art_preservation(live_doc, candidate_doc):
+              live = checked_art_map(live_doc, 'live')
+              candidate = checked_art_map(candidate_doc, 'candidate')
+              if len(live) < 788:
+                  raise ValueError('STOP-SHIP: live artwork below verified 788-ID checkpoint')
+              missing = sorted(live.keys() - candidate.keys())
+              changed = sorted(k for k in live.keys() & candidate.keys() if live[k] != candidate[k])
+              if missing or changed:
+                  raise ValueError(f'STOP-SHIP: artwork regression or unreviewed replacement; missing={len(missing)} {missing[:12]}, changed={len(changed)} {changed[:12]}')
+              return {'liveIllustrated': len(live), 'candidateIllustrated': len(candidate), 'retainedExactIdAndDigest': len(live), 'addedIds': len(candidate.keys() - live.keys())}
+
+          def fixture_manifest(rows):
+              return {'product': 'TriValley FIT', 'backend': 'disabled', 'storage': 'browser-local; no client cloud sync', 'movementIllustrations': rows, 'catalogueIllustrated': len(rows), 'catalogueQueued': 1324-len(rows)}
+
+          rows = [{'id': f'{n:04d}', 'sha256': 'a'*64} for n in range(1,789)]
+          fixture_live = fixture_manifest(rows)
+          assert verify_art_preservation(fixture_live, fixture_manifest(list(reversed(rows))))['retainedExactIdAndDigest'] == 788
+          assert verify_art_preservation(fixture_live, fixture_manifest(rows + [{'id':'0789','sha256':'b'*64}]))['addedIds'] == 1
+          bad = [fixture_manifest(rows[:120]), fixture_manifest(rows[:-1] + [{'id':'0789','sha256':'b'*64}]), fixture_manifest(rows[:-1] + [{'id':'0788','sha256':'b'*64}]), fixture_manifest(rows[:-1] + [rows[0]]), fixture_manifest(rows[:-1]+[{'id':'0788','sha256':'bad'}]), fixture_manifest(rows[:-1]+[{'id':788,'sha256':'a'*64}]), {**fixture_live,'catalogueIllustrated':120}, {**fixture_live,'catalogueQueued':-1}, {**fixture_live,'backend':'enabled'}, {**fixture_live,'storage':'cloud'}]
+          for value in bad:
+              try:
+                  verify_art_preservation(fixture_live,value)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError('unsafe candidate accepted')
+          try:
+              verify_art_preservation(fixture_manifest(rows[:120]), fixture_manifest(rows))
+          except ValueError:
+              pass
+          else:
+              raise AssertionError('regressed live baseline accepted')
+          print('WIX_ARTWORK_REGRESSION_FIXTURES_PASS 13', flush=True)
+          # This check is preservation only, NOT owner art acceptance or upload authorization.
+          # Existing artwork replacements require a separate reviewed, exact-ID release plan.
+          candidate_manifest = json.loads(Path('upstream/frontend/dist/tv-release.json').read_text())
+          art_preservation = verify_art_preservation(manifest, candidate_manifest)
+          print('WIX_ARTWORK_PRESERVATION_PASS', json.dumps(art_preservation, sort_keys=True), flush=True)
           receipt = {
               'state': state,
+              'artworkPreservation': art_preservation,
               'guestVersion': manifest['version'],
               'guestSourceCommit': manifest['sourceCommit'],
               'coachCandidateCommit': '12a5a865f9f23a2dd66523d155f1d2819f6d741a',
