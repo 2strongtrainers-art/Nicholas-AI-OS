@@ -254,9 +254,37 @@
   }
 
   let jumpedApplication = false;
+  let applicationCleanup = null;
+  function settleApplication(heading) {
+    applicationCleanup?.();
+    let quietTimer;
+    const focus = () => {
+      if (!heading.isConnected || location.hash !== "#tv-coaching-application") return;
+      heading.scrollIntoView({block: "start", behavior: "auto"});
+      heading.focus({preventScroll: true});
+    };
+    const observer = new ResizeObserver(() => {
+      clearTimeout(quietTimer);
+      quietTimer = setTimeout(focus, 160);
+    });
+    const events = ["pointerdown", "keydown", "wheel", "touchstart"];
+    const cleanup = () => {
+      observer.disconnect();
+      clearTimeout(quietTimer);
+      clearTimeout(stopTimer);
+      events.forEach(event => window.removeEventListener(event, cleanup, true));
+      if (applicationCleanup === cleanup) applicationCleanup = null;
+    };
+    const stopTimer = setTimeout(cleanup, 5000);
+    observer.observe(document.body);
+    events.forEach(event => window.addEventListener(event, cleanup, {capture: true, passive: true}));
+    applicationCleanup = cleanup;
+    focus();
+  }
   function updateApplication(onCoaching) {
     if (!onCoaching || location.hash !== "#tv-coaching-application") {
       jumpedApplication = false;
+      applicationCleanup?.();
     }
     if (!onCoaching) return;
     const form = document.getElementById("form-7cd5eadd-6db0-4e9f-9200-ab0e38475a88");
@@ -269,12 +297,12 @@
       heading.textContent = "Local coaching application";
       heading.tabIndex = -1;
       heading.style.cssText = "font:700 24px/1.25 system-ui,sans-serif;color:#F5F2EC;max-width:680px;margin:0 auto 20px;scroll-margin-top:120px";
-      (form.closest("#comp-mp9y45ap") || form).before(heading);
+
     }
+    if (form.firstElementChild !== heading) form.prepend(heading);
     if (location.hash === "#tv-coaching-application" && !jumpedApplication) {
       jumpedApplication = true;
-      heading.scrollIntoView({block: "start", behavior: "auto"});
-      heading.focus({preventScroll: true});
+      settleApplication(heading);
     }
   }
 
