@@ -1,0 +1,71 @@
+{
+  "status": "SAVED_VERIFIED",
+  "observedAt": "2026-12-01T01:17:07.383Z",
+  "applied": [
+    {
+      "id": "7aefc6ce-3b41-4e1e-a7bb-f5bcf557588a",
+      "revision": "11",
+      "htmlMatched": true,
+      "categoryPreserved": true
+    },
+    {
+      "id": "0df50191-baee-47d2-9372-4e4a63dcf6d5",
+      "revision": "9",
+      "htmlMatched": true,
+      "categoryPreserved": true
+    },
+    {
+      "id": "f9bfa212-28a3-4ac5-95cf-8df387bc3f40",
+      "revision": "5",
+      "htmlMatched": true,
+      "categoryPreserved": true
+    },
+    {
+      "id": "1eb2d113-8fe4-4504-94a6-88035fa32dfb",
+      "revision": "5",
+      "htmlMatched": true,
+      "categoryPreserved": true
+    },
+    {
+      "id": "1e198ee6-fe2a-4da1-8134-521f126431cb",
+      "revision": "8",
+      "htmlMatched": true,
+      "categoryPreserved": true
+    }
+  ],
+  "unrelatedEmbeds": [
+    {
+      "id": "fd2beb7a-ae85-4a44-b564-2414f6765f5a",
+      "preserved": true
+    },
+    {
+      "id": "f60b5673-d7cc-4cba-8130-7513fd07165c",
+      "preserved": true
+    },
+    {
+      "id": "f04e1f21-29c9-4e80-89ba-62a1a2cc5c46",
+      "preserved": true
+    },
+    {
+      "id": "2ec2c752-ac48-4d0d-a8c5-b5999be46200",
+      "preserved": true
+    },
+    {
+      "id": "14cc547b-dcb4-4a4b-ac07-f8c182e5e51d",
+      "preserved": true
+    },
+    {
+      "id": "5aaf5f24-e0de-4a50-9fa7-51b413f160c0",
+      "preserved": true
+    },
+    {
+      "id": "d21edbfb-4713-4008-990f-2240fc9151bf",
+      "preserved": true
+    },
+    {
+      "id": "882bf3e4-9b5a-4ae8-a10e-558143a5f5a9",
+      "preserved": true
+    }
+  ],
+  "liveBrowserAcceptance": "PENDING"
+}
