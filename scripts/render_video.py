@@ -58,6 +58,11 @@ def main():
     job = json.loads(job_path.read_text(encoding="utf-8"))
     validate_job(job)
 
+    if job.get("visual_mode") == "evidence_reel_v1":
+        from render_evidence_reel import render
+        render(job, job_path)
+        return
+
     output_dir = Path("output")
     output_dir.mkdir(exist_ok=True)
     output_name = job.get("output_filename") or f"{job_path.stem}.mp4"
@@ -150,3 +155,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
