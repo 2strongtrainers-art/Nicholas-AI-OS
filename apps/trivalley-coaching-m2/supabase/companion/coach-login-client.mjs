@@ -297,22 +297,84 @@ async function refreshRecovery(){
   el("recoveryPoints").textContent="Database revision "+current+" · "+
     points.length+" recoverable in-database revision"+(points.length===1?"":"s")+".";
 }
-el("backupNow").addEventListener("click",async()=>{
-  const button=el("backupNow");
-  button.disabled=true;
-  const box=el("backupResult");
+// Owner export uses on-page password inputs, never consecutive native prompts.
+const backupCreate=el("backupNow"), backupBox=el("backupResult");
+const backupInputs=document.createElement("div");
+backupInputs.className="backup-verify";
+function passwordInput(id,labelText) {
+  const label=document.createElement("label");
+  label.htmlFor=id;
+  label.textContent=labelText;
+  const input=document.createElement("input");
+  input.id=id;input.type="password";input.autocomplete="new-password";
+  input.minLength=16;input.maxLength=256;input.spellcheck=false;
+  input.setAttribute("autocapitalize","none");
+  input.setAttribute("aria-describedby","backupPassphraseHelp");
+  backupInputs.append(label,input);
+  return input;
+}
+const backupHelp=document.createElement("p");
+backupHelp.id="backupPassphraseHelp";backupHelp.className="small";
+backupHelp.textContent="Use a private passphrase of 16–256 characters. Enter it twice below. It is used locally for encryption and is not sent to the server.";
+backupInputs.append(backupHelp);
+const exportPass=passwordInput("backupExportPass","Backup passphrase");
+const exportConfirm=passwordInput("backupExportConfirm","Confirm backup passphrase");
+backupCreate.parentNode.before(backupInputs);
+backupCreate.textContent="Create encrypted backup";
+const saveActions=document.createElement("div");
+saveActions.className="backup-verify";
+saveActions.hidden=true;
+const shareBackup=document.createElement("button");
+shareBackup.type="button";shareBackup.className="secondary";shareBackup.textContent="Share / Save to Files";
+const downloadBackup=document.createElement("a");
+downloadBackup.className="secondary";downloadBackup.textContent="Download encrypted file";
+saveActions.append(shareBackup,downloadBackup);
+backupCreate.parentNode.after(saveActions);
+let pendingBackupFile=null,pendingBackupUrl=null,backupGeneration=0;
+function clearBackupDraft(){
+  backupGeneration++;
+  exportPass.value="";exportConfirm.value="";
+  if(pendingBackupUrl)URL.revokeObjectURL(pendingBackupUrl);
+  pendingBackupFile=null;pendingBackupUrl=null;
+  downloadBackup.removeAttribute("href");downloadBackup.removeAttribute("download");
+  saveActions.hidden=true;
+}
+window.addEventListener("pagehide",clearBackupDraft);
+backupCreate.addEventListener("click",async()=>{
+  backupCreate.disabled=true;
+  let stage="validation";
+  const passphrase=exportPass.value,confirmation=exportConfirm.value;
+  clearBackupDraft();
+  const generation=backupGeneration,session=token;
   try{
-    if(!crypto?.subtle||!crypto?.getRandomValues)throw new Error("ENCRYPTION_NOT_AVAILABLE");
-    const passphrase=askPassphrase({confirmation:true});
-    box.textContent="Fetching and encrypting your private backup...";
+    if(!session)throw new Error("NO_SESSION");
+    if(passphrase.length<16||passphrase.length>256){
+      backupBox.textContent="Enter a passphrase of 16–256 characters in both fields.";
+      exportPass.focus();return;
+    }
+    if(passphrase!==confirmation){
+      backupBox.textContent="The two passphrases do not match. Enter them again.";
+      exportPass.focus();return;
+    }
+    if(!globalThis.crypto?.subtle||!globalThis.crypto?.getRandomValues){
+      backupBox.textContent="Secure encryption is unavailable in this browser. Open this dashboard directly in Safari.";
+      return;
+    }
+    stage="fetch";
+    backupBox.textContent="Fetching your private backup...";
     const backup=await apiGet("/v1/coach/backup");
     if(!validBackup(backup))throw new Error("INVALID_BACKUP_PAYLOAD");
-    const salt=crypto.getRandomValues(new Uint8Array(16));
-    const iv=crypto.getRandomValues(new Uint8Array(12));
+    stage="encryption";
+    backupBox.textContent="Encrypting the backup on this device...";
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
     const key=await backupKey(passphrase,salt);
     const plain=new TextEncoder().encode(JSON.stringify(backup));
-    const sealed=new Uint8Array(await crypto.subtle.encrypt(
-      {name:"AES-GCM",iv,additionalData:BACKUP_AAD},key,plain));
+    let sealed;
+    try{
+      sealed=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:BACKUP_AAD},key,plain));
+    }finally{plain.fill(0)}
+    if(token!==session||backupGeneration!==generation)return;
+    stage="file";
     const packageData={
       format:BACKUP_TYPE,version:1,kdf:"PBKDF2-SHA256",
       iterations:BACKUP_ITERATIONS,cipher:"AES-256-GCM",
@@ -320,26 +382,31 @@ el("backupNow").addEventListener("click",async()=>{
       createdAt:new Date().toISOString(),
       salt:toBase64(salt),iv:toBase64(iv),ciphertext:toBase64(sealed)
     };
-    const fileName="trivalley-coaching-"+new Date().toISOString().slice(0,10)+
-      "-rev"+backup.revision+".tvfitbackup";
-    const file=new File([JSON.stringify(packageData)],fileName,{type:"application/json"});
-    let shared=false;
-    if(typeof navigator.share==="function"&&navigator.canShare?.({files:[file]})){
-      try{await navigator.share({files:[file],title:"Encrypted TriValley coaching backup"});shared=true}
-      catch{/* User cancelled share or Safari blocked it: offer a normal file download. */}
-    }
-    if(!shared){
-      const url=URL.createObjectURL(file);
-      const a=document.createElement("a");
-      a.href=url;a.download=fileName;document.body.append(a);a.click();a.remove();
-      window.setTimeout(()=>URL.revokeObjectURL(url),60000);
-    }
-    box.textContent="Encrypted backup created for revision "+backup.revision+
-      ". Save the file outside Supabase, then verify it below. Keep your passphrase safe.";
-    await refreshRecovery();
+    const fileName="trivalley-coaching-"+new Date().toISOString().slice(0,10)+"-rev"+backup.revision+".tvfitbackup";
+    pendingBackupFile=new File([JSON.stringify(packageData)],fileName,{type:"application/json"});
+    pendingBackupUrl=URL.createObjectURL(pendingBackupFile);
+    downloadBackup.href=pendingBackupUrl;downloadBackup.download=fileName;
+    let canShare=false;
+    try{canShare=typeof navigator.share==="function"&&navigator.canShare?.({files:[pendingBackupFile]})===true}catch{}
+    shareBackup.hidden=!canShare;
+    saveActions.hidden=false;
+    backupBox.textContent="Encrypted backup ready for revision "+backup.revision+". Tap Share / Save to Files or Download encrypted file, then select the saved file below. Backup verification is still pending.";
   }catch{
-    box.textContent="Backup was not exported. No data or password was saved by this page. Check the passphrase and sign-in, then retry.";
-  }finally{button.disabled=false}
+    if(backupGeneration!==generation)return;
+    clearBackupDraft();
+    backupBox.textContent=stage==="fetch"?"Could not retrieve the backup from the protected API. Reopen the owner session and retry.":stage==="encryption"?"Local encryption did not complete. Use Safari and try again.":stage==="file"?"Encrypted file could not be prepared. Open this dashboard directly in Safari.":"Sign in to the verified owner account before creating a backup.";
+  }finally{backupCreate.disabled=false}
+});
+shareBackup.addEventListener("click",async()=>{
+  const file=pendingBackupFile;
+  if(!token||!file)return;
+  try{
+    // A separate, real tap retains the transient user activation Safari requires.
+    await navigator.share({files:[file],title:"Encrypted TriValley coaching backup"});
+    if(pendingBackupFile===file)backupBox.textContent="Share sheet completed. Confirm you saved the file outside Supabase, then choose and verify it below.";
+  }catch{
+    if(pendingBackupFile===file)backupBox.textContent="File sharing was cancelled or unavailable. Use Download encrypted file, then save it to Files.";
+  }
 });
 el("verifyBackup").addEventListener("click",async()=>{
   const button=el("verifyBackup");
@@ -815,6 +882,7 @@ el("reload").addEventListener("click",async()=>{
   }
 });
 el("endSession").addEventListener("click",()=>{
+  clearBackupDraft();
   token=null;
   login.cancel();
   el("programList").replaceChildren();
