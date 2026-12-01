@@ -25,7 +25,7 @@ on:
 
 jobs:
   test:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -70,7 +70,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             JOB_PATH="$REQUESTED_JOB_PATH"
           else
-            JOB_PATH=$(git show --pretty='' --name-only "$GITHUB_SHA" \
+            JOB_PATH=$(git diff --name-only "$GITHUB_SHA^1" "$GITHUB_SHA" \
               | grep '^jobs/.*\.json$' \
               | grep -v '^jobs/openmontage/' \
               | tail -n 1 || true)

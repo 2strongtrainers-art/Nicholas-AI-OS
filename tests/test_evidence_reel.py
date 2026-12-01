@@ -4,6 +4,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import re
+import os
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -43,5 +45,19 @@ class EvidenceReelTests(unittest.TestCase):
             subprocess.run([sys.executable,str(ROOT/'scripts/render_video.py'),str(job)],cwd=path,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             manifest=json.loads((path/'output/legacy.manifest.json').read_text())
             self.assertTrue(manifest['proof_mode']);self.assertEqual(manifest['qa'],'passed')
+
+    def test_workflow_selects_an_added_job_on_a_merge_commit(self):
+        workflow=(ROOT/'.github/workflows/render-video.yml').read_text()
+        assignment=re.search(r'JOB_PATH=\$\(git [\s\S]+?\|\| true\)',workflow).group(0)
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)
+            def git(*args):
+                return subprocess.check_output(['git','-C',td,*args],text=True).strip()
+            git('init','-q','-b','main');git('config','user.name','Selector test');git('config','user.email','selector@example.invalid')
+            (p/'base').write_text('base');git('add','.');git('commit','-qm','base')
+            git('checkout','-qb','feature');(p/'jobs').mkdir();(p/'jobs/case.json').write_text('{}')
+            git('add','.');git('commit','-qm','job');git('checkout','-q','main');git('merge','--no-ff','-qm','merge','feature')
+            result=subprocess.check_output(['bash','-c',assignment+'\nprintf "%s" "$JOB_PATH"'],cwd=td,env={**os.environ,'GITHUB_SHA':git('rev-parse','HEAD')},text=True)
+            self.assertEqual(result,'jobs/case.json')
 
 if __name__=='__main__':unittest.main()
