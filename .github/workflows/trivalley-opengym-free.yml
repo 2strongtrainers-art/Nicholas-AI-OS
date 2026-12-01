@@ -160,7 +160,7 @@ jobs:
       - name: Checkout pinned coaching portal files for shared Wix hosting
         uses: actions/checkout@v4
         with:
-          ref: 12a5a865f9f23a2dd66523d155f1d2819f6d741a
+          ref: 0d16471ed12c55d25641ad084422eca5e97ee1d6
           path: verified-coaching-source
           persist-credentials: false
       - name: Bundle verified coach portals into shared Wix upload artifact
@@ -172,13 +172,13 @@ jobs:
           import hashlib, shutil
           root = Path('verified-coaching-source/apps/trivalley-coaching-m2')
           dist = Path('upstream/frontend/dist')
-          # Pin the tested M2 candidate (CI 45677814638). Packaging is NOT
+          # Pin the tested M2 candidate (CI 46760526019). Packaging is NOT
           # permission to upload; the shared host can still serve the prior source.
           # The following check rejects unknown or mixed coaching bytes.
           expected = {
               'coach-login.html': ('supabase/companion/coach-login.html', '52bb7a5ba36c67c4c404f37a4697519005e213f7'),
               'coach-client.html': ('supabase/companion/coach-client.html', 'cbb120060d993a0d8b77833d015474638e7a6c55'),
-              'coach-login-client.mjs': ('supabase/companion/coach-login-client.mjs', '197defb11fdc87fb622609c41da438e58e240f8c'),
+              'coach-login-client.mjs': ('supabase/companion/coach-login-client.mjs', 'bdaaaf4521245d5b88ffea40046f8f092301ad3a'),
               'coach-client.mjs': ('supabase/companion/coach-client.mjs', '9794833fa82334e236a0dea17cb86bc4e9202b4a'),
               'coach-login-wix.mjs': ('src/wix-login-browser.mjs', '869b8a8741386bb6f2f4d39ff318914b0b89f2fd'),
               'coach-offline-queue.mjs': ('src/offline-queue.mjs', 'abe595c96f88d4bf51123d82e1a7234ac2a0c690'),
@@ -214,9 +214,9 @@ jobs:
           prior = {
               'coach-login.html': '52bb7a5ba36c67c4c404f37a4697519005e213f7',
               'coach-client.html': 'cbb120060d993a0d8b77833d015474638e7a6c55',
-              'coach-login-client.mjs': '03b2539229964191b0488c0a41f6d3c126b1da06',
-              'coach-client.mjs': '53a35fd82942ebead35fdafa70307d9981622975',
-              'coach-login-wix.mjs': '81d62b140434afe1bd5cde740f45e2bd5ab4eab0',
+              'coach-login-client.mjs': '197defb11fdc87fb622609c41da438e58e240f8c',
+              'coach-client.mjs': '9794833fa82334e236a0dea17cb86bc4e9202b4a',
+              'coach-login-wix.mjs': '869b8a8741386bb6f2f4d39ff318914b0b89f2fd',
               'coach-offline-queue.mjs': 'abe595c96f88d4bf51123d82e1a7234ac2a0c690',
               'coach-offline-backup.mjs': '638fec4eb7c9c6a59d0dba003fe34f2a61ce53fd',
           }
@@ -425,7 +425,7 @@ jobs:
               'artworkPreservation': art_preservation,
               'guestVersion': manifest['version'],
               'guestSourceCommit': manifest['sourceCommit'],
-              'coachCandidateCommit': '12a5a865f9f23a2dd66523d155f1d2819f6d741a',
+              'coachCandidateCommit': '0d16471ed12c55d25641ad084422eca5e97ee1d6',
               'hostingMode': hosting_mode,
               'expectedServedPriorBlobs': served_prior,
               'expectedServedCandidateBlobs': served_bundled,
