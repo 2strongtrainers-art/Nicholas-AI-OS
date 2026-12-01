@@ -71,8 +71,11 @@ def final_review(packet, artifact, review):
     preflight(packet)
     path = Path(artifact)
     require(path.is_file() and path.stat().st_size > 0, "Actual artifact required")
+    hasher = hashlib.sha256()
     with path.open("rb") as handle:
-        digest = hashlib.file_digest(handle, "sha256").hexdigest()
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            hasher.update(block)
+    digest = hasher.hexdigest()
     require(review.get("job_id") == packet["job_id"] and review.get("concept_id") == packet["selected"], "Review job mismatch")
     require(review.get("artifact_sha256") == digest, "Review artifact mismatch")
     require(review.get("role") == 19 and nonempty(review.get("reviewer_ref")), "Independent reviewer receipt required")
