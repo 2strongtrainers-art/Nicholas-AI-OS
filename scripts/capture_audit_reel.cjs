@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),{createRequire}=require('node:module');
+const fs=require('node:fs'),path=require('node:path'),{createRequire}=require('node:module'),{execFileSync}=require('node:child_process');
 const taskPath=path.resolve(process.argv[2]);
 const job=JSON.parse(fs.readFileSync(taskPath,'utf8'));
 if(job.visual_mode!=='evidence_reel_v1'||job.capture?.target!=='trivalley-local-application')throw new Error('Unsupported public capture scope');
@@ -19,16 +19,24 @@ const dir=path.join(repo,'output','evidence-'+path.basename(taskPath,'.json'));f
  const browser=await chromium.launch(options);
  try{
   const context=await browser.newContext({...devices['iPhone 14'],viewport:{width:540,height:960},deviceScaleFactor:1,ignoreHTTPSErrors:tls,recordVideo:{dir,size:{width:540,height:960}}});
-  const page=await context.newPage();const videoStart=Date.now();
+  const page=await context.newPage();
   await page.goto('https://www.trivalley.fit/?utm_source=trivalley_qa',{waitUntil:'domcontentloaded',timeout:45000});
   const button=page.locator('#tv-coaching-hero .primary');await button.waitFor();
   if(await button.getAttribute('href')!=='/coaching#tv-coaching-application')throw new Error('Live application route changed');
   await button.click();
   await page.waitForURL('https://www.trivalley.fit/coaching#tv-coaching-application',{timeout:30000});
   await page.waitForFunction(()=>document.activeElement?.id==='tv-coaching-application',null,{timeout:15000});
-  const from=(Date.now()-videoStart)/1000;
-  const evidence=await page.evaluate(()=>({url:location.href,focusedId:document.activeElement.id,formFields:document.forms[0].elements.length,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth}));
+  await page.locator('#tv-online-coaching-conversion-v1').waitFor();
+  await page.locator('#tv-ask-nick-launch').waitFor();
+  await page.evaluate(()=>document.fonts.ready);
+  // Prepare the shot after native and custom layout have settled. This is a
+  // reframed destination recording, not a page-load-speed measurement.
+  await page.waitForTimeout(1600);
+  await page.evaluate(()=>{const h=document.getElementById('tv-coaching-application');h.scrollIntoView({block:'start'});h.focus({preventScroll:true});});
+  await page.waitForTimeout(300);
+  const evidence=await page.evaluate(()=>{const h=document.getElementById('tv-coaching-application'),f=document.forms[0],field=f.querySelector('input:not([type="hidden"])');return{url:location.href,focusedId:document.activeElement.id,formFields:f.elements.length,headingTop:h.getBoundingClientRect().top,firstFieldTop:field.getBoundingClientRect().top,viewportHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};});
   if(evidence.formFields!==8||evidence.documentWidth>evidence.viewportWidth+2)throw new Error('Capture acceptance failed');
+  if(evidence.headingTop< -1||evidence.headingTop>=evidence.viewportHeight||evidence.firstFieldTop>=evidence.viewportHeight)throw new Error('Application is not visibly framed');
   await page.waitForTimeout(2400);
   await page.evaluate(()=>window.scrollBy({top:180,behavior:'smooth'}));
   await page.waitForTimeout(3400);
@@ -36,7 +44,9 @@ const dir=path.join(repo,'output','evidence-'+path.basename(taskPath,'.json'));f
   await page.waitForTimeout(1800);
   const video=page.video();await context.close();
   const source=await video.path();const final=path.join(dir,'application.webm');fs.renameSync(source,final);
-  fs.writeFileSync(path.join(dir,'capture.json'),JSON.stringify({observedAt:new Date().toISOString(),clip:'application.webm',trimStartSeconds:from,clipSeconds:7.2,source:'Owner public website, recorded read-only',actions:['Open homepage','Click existing local-coaching link','Observe application heading focus','Scroll blank form'],formSubmitted:false,hasPrivateData:false,...evidence},null,2));
+  const duration=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',final],{encoding:'utf8'}).trim());
+  if(duration<7.2)throw new Error('Recording is shorter than the required clip');
+  fs.writeFileSync(path.join(dir,'capture.json'),JSON.stringify({observedAt:new Date().toISOString(),clip:'application.webm',trimStartSeconds:duration-7.2,clipSeconds:7.2,source:'Owner public website, recorded read-only',recordingType:'Reframed destination; not a page-load or navigation-time measurement',actions:['Open homepage','Click existing local-coaching link','Observe application heading focus','Reframe the destination after layout settles','Scroll blank form'],formSubmitted:false,hasPrivateData:false,...evidence},null,2));
   console.log(JSON.stringify({status:'CAPTURED',directory:dir,...evidence}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.message);process.exitCode=1;});
