@@ -5,6 +5,7 @@ on:
     paths:
       - 'chief_of_staff/**'
       - 'tests/test_chief_of_staff*.py'
+      - 'workflows/n8n/global-intel-readonly-handoff.json'
       - 'commerce/instagram/control.py'
       - 'tests/test_chief_of_staff_review.mjs'
       - '.agents/skills/trivalley-chief-of-staff/**'
@@ -22,6 +23,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
       - name: Test briefing and revenue scorecards
         run: python -m unittest discover -s tests -p 'test_chief_of_staff*.py' -v
       - name: Test video review notes

@@ -41,6 +41,19 @@ The engine accepts a run ID, an explicit observation time, source coverage state
 
 Keep live snapshots and the state database in a private directory outside the checkout. The default database is at `~/.local/state/trivalley/chief-of-staff.sqlite`. Set `--state` for a dedicated local test. Identical retries replay their saved result. Changes and deadline escalations can resurface an item. Runs and shown-item history expire after 30 days of subsequent operation. The local engine needs no credentials or network access.
 
+### Global Intel handoff contract
+
+The inactive [Global Intel review workflow](../workflows/n8n/global-intel-readonly-handoff.json) emits a `chief_snapshot` consumed by this same engine. Its `receipt_key` identifies the source snapshot and stays stable across reviews. Its Chief `run_id` also includes the review time: replaying an exact output is idempotent, while a later review can enter the private state without reusing a run ID for different input. Unchanged item versions remain suppressed; a later `BLOCKED_STALE` status can resurface the item.
+
+The Chief item links to the existing GitHub source directory. The separate `evidence_url` retains the original public JSON URL, and `source_generated_at` retains the exact upstream timestamp. The GitHub link is source navigation, not immutable evidence of the fetched JSON. If the source clock is ahead, the Chief item's observation time is bounded by the actual review time. The original two-minute future-clock tolerance and eight-hour freshness window still determine the receipt status.
+
+Run the offline producer-to-consumer regression with Node.js 22 and Python:
+
+    python3 -m unittest discover -s tests -p 'test_chief_of_staff_handoff.py' -v
+    node --test tests/test_n8n_mesh.mjs
+
+These checks execute the actual n8n Code node with synthetic input and exercise `normalize` and private SQLite replay. They do not import or execute a hosted n8n workflow. `chief_delivery=normalized_output_prepared; acknowledgment_not_observed` remains unchanged. Draft [PR #212](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/212) contains a separate Cloudflare copy of this producer; it must mirror this contract repair and its tests before that copy is used.
+
 ## Revenue pilot
 
 Use the [revenue workflow](../.agents/skills/trivalley-chief-of-staff/references/revenue.md) with an existing offer and the owner's authorized lead sources. The Friday review can score an active pilot. For a local check, provide aggregate counts and a complete, verified direct-cost snapshot. The example is synthetic.

@@ -183,11 +183,15 @@ test('classifier accepts actual positive GitHub run IDs and positive attempts',(
 
 // Global Intelligence Desk manual n8n handoff: metadata-only Chief report.
 const intelHandoff = load('global-intel-readonly-handoff.json');
-function reviewIntel(data, executionId='1122') {
+function reviewIntel(data, executionId='1122', reviewAt=Date.now()) {
   const code = intelHandoff.nodes.find(n=>n.name==='Build safe evidence receipt')?.parameters?.jsCode;
   assert.ok(code);
+  class ReviewDate extends Date {
+    constructor(...args) { super(...(args.length ? args : [reviewAt])); }
+    static now() { return reviewAt; }
+  }
   const out = vm.runInNewContext('(function(){'+code+'\n})()',{
-    $input:{first:()=>({json:data})},$execution:{id:executionId}
+    $input:{first:()=>({json:data})},$execution:{id:executionId},Date:ReviewDate
   },{timeout:1500});
   return JSON.parse(JSON.stringify(out[0].json));
 }
@@ -232,11 +236,14 @@ test('Degraded live intelligence is an actionable review item but not validated 
  assert.equal(output.outbound_actions,0);
  assert.equal(output.money_spent_usd,0);
 });
-test('Review receipt ID stays stable on duplicate reads of the same source snapshot',()=>{
+test('Receipt identity stays stable while later Chief reviews have distinct run IDs',()=>{
  const d=intelFixture();
- const a=reviewIntel(d,'111'),b=reviewIntel(d,'112');
+ const now=Date.now();
+ const a=reviewIntel(d,'111',now),b=reviewIntel(d,'112',now+1000);
  assert.equal(a.receipt_key,b.receipt_key);
- assert.equal(a.chief_snapshot.run_id,b.chief_snapshot.run_id);
+ assert.notEqual(a.chief_snapshot.run_id,b.chief_snapshot.run_id);
+ assert.deepEqual(a.chief_snapshot,reviewIntel(d,'113',now).chief_snapshot);
+ assert.ok(a.chief_snapshot.run_id.length<=80);
  assert.equal(a.chief_snapshot.items[0].version,b.chief_snapshot.items[0].version);
  assert.notEqual(a.n8n_execution_id,b.n8n_execution_id);
 });
