@@ -1,0 +1,21 @@
+# Development-only container. No Docker socket, provider credentials or production ports.
+services:
+  dev:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    init: true
+    working_dir: /workspaces/Nicholas-AI-OS
+    volumes:
+      - ..:/workspaces/Nicholas-AI-OS:cached
+    command: ["sleep", "infinity"]
+    environment:
+      ALLOW_PAID_AI: "false"
+      ALLOW_APOLLO_CREDIT_SPEND: "false"
+      ALLOW_OUTBOUND_SEND: "false"
+      AUTO_REPLY_ENABLED: "false"
+    privileged: false
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

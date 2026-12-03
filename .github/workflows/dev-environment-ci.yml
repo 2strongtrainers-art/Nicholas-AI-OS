@@ -1,0 +1,67 @@
+name: Portable Developer Environment QA
+
+on:
+  pull_request:
+    paths:
+      - ".devcontainer/**"
+      - "scripts/dev_agent_smoke.py"
+      - "scripts/model_cost_compare.py"
+      - "tests/test_dev_environment.py"
+      - "docs/DEV_ENVIRONMENT.md"
+      - ".github/workflows/dev-environment-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".devcontainer/**"
+      - "scripts/dev_agent_smoke.py"
+      - "scripts/model_cost_compare.py"
+      - "tests/test_dev_environment.py"
+      - "docs/DEV_ENVIRONMENT.md"
+      - ".github/workflows/dev-environment-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ALLOW_PAID_AI: "false"
+      ALLOW_APOLLO_CREDIT_SPEND: "false"
+      ALLOW_OUTBOUND_SEND: "false"
+      AUTO_REPLY_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run standard library policy and price comparison tests
+        run: python3 -m unittest discover -s tests -p 'test_dev_environment.py' -v
+      - name: Check compose schema
+        run: docker compose -f .devcontainer/compose.yaml config --quiet
+      - name: Generate isolated synthetic agent receipt
+        run: python3 scripts/dev_agent_smoke.py --output "$RUNNER_TEMP/dev-agent-receipt.json"
+      - name: Build and start the actual development container
+        run: docker compose -f .devcontainer/compose.yaml up -d --build dev
+      - name: Test Python and Node inside the running container
+        run: |
+          docker compose -f .devcontainer/compose.yaml exec -T dev python3 --version
+          docker compose -f .devcontainer/compose.yaml exec -T dev node --version
+          docker compose -f .devcontainer/compose.yaml exec -T dev python3 -m unittest discover -s tests -p 'test_dev_environment.py' -v
+          docker compose -f .devcontainer/compose.yaml exec -T dev python3 scripts/dev_agent_smoke.py
+      - name: Stop containers
+        if: always()
+        run: docker compose -f .devcontainer/compose.yaml down --remove-orphans || true
+      - name: Preserve sanitized proof only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev-environment-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dev-agent-receipt.json
+          if-no-files-found: warn
+          retention-days: 14
