@@ -1,6 +1,6 @@
 # Swarm STATUS — single source of truth
 
-Updated: 2026-12-01 (Phil). ChatGPT: report swarm state from this file only. No result file = not executed.
+Updated: 2026-12-03 (ChatGPT handoff). ChatGPT: report swarm state from this file only. No result file = not executed.
 
 ## Runtime
 - Execution runtime: Phil (Muse) — subagent swarms, tools pipeline, crons, connectors.
@@ -10,7 +10,7 @@ Updated: 2026-12-01 (Phil). ChatGPT: report swarm state from this file only. No 
 ## Queue
 | Task | Status | Result |
 | --- | --- | --- |
-| (none yet) | — | — |
+| Portable development environment and Hermes live runner acceptance (2026-12-03) | queued / runtime unverified | `swarm/tasks/2026-12-03-portable-dev-environment.md`; no Phil result yet |
 
 ## Recently completed (executed by Phil, evidence in this repo / Phil's workspace)
 - 2026-12-01: Kap Tiger launch operations (page setup, $125/hr offer, Reels 1-3 scripts, earbud filming track) — see references/kap-tiger-ai-launch-status.md

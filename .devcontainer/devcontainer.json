@@ -1,0 +1,26 @@
+{
+  "name": "Nicholas AI OS — protected dev workspace",
+  "dockerComposeFile": "compose.yaml",
+  "service": "dev",
+  "workspaceFolder": "/workspaces/Nicholas-AI-OS",
+  "remoteUser": "node",
+  "shutdownAction": "stopCompose",
+  "runServices": [
+    "dev"
+  ],
+  "overrideCommand": false,
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-azuretools.vscode-containers"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "postCreateCommand": "python3 -m unittest discover -s tests -p 'test_dev_environment.py' -v"
+}
