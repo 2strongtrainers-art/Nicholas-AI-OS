@@ -2,6 +2,10 @@ export interface HermesJobsEnv {
   HERMES_JOBS?: KVNamespace;
   SWITCHBOARD_API_KEY: string;
   HERMES_WORKER_KEY?: string;
+  // Optional scoped submit/read credential for the Muse agent. Accepted only
+  // on the public job endpoints (create/list/get); never on internal
+  // claim/update routes, which stay worker-key only. Unset = disabled.
+  MUSE_HERMES_KEY?: string;
 }
 
 type HermesStatus = "queued" | "running" | "completed" | "failed";
@@ -40,6 +44,10 @@ function json(data: unknown, status = 200): Response {
 
 function authorized(request: Request, secret?: string): boolean {
   return Boolean(secret) && request.headers.get("authorization") === `Bearer ${secret}`;
+}
+
+function authorizedAny(request: Request, secrets: Array<string | undefined>): boolean {
+  return secrets.some((secret) => authorized(request, secret));
 }
 
 function redact(value: string): string {
@@ -104,8 +112,8 @@ async function save(env: HermesJobsEnv, job: HermesJob): Promise<void> {
   await env.HERMES_JOBS.put(`${PREFIX}${job.id}`, JSON.stringify(job), { expirationTtl: RETENTION_SECONDS });
 }
 
-async function createJob(request: Request, env: HermesJobsEnv, secret?: string): Promise<Response> {
-  if (!authorized(request, secret)) return json({ ok: false, error: "Unauthorized" }, 401);
+async function createJob(request: Request, env: HermesJobsEnv, secret?: string | Array<string | undefined>): Promise<Response> {
+  if (!authorizedAny(request, Array.isArray(secret) ? secret : [secret])) return json({ ok: false, error: "Unauthorized" }, 401);
   let body: Record<string, unknown>;
   try {
     body = await request.json() as Record<string, unknown>;
@@ -134,8 +142,8 @@ async function createJob(request: Request, env: HermesJobsEnv, secret?: string):
   return json({ ok: true, job: publicJob(job) }, 202);
 }
 
-async function listJobs(request: Request, env: HermesJobsEnv, secret?: string): Promise<Response> {
-  if (!authorized(request, secret)) return json({ ok: false, error: "Unauthorized" }, 401);
+async function listJobs(request: Request, env: HermesJobsEnv, secret?: string | Array<string | undefined>): Promise<Response> {
+  if (!authorizedAny(request, Array.isArray(secret) ? secret : [secret])) return json({ ok: false, error: "Unauthorized" }, 401);
   if (!env.HERMES_JOBS) return json({ ok: false, error: "Hermes job store is not configured" }, 503);
   const url = new URL(request.url);
   const statusFilter = url.searchParams.get("status") || "";
@@ -152,8 +160,8 @@ async function listJobs(request: Request, env: HermesJobsEnv, secret?: string): 
   return json({ ok: true, jobs: jobs.slice(0, limit).map(publicSummary) });
 }
 
-async function getJob(request: Request, env: HermesJobsEnv, id: string, secret?: string): Promise<Response> {
-  if (!authorized(request, secret)) return json({ ok: false, error: "Unauthorized" }, 401);
+async function getJob(request: Request, env: HermesJobsEnv, id: string, secret?: string | Array<string | undefined>): Promise<Response> {
+  if (!authorizedAny(request, Array.isArray(secret) ? secret : [secret])) return json({ ok: false, error: "Unauthorized" }, 401);
   const job = await load(env, id);
   if (!job) return json({ ok: false, error: "Hermes job not found" }, 404);
   return json({ ok: true, job: publicJob(job) });
@@ -246,13 +254,16 @@ export async function routeHermesJobs(request: Request, env: HermesJobsEnv): Pro
   if (!url.pathname.startsWith("/hermes/")) return null;
   if (!env.HERMES_JOBS) return json({ ok: false, error: "Hermes job store is not configured" }, 503);
 
-  if (request.method === "POST" && url.pathname === "/hermes/jobs") return createJob(request, env, env.SWITCHBOARD_API_KEY);
-  if (request.method === "GET" && url.pathname === "/hermes/jobs") return listJobs(request, env, env.SWITCHBOARD_API_KEY);
+  // Public job endpoints accept the NK bearer (ChatGPT) or the scoped Muse
+  // key. Internal routes below stay worker-key only.
+  const submitSecrets = [env.SWITCHBOARD_API_KEY, env.MUSE_HERMES_KEY];
+  if (request.method === "POST" && url.pathname === "/hermes/jobs") return createJob(request, env, submitSecrets);
+  if (request.method === "GET" && url.pathname === "/hermes/jobs") return listJobs(request, env, submitSecrets);
   if (request.method === "POST" && url.pathname === "/hermes/internal/jobs") return createJob(request, env, env.HERMES_WORKER_KEY);
   if (request.method === "POST" && url.pathname === "/hermes/internal/claim") return claimJob(request, env);
 
   const publicMatch = url.pathname.match(/^\/hermes\/jobs\/([A-Za-z0-9._-]+)$/);
-  if (request.method === "GET" && publicMatch) return getJob(request, env, publicMatch[1], env.SWITCHBOARD_API_KEY);
+  if (request.method === "GET" && publicMatch) return getJob(request, env, publicMatch[1], submitSecrets);
 
   const internalMatch = url.pathname.match(/^\/hermes\/internal\/jobs\/([A-Za-z0-9._-]+)$/);
   if (request.method === "GET" && internalMatch) return getJob(request, env, internalMatch[1], env.HERMES_WORKER_KEY);
