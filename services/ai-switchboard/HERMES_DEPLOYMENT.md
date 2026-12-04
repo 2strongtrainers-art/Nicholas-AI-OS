@@ -68,6 +68,25 @@ namespace, Codespace or paid model route.
    traffic confirmation below. Health must identify this Worker and report both
    queue and worker credential configured.
 
+### Recover when latest contains an unpublished credential change
+
+After reviewing the exact staged version, the same workflow accepts paired
+`active_version_id` and `reviewed_latest_version_id` inputs. Both must be exact
+UUIDs matching the live account state. A changed active deployment or a different
+new upload stops the run. The normal staged-version guard remains unchanged
+when these recovery inputs are omitted.
+
+Recovery builds the same reviewed TypeScript entry and text imports tested in
+CI, then stages it on the existing Worker with `deploy=false` through Cloudflare's
+[Workers Versions API](https://developers.cloudflare.com/api/resources/workers/subresources/beta/subresources/workers/subresources/versions/methods/create/).
+Every existing binding uses `type=inherit` and the exact active version UUID;
+secret values never leave Cloudflare. The only extra bindings permitted are
+verified missing KV restoration and previously missing repository model defaults.
+The candidate's manifest, active deployment and latest-version identity must all
+pass checks before the existing promotion/rollback code runs. The scoped API
+token stays in the same encrypted GitHub environment. No Worker, KV namespace,
+credential or host is created by this recovery.
+
 On promotion or verification failure, the script restores and verifies the prior
 version only if its candidate is still active. It leaves another operator's newer
 version alone. Manual recovery uses existing Cloudflare version history and the
@@ -153,6 +172,7 @@ installed version remains **UNKNOWN** until host administration verifies it.
 | Hosted release attempt | [run 47415948793](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47415948793), source `54d510dc0cec8d368cb7f58515828ab2d91147d7`; exact verified namespace supplied. Stopped at 20:11:17.465Z because a newer staged version needs review, before upload/promotion | BLOCKED; traffic unchanged |
 | Staged-version inspection | [run 47417097753](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47417097753), verified at 20:18:14.474Z / 12:18:14 p.m. PST; active version remains `ab37ed7b-90fd-45bb-b268-2aeba9652f0a`. Latest uploaded version `b3ea9be4-f510-4a62-8d7c-91df6023bb25`, created 19:10:19.163567Z, is not active and has no source SHA/tag. Binding metadata matches production, but secret values are opaque | PASS, read-only; staged source/credential provenance still needs review |
 | Muse key and independent jobs | Preflight confirms MUSE_HERMES_KEY absent. Email verification led to account-creation onboarding; stopped before creating any account or accepting terms. Existing Phil conversation not reached | BLOCKED on existing-account authentication and secure provisioning |
+| Cloudflare owner authentication and staged-key provenance | Owner completed sign-in. Dashboard history identifies unpublished `b3ea9be4` as “Updated secret: HERMES_WORKER_KEY” at 19:10:19 UTC; active `ab37ed7b` remains at 100%. Preserve the active binding through explicit version inheritance | VERIFIED; recovery deployment pending |
 | Cross-agent retrieval | Both assistants' own receipts required after deployment | NOT VERIFIED |
 | Linux persistence/version | Host administrative endpoint and service evidence unavailable; completed Linux job alone is insufficient | UNKNOWN |
 
@@ -162,7 +182,7 @@ PRs [#229](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/229) and [
 
 Cloudflare uploads inherit bindings from the latest uploaded version, which may differ from the active version; matching secret names do not prove identical secret values. [Official inheritance behavior](https://developers.cloudflare.com/workers/observability/errors/#inherit-binding-errors-10057). Keep the staged-version guard. Inspect the unpublished version's source and credential-change provenance through the existing authorized Cloudflare account before another upload. Do not treat a metadata match as authority to reuse unknown staged credentials.
 
-The browser's Cloudflare sign-in did not complete; its first response requested Turnstile verification, and one normal sign-in recovery did not reach the account. Owner sign-in is needed for further account administration. The existing Muse email was owner-confirmed, but verification opened a new-account birthday/terms screen rather than Phil; no new account was created and no terms were accepted. Use the existing account's supported login, not onboarding. Once access is restored, configure the absent Muse key through secure settings and run the two-assistant acceptance above. Obtain the actual Linux host's administrative access to verify persistence and installed version; do not install another runner or enable maintenance to work around that missing access.
+Owner has now completed Cloudflare sign-in. Dashboard history confirmed that the unpublished version updated the worker credential; the active credential must be retained. The paired recovery inputs above allow this without copying or rotating any secret. The existing Muse email was owner-confirmed, but verification opened a new-account birthday/terms screen rather than Phil; no new account was created and no terms were accepted. Use the existing account's supported login, not onboarding. Once access is restored, configure the absent Muse key through secure settings and run the two-assistant acceptance above. Obtain the actual Linux host's administrative access to verify persistence and installed version; do not install another runner or enable maintenance to work around that missing access.
 
 Do not call this rollout complete until both assistants' jobs and cross-agent
 retrieval pass against the deployed release and persistent non-Mac operation is verified.
