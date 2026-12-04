@@ -51,3 +51,45 @@ test('read-only create, claim, progress, complete and read lifecycle', async () 
   const final = JSON.parse(values.get('hermes:job:'+job.id));
   assert.equal(final.profile,'research_readonly'); assert.equal(final.result,'done'); assert.deepEqual(final.log,['started']);
 });
+
+test('scoped Muse key submits and reads public jobs but cannot touch internal routes', async () => {
+  const values = new Map();
+  const env = {
+    SWITCHBOARD_API_KEY: 'test-user',
+    HERMES_WORKER_KEY: 'test-worker',
+    MUSE_HERMES_KEY: 'test-muse',
+    HERMES_JOBS: {
+      get: async k => values.has(k) ? JSON.parse(values.get(k)) : null,
+      put: async (k, v) => values.set(k, v),
+      list: async () => ({ keys: Array.from(values.keys(), name => ({ name })) }),
+    },
+  };
+  const call = (method, path, body, auth) => routeHermesJobs(new Request('https://test.example' + path, {
+    method,
+    headers: { authorization: `Bearer ${auth}`, 'content-type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  }), env);
+
+  // Muse key: create + list + get on the public endpoints.
+  const created = await call('POST', '/hermes/jobs', { task: 'muse research' }, 'test-muse');
+  assert.equal(created.status, 202);
+  const { job } = await created.json();
+  assert.equal((await call('GET', '/hermes/jobs', undefined, 'test-muse')).status, 200);
+  assert.equal((await call('GET', '/hermes/jobs/' + job.id, undefined, 'test-muse')).status, 200);
+
+  // Muse key: rejected on every internal (worker-only) route.
+  assert.equal((await call('POST', '/hermes/internal/claim', {}, 'test-muse')).status, 401);
+  assert.equal((await call('POST', '/hermes/internal/jobs', { task: 'x' }, 'test-muse')).status, 401);
+  assert.equal((await call('GET', '/hermes/internal/jobs/' + job.id, undefined, 'test-muse')).status, 401);
+  assert.equal((await call('POST', '/hermes/internal/jobs/' + job.id, { status: 'completed', result: 'forged' }, 'test-muse')).status, 401);
+
+  // NK bearer keeps working on the public endpoints (ChatGPT path unchanged).
+  assert.equal((await call('GET', '/hermes/jobs/' + job.id, undefined, 'test-user')).status, 200);
+  // Worker key still cannot use the public endpoints.
+  assert.equal((await call('GET', '/hermes/jobs/' + job.id, undefined, 'test-worker')).status, 401);
+});
+
+test('unset Muse key fails closed on the public endpoints', async () => {
+  const { post } = setup(); // setup() env has no MUSE_HERMES_KEY
+  assert.equal((await post('/hermes/jobs', { task: 'research' }, 'test-muse')).status, 401);
+});
