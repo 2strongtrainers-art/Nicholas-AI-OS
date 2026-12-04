@@ -35,6 +35,7 @@ class HostedDeploymentTests(unittest.TestCase):
         responses = [
             json.dumps({"id": "deployment", "versions": [{"version_id": CURRENT, "percentage": 100}]}),
             json.dumps(version(CURRENT, CURRENT_BINDINGS)),
+            json.dumps([{"id": CURRENT}]),
             json.dumps({"id": "deployment", "versions": [{"version_id": CURRENT, "percentage": 100}]}),
         ]
         with (
@@ -47,18 +48,22 @@ class HostedDeploymentTests(unittest.TestCase):
         self.assertEqual(provider.call_args_list, [
             call("deployments", "status", "--json"),
             call("versions", "view", CURRENT, "--json"),
+            call("versions", "list", "--json"),
             call("deployments", "status", "--json"),
         ])
         smoke.assert_called_once_with(True)
         receipt = json.loads(output.call_args.args[0].split(" ", 1)[1])
         self.assertEqual(receipt["hermes_namespace_id"], "c" * 32)
         self.assertFalse(receipt["production_mutated"])
+        self.assertTrue(receipt["latest_is_active"])
+        self.assertTrue(receipt["latest_bindings_match_active"])
         self.assertNotIn("test-only", output.call_args.args[0])
 
     def test_preflight_rejects_an_active_deployment_change(self):
         responses = [
             json.dumps({"id": "deployment", "versions": [{"version_id": CURRENT, "percentage": 100}]}),
             json.dumps(version(CURRENT, CURRENT_BINDINGS)),
+            json.dumps([{"id": CURRENT}]),
             json.dumps({"id": "other", "versions": [{"version_id": CANDIDATE, "percentage": 100}]}),
         ]
         with (
@@ -68,7 +73,33 @@ class HostedDeploymentTests(unittest.TestCase):
         ):
             with self.assertRaisesRegex(RuntimeError, "changed during preflight"):
                 deploy.main()
-        self.assertEqual(provider.call_count, 3)
+        self.assertEqual(provider.call_count, 4)
+
+    def test_preflight_inspects_an_unpublished_version_without_promoting_it(self):
+        staged = version(CANDIDATE, CURRENT_BINDINGS, SHA)
+        staged["metadata"] = {"created_on": "2026-12-04T20:00:00Z"}
+        responses = [
+            json.dumps({"id": "deployment", "versions": [{"version_id": CURRENT, "percentage": 100}]}),
+            json.dumps(version(CURRENT, CURRENT_BINDINGS)),
+            json.dumps([{"id": CURRENT}, {"id": CANDIDATE}]),
+            json.dumps(staged),
+            json.dumps({"id": "deployment", "versions": [{"version_id": CURRENT, "percentage": 100}]}),
+        ]
+        with (
+            patch.dict(os.environ, {**ENV, "SWITCHBOARD_PREFLIGHT_ONLY": "true"}, clear=True),
+            patch.object(deploy, "wrangler", side_effect=responses) as provider,
+            patch.object(deploy, "verify_live"),
+            patch("builtins.print") as output,
+        ):
+            deploy.main()
+        receipt = json.loads(output.call_args.args[0].split(" ", 1)[1])
+        self.assertFalse(receipt["latest_is_active"])
+        self.assertEqual(receipt["latest_version"], CANDIDATE)
+        self.assertEqual(receipt["latest_tag_sha"], SHA)
+        self.assertTrue(receipt["latest_bindings_match_active"])
+        self.assertTrue(all(call.args[:2] in {
+            ("versions", "list"), ("versions", "view"), ("deployments", "status")
+        } for call in provider.call_args_list))
 
     def test_requires_trusted_main_and_connection_before_any_provider_call(self):
         for env in [{}, {**ENV, "GITHUB_REF": "refs/heads/test"}, {**ENV, "CLOUDFLARE_API_TOKEN": ""}]:

@@ -181,6 +181,15 @@ def main():
         # Read the active association through the existing deployment credential.
         # Never upload, promote, roll back, print secret values, or call a model.
         queue = existing.get("HERMES_JOBS", {})
+        latest = json.loads(wrangler("versions", "list", "--json"))[-1]
+        staged = current if latest["id"] == current_id else get_version(latest["id"])
+        annotations = staged.get("annotations") or {}
+        tag = annotations.get("workers/tag", "")
+        source_sha = annotations.get("workers/commit_sha", "")
+        try:
+            staged_matches_active = binding_manifest(bindings(staged)) == binding_manifest(existing)
+        except ValueError:
+            staged_matches_active = False
         verify_live(queue.get("type") == "kv_namespace")
         if active_version() != (deployed_id, current_id):
             raise RuntimeError("The active deployment changed during preflight. Review before deploying.")
@@ -190,6 +199,12 @@ def main():
             "active_version": current_id,
             "hermes_namespace_id": queue.get("namespace_id"),
             "binding_names": sorted(existing),
+            "latest_version": latest["id"],
+            "latest_is_active": latest["id"] == current_id,
+            "latest_tag_sha": tag if isinstance(tag, str) and re.fullmatch(r"[0-9a-f]{40}", tag) else None,
+            "latest_source_sha": source_sha if isinstance(source_sha, str) and re.fullmatch(r"[0-9a-f]{40}", source_sha) else None,
+            "latest_created_at": staged.get("metadata", {}).get("created_on"),
+            "latest_bindings_match_active": staged_matches_active,
             "model_probe": "skipped",
             "production_mutated": False,
         }, sort_keys=True))

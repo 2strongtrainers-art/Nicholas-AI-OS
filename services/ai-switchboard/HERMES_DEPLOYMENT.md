@@ -56,7 +56,7 @@ namespace, Codespace or paid model route.
 2. Run the existing workflow with **preflight_only=true**. It reads the active
    version and binding metadata, verifies public health/schema/auth, and confirms
    the version did not change. The receipt reports the live `hermes_namespace_id`
-   and binding names without secret values. It never uploads, moves traffic,
+   and binding names without secret values. It also inspects the latest uploaded version, source commit tags and whether its binding metadata matches production. Secret values remain opaque. It never uploads, moves traffic,
    rolls back or calls a model.
 3. Review the receipt. Deploy with **preflight_only=false**, supplying the verified
    existing namespace ID. Blank inherits the active association; it does not
@@ -147,9 +147,11 @@ installed version remains **UNKNOWN** until host administration verifies it.
 | Local PR validation | Typecheck, 15 Switchboard tests and 30 existing Python tests passed | PASS, synthetic/local scope |
 | Production health | December 4 browser: correct Worker, v1.2.0, queue and worker key configured | PASS, availability only |
 | Prior Linux completion | `hermes-mx9e6zo1-8a9f984e`; NK independently retrieved it in this continuation. Created 19:44:23.569Z, started 19:46:00.033Z, completed 19:47:17.129Z; research_readonly, openrouter/free, Linux logs | VERIFIED_SCOPE, prior release |
-| Live NK update | Existing Action refreshed: seven operations including list; Mac execution wording removed; bearer/owner additions preserved | UPDATED; fresh job pending |
-| Hosted release | Initial deployment click stopped by automatic review until live production KV association is independently confirmed | BLOCKED on preflight |
-| Muse key and independent jobs | No authenticated Muse session or secure key receipt observed yet | NOT VERIFIED |
+| Live NK update | Existing Action refreshed: seven operations including list; Mac execution wording removed; bearer/owner additions preserved | UPDATED |
+| Fresh ChatGPT acceptance | `hermes-mx9eyfqr-855e745d`; created 20:05:44.115Z, started 20:06:26.400Z, completed 20:07:09.175Z. Returned the expected `CHATGPT_HERMES_ACCEPTANCE_20261204_A` marker, public KV explanation and official docs; Linux logs, research_readonly, openrouter/free. Same ID retrieved independently after completion | PASS against prior production release |
+| Read-only production preflight | [run 47415720776](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47415720776), receipt at 20:10:06.719Z / 12:10:06 p.m. PST; active version `ab37ed7b-90fd-45bb-b268-2aeba9652f0a`, namespace verified, production_mutated=false | PASS |
+| Hosted release attempt | [run 47415948793](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47415948793), source `54d510dc0cec8d368cb7f58515828ab2d91147d7`; exact verified namespace supplied. Stopped at 20:11:17.465Z because a newer staged version needs review, before upload/promotion | BLOCKED; traffic unchanged |
+| Muse key and independent jobs | Preflight confirms MUSE_HERMES_KEY absent. Email verification led to account-creation onboarding; stopped before creating any account or accepting terms. Existing Phil conversation not reached | BLOCKED on existing-account authentication and secure provisioning |
 | Cross-agent retrieval | Both assistants' own receipts required after deployment | NOT VERIFIED |
 | Linux persistence/version | Host administrative endpoint and service evidence unavailable; completed Linux job alone is insufficient | UNKNOWN |
 
