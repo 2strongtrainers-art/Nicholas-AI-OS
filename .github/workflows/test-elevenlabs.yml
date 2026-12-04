@@ -5,10 +5,14 @@ on:
     paths:
       - 'tests/elevenlabs-secret-test.txt'
       - 'scripts/test_elevenlabs.py'
-      - '.github/workflows/test-elevenlabs.yml'
+
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
 
 jobs:
   test-august-nick:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     permissions:
       contents: read

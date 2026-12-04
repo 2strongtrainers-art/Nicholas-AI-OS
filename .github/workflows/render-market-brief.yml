@@ -5,10 +5,14 @@ on:
     paths:
       - 'jobs/market-brief-*.json'
       - 'scripts/render_market_brief.py'
-      - '.github/workflows/render-market-brief.yml'
+
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
 
 jobs:
   render-market-brief:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     permissions:
       contents: read

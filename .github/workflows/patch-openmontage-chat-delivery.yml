@@ -1,15 +1,14 @@
 name: Patch OpenMontage Chat Delivery
 
 on:
-  push:
-    paths:
-      - '.github/workflows/patch-openmontage-chat-delivery.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   patch:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository

@@ -1,11 +1,11 @@
 name: Diagnose Hermes Switchboard Worker
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/diagnose-hermes-switchboard-worker.yml"
   workflow_dispatch:
+
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
 
 jobs:
   diagnose:

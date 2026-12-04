@@ -6,8 +6,11 @@ on:
     paths:
       - "scripts/install_fcc_bridge.sh"
       - "scripts/install_ai_switcher.sh"
-      - ".github/workflows/install-fcc-bridge.yml"
   workflow_dispatch:
+
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
 
 jobs:
   install:

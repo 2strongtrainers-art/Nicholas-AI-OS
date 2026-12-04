@@ -13,6 +13,10 @@ on:
         required: true
         default: false
 
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
+
 jobs:
   council:
     if: ${{ inputs.allow_paid_ai }}

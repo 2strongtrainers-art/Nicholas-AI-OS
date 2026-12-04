@@ -5,10 +5,14 @@ on:
     paths:
       - 'jobs/photo-intro-*.json'
       - 'scripts/render_photo_intro.py'
-      - '.github/workflows/render-photo-intro.yml'
+
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
 
 jobs:
   render-photo-intro:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     permissions:
       contents: read

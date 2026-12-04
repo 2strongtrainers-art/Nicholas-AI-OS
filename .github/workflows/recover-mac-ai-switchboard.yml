@@ -8,6 +8,10 @@ concurrency:
   group: switchboard-production-deploy
   cancel-in-progress: false
 
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
+
 jobs:
   recover:
     if: github.ref == 'refs/heads/main'
