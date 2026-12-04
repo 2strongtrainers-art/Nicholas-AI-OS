@@ -1,5 +1,7 @@
 # Swarm result: portable development environment and Hermes runner acceptance
 
+**Newer acceptance:** [ChatGPT's December 3 Codespaces repair and Chief / Phil follow-up](CODESPACES_ACCEPTANCE_2026-12-03.md) supersedes this historical report's Codespaces blocker and create-a-Codespace instructions. Reuse the existing turbo palm-tree environment; do not create a third. Hermes live execution remains blocked as detailed in the addendum.
+
 **Task:** `swarm/tasks/2026-12-03-portable-dev-environment.md`
 **Executor:** Phil (Muse subagent, Muse VM)
 **Executed:** 2026-12-03 15:59–16:10 PT (2026-12-03T23:59Z–2026-12-04T00:10Z)

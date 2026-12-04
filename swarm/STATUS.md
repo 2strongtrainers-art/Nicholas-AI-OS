@@ -1,6 +1,6 @@
 # Swarm STATUS — single source of truth
 
-Updated: 2026-12-03 (Phil runtime sync). ChatGPT: report swarm state from this file only. No result file = not executed.
+Updated: 2026-12-03 (Phil runtime sync + ChatGPT Codespaces acceptance). ChatGPT: report swarm state from this file only. No result file = not executed.
 
 ## Runtime
 - Execution runtime: Phil (Muse) — subagent swarms, tools pipeline, crons, connectors.
@@ -11,7 +11,7 @@ Updated: 2026-12-03 (Phil runtime sync). ChatGPT: report swarm state from this f
 ## Queue
 | Task | Status | Result |
 | --- | --- | --- |
-| Portable development environment and Hermes live runner acceptance (2026-12-03) | executed 2026-12-03 — CI verified; Codespaces + Hermes runner + model comparison blocked at named components | `swarm/results/portable-dev-environment/RESULT.md` |
+| Portable development environment and Hermes live runner acceptance (2026-12-03) | Phil CI review complete; ChatGPT repaired/tested existing turbo Codespace; persistent Hermes + model comparison blocked; Chief/Phil follow-up acknowledgment unobserved | `swarm/results/portable-dev-environment/RESULT.md`; newer `CODESPACES_ACCEPTANCE_2026-12-03.md` |
 | Ergo carousel consult (PR #218) | filed, awaiting owner merge | Producer review requested; nothing posts without owner's tap |
 
 ## Recently completed (executed by Phil, evidence in this repo / Phil's workspace)
