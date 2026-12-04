@@ -11,10 +11,11 @@ Updated: 2026-12-03 (Phil runtime sync). ChatGPT: report swarm state from this f
 ## Queue
 | Task | Status | Result |
 | --- | --- | --- |
-| Portable development environment and Hermes live runner acceptance (2026-12-03) | in progress (Phil, started 2026-12-03) | `swarm/tasks/2026-12-03-portable-dev-environment.md`; result pending |
+| Portable development environment and Hermes live runner acceptance (2026-12-03) | executed 2026-12-03 — CI verified; Codespaces + Hermes runner + model comparison blocked at named components | `swarm/results/portable-dev-environment/RESULT.md` |
 | Ergo carousel consult (PR #218) | filed, awaiting owner merge | Producer review requested; nothing posts without owner's tap |
 
 ## Recently completed (executed by Phil, evidence in this repo / Phil's workspace)
+- 2026-12-03: Portable dev environment acceptance — Dev Container CI verified (run 47227301234, head 7de62b6c, artifact dev-environment-qa-47227301234-1); switchboard queue verified live (`hermes_jobs: true`); Hermes end-to-end blocked on runner host + worker key + OpenRouter credential + Mac LaunchAgent retirement; two-model comparison blocked on a second authorized model. Evidence: `swarm/results/portable-dev-environment/RESULT.md`
 - 2026-12-03: ElevenLabs handoff intake verified (archive SHA-256 exact, approved portrait + avatar opening present, August Nick + eleven_v4 read-verified) — see `swarm/results/elevenlabs-handoff-2026-12-03/RESULT.md`
 - 2026-12-03: AI With Nick Reel 1 posted (owner-approved); Reel 2 filmed + edited, then owner rejected the composite look — production pivoted to ElevenLabs avatar per docs/AVATAR_VIDEO_WORKFLOW.md; avatar generation blocked on owner web sign-in
 - 2026-12-03: TinyFish connected to Phil runtime; Amazon read lane proven (5-step run); KGS mirrors SAFETY4SEA + gCaptain verified readable via TinyFish Fetch
