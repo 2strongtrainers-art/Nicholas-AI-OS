@@ -3,6 +3,11 @@ name: Deploy AI Switchboard on GitHub
 on:
   workflow_dispatch:
     inputs:
+      preflight_only:
+        description: Read live version and binding metadata without uploading or moving traffic
+        type: boolean
+        default: false
+        required: false
       hermes_namespace_id:
         description: Existing production KV namespace ID, verified in Cloudflare (optional)
         type: string
@@ -57,4 +62,5 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           HERMES_JOBS_NAMESPACE_ID: ${{ inputs.hermes_namespace_id }}
+          SWITCHBOARD_PREFLIGHT_ONLY: ${{ inputs.preflight_only }}
         run: python3 ../../scripts/deploy_switchboard_hosted.py

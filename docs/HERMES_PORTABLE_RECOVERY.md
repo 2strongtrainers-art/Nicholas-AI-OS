@@ -1,4 +1,6 @@
-# Run Hermes off the Mac
+# Recover the existing Linux Hermes runner
+
+Use [the shared ChatGPT/Muse runbook](../services/ai-switchboard/HERMES_DEPLOYMENT.md) for current verified configuration and acceptance evidence. This document describes host recovery; its example layout is not proof of an installed service.
 
 The Custom GPT Action sends a `research_readonly` job to
 `nicholas-ai-switchboard`. Workers KV stores the job. One authorized runner

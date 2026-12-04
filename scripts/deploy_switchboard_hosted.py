@@ -177,6 +177,24 @@ def main():
     existing = bindings(current)
     expected = restore_hermes_binding(existing, namespace_id)
 
+    if os.environ.get("SWITCHBOARD_PREFLIGHT_ONLY", "false").lower() == "true":
+        # Read the active association through the existing deployment credential.
+        # Never upload, promote, roll back, print secret values, or call a model.
+        queue = existing.get("HERMES_JOBS", {})
+        verify_live(queue.get("type") == "kv_namespace")
+        if active_version() != (deployed_id, current_id):
+            raise RuntimeError("The active deployment changed during preflight. Review before deploying.")
+        print("SWITCHBOARD_PREFLIGHT_VERIFIED " + json.dumps({
+            "commit": sha,
+            "deployment_id": deployed_id,
+            "active_version": current_id,
+            "hermes_namespace_id": queue.get("namespace_id"),
+            "binding_names": sorted(existing),
+            "model_probe": "skipped",
+            "production_mutated": False,
+        }, sort_keys=True))
+        return
+
     candidate = current_id
     if (current.get("annotations") or {}).get("workers/tag") != sha or binding_manifest(expected) != binding_manifest(existing):
         latest = json.loads(wrangler("versions", "list", "--json"))[-1]

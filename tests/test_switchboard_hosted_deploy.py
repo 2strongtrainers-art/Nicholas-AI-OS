@@ -31,6 +31,45 @@ def version(version_id, bindings, tag=None):
 
 
 class HostedDeploymentTests(unittest.TestCase):
+    def test_preflight_only_reads_active_version_and_never_mutates_production(self):
+        responses = [
+            json.dumps({"id": "deployment", "versions": [{"version_id": CURRENT, "percentage": 100}]}),
+            json.dumps(version(CURRENT, CURRENT_BINDINGS)),
+            json.dumps({"id": "deployment", "versions": [{"version_id": CURRENT, "percentage": 100}]}),
+        ]
+        with (
+            patch.dict(os.environ, {**ENV, "SWITCHBOARD_PREFLIGHT_ONLY": "true"}, clear=True),
+            patch.object(deploy, "wrangler", side_effect=responses) as provider,
+            patch.object(deploy, "verify_live") as smoke,
+            patch("builtins.print") as output,
+        ):
+            deploy.main()
+        self.assertEqual(provider.call_args_list, [
+            call("deployments", "status", "--json"),
+            call("versions", "view", CURRENT, "--json"),
+            call("deployments", "status", "--json"),
+        ])
+        smoke.assert_called_once_with(True)
+        receipt = json.loads(output.call_args.args[0].split(" ", 1)[1])
+        self.assertEqual(receipt["hermes_namespace_id"], "c" * 32)
+        self.assertFalse(receipt["production_mutated"])
+        self.assertNotIn("test-only", output.call_args.args[0])
+
+    def test_preflight_rejects_an_active_deployment_change(self):
+        responses = [
+            json.dumps({"id": "deployment", "versions": [{"version_id": CURRENT, "percentage": 100}]}),
+            json.dumps(version(CURRENT, CURRENT_BINDINGS)),
+            json.dumps({"id": "other", "versions": [{"version_id": CANDIDATE, "percentage": 100}]}),
+        ]
+        with (
+            patch.dict(os.environ, {**ENV, "SWITCHBOARD_PREFLIGHT_ONLY": "true"}, clear=True),
+            patch.object(deploy, "wrangler", side_effect=responses) as provider,
+            patch.object(deploy, "verify_live"),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "changed during preflight"):
+                deploy.main()
+        self.assertEqual(provider.call_count, 3)
+
     def test_requires_trusted_main_and_connection_before_any_provider_call(self):
         for env in [{}, {**ENV, "GITHUB_REF": "refs/heads/test"}, {**ENV, "CLOUDFLARE_API_TOKEN": ""}]:
             with patch.dict(os.environ, env, clear=True), patch.object(deploy, "wrangler") as provider:

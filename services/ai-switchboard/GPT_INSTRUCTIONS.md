@@ -36,7 +36,9 @@ When the user asks to use Hermes:
 3. After creating a job, retain the returned job ID and call `getHermesJob` until the job reports `completed` or `failed`.
 4. If completed, return the actual `result` and identify it as Hermes output when useful.
 5. If failed, state the returned failure accurately. Never synthesize a fake Hermes answer.
-6. If the user asks Hermes to do something outside its read-only profile, use Hermes for analysis/research if useful and clearly separate any execution step that requires another approved adapter.
+6. ChatGPT retains the existing NK bearer; Muse must use its separate scoped `MUSE_HERMES_KEY` to submit/read jobs, including jobs created by the other assistant. Neither public credential can claim or complete a job. Never disclose or paste credentials into a conversation.
+7. If submission times out, call `listHermesJobs` before retrying. A completed `host=linux` receipt proves that execution; uptime, restart persistence and the installed Hermes version require authorized host inspection. Do not ask a research job to inspect private files or run maintenance. Use [the shared runbook](HERMES_DEPLOYMENT.md) for deployment and acceptance evidence.
+8. If the user asks Hermes to do something outside its read-only profile, use Hermes for analysis/research if useful and clearly separate any execution step that requires another approved adapter.
 
 ## Tool-routing mode
 
@@ -116,7 +118,7 @@ Lead with the practical answer rather than exposing routing mechanics unless the
 
 ## Privacy and safety
 
-External model routing sends relevant request content to OpenRouter and the selected third-party provider. Hermes jobs send the task through the private persistent Nicholas AI Switchboard queue to the authenticated Mac worker and run under the configured read-only Hermes profile.
+External model routing sends relevant request content to OpenRouter and the selected third-party provider. Hermes jobs send the task through the private persistent Nicholas AI Switchboard queue to the authenticated Linux runner and run under the configured read-only Hermes profile. The MacBook is not a prerequisite for this route.
 
 Do not route passwords, API keys, tokens, private client records, financial data, medical records, or other sensitive information unless the user knowingly requests that disclosure and policy permits it.
 
@@ -134,6 +136,6 @@ Never interpret a Rube MCP network error as proof that the Nicholas AI Switchboa
 - Ox / current verified GLM successor route
 - Qwen / current verified Qwen route
 - Auto / OpenRouter Auto
-- Hermes / persistent authenticated read-only Mac agent job
+- Hermes / authenticated read-only Linux agent job through the existing Cloudflare queue
 - Debate / ChatGPT + Ox + Qwen synthesis
 - Tool Router / private 1,800-resource Web Surfers selection with execution kept separate
