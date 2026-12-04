@@ -52,18 +52,14 @@ Authentication type: API key / Bearer.
 
 The bearer value must never be committed, printed into documentation, pasted into issues, or exposed in chat logs.
 
-The existing key is stored in macOS Keychain under the Switchboard deployment setup. On the authorized Mac, the helper installed by the deployment script is:
-
-`ai-switchboard-key-copy`
-
-That helper copies the key to the clipboard without printing it.
+Preserve the existing bearer already saved in the GPT Action and the Worker secret `SWITCHBOARD_API_KEY`. Refreshing the schema does not require copying or rotating that key. Recovery must use an existing authorized secure credential store; a MacBook or Keychain copy is not a prerequisite for the current Cloudflare/Linux route. Muse uses a separate scoped secret, `MUSE_HERMES_KEY`; it must never receive the worker credential. See the [shared Hermes runbook](HERMES_DEPLOYMENT.md).
 
 ## GPT editor configuration
 
 1. Open the existing eligible GPT in the web GPT editor.
-2. Replace/update its Instructions with the current contents of `services/ai-switchboard/GPT_INSTRUCTIONS.md`.
+2. Review its current Instructions and incorporate `services/ai-switchboard/GPT_INSTRUCTIONS.md` while preserving owner-specific additions.
 3. In Actions, import the OpenAPI schema from the production `/openapi.json` URL.
-4. Configure Bearer API-key authentication using the existing Switchboard key from Keychain.
+4. Preserve the existing Bearer API-key authentication. Configure recovery only through authorized secure credential handling if it is actually missing.
 5. If the editor asks for a privacy policy URL for the selected sharing level, use the production `/privacy` endpoint only if the editor accepts it for that purpose and the intended sharing policy is appropriate.
 6. Test in Preview before relying on the GPT.
 7. Apply/update the GPT only after the tests below pass.
@@ -139,7 +135,7 @@ Sharing an Action-enabled GPT depends on current OpenAI plan/workspace rules. Do
 
 Do not configure the GPT Action against production as complete until the live endpoint shows v1.1.0 and `/openapi.json` contains operationId `routeNicholasTool` for `POST /tools/route`.
 
-The deployment workflow and queued Mac maintenance job are designed to verify this condition without exposing secrets.
+Use the existing GitHub-hosted deployment workflow and the shared Hermes runbook to verify the current schema, production release and completed Linux jobs without exposing secrets. The v1.1.0 checks above are historical minimums, not proof of a current deployment.
 
 ## Source of truth
 
