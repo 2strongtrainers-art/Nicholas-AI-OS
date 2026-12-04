@@ -10,8 +10,17 @@ on:
       - 'jobs/**/*.json'
       - '.github/workflows/validate-jobs.yml'
 
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-json:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository

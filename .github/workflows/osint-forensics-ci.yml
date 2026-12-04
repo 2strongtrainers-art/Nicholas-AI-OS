@@ -19,8 +19,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   python-safety:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -33,6 +38,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_osint_http.py' -v
 
   docker-offline:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -60,6 +66,7 @@ jobs:
           python -c 'import json,os,hashlib,pathlib; root=pathlib.Path(os.environ["RUNNER_TEMP"])/"osint-ci"; d=json.loads((root/"reports/synthetic.json").read_text()); assert d["source_sha256"]==hashlib.sha256((root/"evidence/synthetic.png").read_bytes()).hexdigest(); assert not d["sensitive_metadata_included"]; assert d["tools"]["exiftool"]["status"]=="ok"; assert "c2patool" in d["tools"]'
 
   gateway-validation:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

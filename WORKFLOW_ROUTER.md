@@ -116,6 +116,11 @@ Prefer, in order:
 Never expose secrets in repository source files. Secrets must be entered through GitHub Actions Secrets or another secure credential store.
 
 ## QA Gate
+For GitHub workflow execution and scheduled health, use the existing watchdog's
+[operations report](docs/WORKFLOW_OPERATIONS.md). Preserve its scoped status and
+the exact linked run; a green wrapper, skipped check or artifact does not prove
+downstream completion or acknowledgment.
+
 Before calling a workflow complete:
 - Verify current facts against appropriate sources.
 - Confirm code/workflow execution when execution is required.

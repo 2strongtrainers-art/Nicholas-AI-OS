@@ -9,8 +9,13 @@ permissions:
   pull-requests: write
   issues: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   review:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     env:
       QODER_TOKEN: ${{ secrets.QODER_PERSONAL_ACCESS_TOKEN }}

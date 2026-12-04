@@ -5,13 +5,16 @@ on:
     branches: [main]
     paths:
       - "scripts/run_atlas_hermes_red_team.py"
-      - ".github/workflows/atlas-hermes-red-team.yml"
   workflow_dispatch:
     inputs:
       focus:
         description: "Optional Atlas red-team focus"
         required: false
         default: "Full Atlas discovery, workflows, trust, mobile, retention, and monetization red-team"
+
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
 
 jobs:
   red-team:

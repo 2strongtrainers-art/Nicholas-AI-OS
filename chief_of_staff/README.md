@@ -26,6 +26,14 @@ Five native TinyFish monitors were configured for the TriValley homepage, coachi
 
 ## Live operation
 
+For GitHub automation exceptions, read the latest **Automation Backbone Watchdog**
+run summary and `workflow-health-<run>-<attempt>` artifact using the
+[workflow operations guide](../docs/WORKFLOW_OPERATIONS.md). This extends the
+existing Chief review with scoped execution evidence for all scheduled workflows.
+Read the Mac Automation Health issue separately, preserve `BLOCKED`, `STALE` and
+`UNKNOWN`, and verify domain output before claiming completion. A prepared report
+does not establish automated delivery to the Chief or receiver acknowledgment.
+
 Open Scheduled in ChatGPT to manage the Chief, weekly business and content review, and monthly Advisor tasks. The scheduled prompts are the connected-app execution path. The Chief compares the latest result available to its runner. The owner can replay a brief manually or give follow-up instructions using its item numbers. Private source links and the owner plan belong in ChatGPT and the original connected services. This repository carries workflow code and synthetic data.
 
 The one-page plan can be an owner-editable document. Pass its source when running the portable repo skill. Agent hosts with permission to read it can supply the live plan in their own context. The Advisor uses current owner-approved goals and labels draft material as provisional.

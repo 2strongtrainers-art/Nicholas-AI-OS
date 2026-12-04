@@ -5,8 +5,13 @@ on:
     paths:
       - 'jobs/build-news-broll-*.txt'
 
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
+
 jobs:
   build-broll:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     permissions:
       contents: write

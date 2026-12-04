@@ -5,10 +5,14 @@ on:
     paths:
       - 'jobs/client-brief-*.json'
       - 'scripts/render_client_brief.py'
-      - '.github/workflows/render-client-brief.yml'
+
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
 
 jobs:
   render-client-brief:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     permissions:
       contents: read

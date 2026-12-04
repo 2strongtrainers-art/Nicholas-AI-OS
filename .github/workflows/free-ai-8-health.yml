@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   health:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     env:
       ALLOW_PAID_AI: 'false'

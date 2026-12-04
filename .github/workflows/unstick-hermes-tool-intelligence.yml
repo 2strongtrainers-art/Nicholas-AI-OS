@@ -1,18 +1,19 @@
 name: Reset Stale Hermes Tool Intelligence Run
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/unstick-hermes-tool-intelligence.yml"
   workflow_dispatch:
 
 concurrency:
   group: hermes-tool-intelligence-parallel
   cancel-in-progress: true
 
+# Jobs that publish retain their narrower job-level write override.
+permissions:
+  contents: read
+
 jobs:
   release-runner:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - name: Release stale Hermes concurrency slot
