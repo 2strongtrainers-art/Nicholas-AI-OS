@@ -1,6 +1,6 @@
 # Nicholas AI OS — portable development & bounded agent evaluation
 
-Status: source scaffold, **not a verified local Mac installation or persistent Hermes executor**. This complements rather than replaces `AGENTS.md`, `WORKFLOW_ROUTER.md`, and `docs/HERMES_PORTABLE_RECOVERY.md`.
+Status: container build verified by CI; Codespaces acceptance must be checked separately. **Not a local Mac installation or persistent Hermes executor**. This complements rather than replaces `AGENTS.md`, `WORKFLOW_ROUTER.md`, and `docs/HERMES_PORTABLE_RECOVERY.md`.
 
 ## What this deploys
 
@@ -12,7 +12,7 @@ Status: source scaffold, **not a verified local Mac installation or persistent H
 
 ## Use on iPhone without a Mac
 
-1. Open [Nicholas-AI-OS](https://github.com/2strongtrainers-art/Nicholas-AI-OS) on GitHub, choose **Code → Codespaces → Create codespace on main** after the reviewed change is merged.
+1. Reuse an existing Nicholas-AI-OS Codespace from [Your Codespaces](https://github.com/codespaces). The owner already has two; do not create a third. Inspect repository status, untracked files, submodules and local commits before switching branches or stopping a duplicate. Stop rather than delete unused Codespaces unless deletion is explicitly approved.
 2. Check available Codespaces minutes and spending limits first. This uses GitHub cloud compute; it is **not** free unlimited hosting or a 24/7 Hermes worker.
 3. In VS Code's browser terminal run `python3 -m unittest discover -s tests -p test_dev_environment.py -v`.
 4. Use `python3 scripts/dev_agent_smoke.py` to verify proposal isolation. Its `VERIFIED_SYNTHETIC` status is deliberately **not** an agent-execution proof.
@@ -45,6 +45,12 @@ Then run `python3 scripts/model_cost_compare.py /path/to/private-observations.js
 Keep `ALLOW_PAID_AI=false`, `ALLOW_APOLLO_CREDIT_SPEND=false` and `ALLOW_OUTBOUND_SEND=false` unless separately authorized. Continue to use the existing Switchboard and Hermes job source of truth. The existing swarm protocol in `.agents/skills/trivalley-chief-of-staff/references/swarm-access-protocol.md` records Phil/Muse as the actual executor; a task committed to `swarm/tasks/` does not mean Phil consumed it. Full agent end-to-end acceptance requires a real runner heartbeat, one claimed research-only job, an actual completed result, and an acknowledged recipient.
 
 Neither the Dev Container nor GitHub Actions should be given Docker socket access or production secrets by default. Treat third-party agent code as untrusted; perform code review and use restricted read-only credentials.
+
+## Codespaces workspace ownership
+
+Codespaces provisions the workspace using `docker exec -u root ... chown -R node /workspaces` before opening the development session. Dropping every capability caused both December 3 Codespaces to fall back to recovery mode after a successful image build. `compose.yaml` now adds only `CHOWN` back for this provisioning operation. All other capabilities remain dropped; `no-new-privileges` remains enabled. The interactive `node` session must be non-root with zero effective capabilities. CI checks the ownership operation and these runtime restrictions rather than relying only on a container build.
+
+The development image intentionally has no Docker daemon, host socket or nested-container privilege. Docker Compose builds are verified on the GitHub Actions host; an absent Docker command inside the protected development session is not evidence that the host build failed. Do not add host Docker access merely to make that command succeed.
 
 ## Verification levels
 

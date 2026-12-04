@@ -17,5 +17,10 @@ services:
     privileged: false
     cap_drop:
       - ALL
+    # Codespaces assigns /workspaces to remoteUser with a root-only chown.
+    # The node session still has no effective capabilities; keep all other
+    # capabilities dropped and prevent setuid/file-capability escalation.
+    cap_add:
+      - CHOWN
     security_opt:
       - no-new-privileges:true
