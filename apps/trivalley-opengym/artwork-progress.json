@@ -47,15 +47,15 @@
     "savedCandidateResults": 25,
     "rejectedWrongMovementCount": 5,
     "sourceGIFsRetrieved": 25,
-    "sourceReviewScope": "25 exact GIFs retrieved and visually sampled; source/prose discrepancies and movement holds retained privately. Some transparent frame overlays prevent definitive variant clearance. Qualified movement and physical iPhone unverified.",
+    "sourceReviewScope": "25 exact source GIFs re-retrieved and matched their recorded SHA-256 digests; all 25 selected candidates received operator visual comparison. 10 selected exercise cards were repaired in this private continuation. Catalogue prose/source conflicts remain documented privately. Operator review does not establish owner likeness acceptance, qualified human movement acceptance or physical iPhone acceptance.",
     "candidateId": "0437",
     "candidateSha256": "f19315e0952eae3cf18a659a0d67782547dea6eb40267ea7a31ce1cbb7b5ea76",
-    "privateReviewFile": "TriValley_Batch30_PRIVATE_REVIEW_2026-11-24.zip",
-    "privateReviewZipSha256": "1fa7873dabe6efcbbf560674874fdd49d53df3c14bb0d1586cc47810fce8cc55",
+    "privateReviewFile": "TriValley_Batch30_PRIVATE_REVIEW_2026-12-04.zip",
+    "privateReviewZipSha256": "3455978ee6eb12d5a517eeccff6f5eb05128e85d175b37334f780a0e95215151",
     "ownerLikenessApproval": "PENDING",
     "qualifiedHumanMovementReview": "UNVERIFIED",
     "physicalIPhone": "UNVERIFIED",
-    "nextStep": "Carryover0443v2retains rotation-clarity hold;1334v2improves finish alignment. All25remain private and require owner/qualified acceptance. Batch31 separately holds25drafts with3visual revisions.",
+    "nextStep": "Review the 25 selected cards in the refreshed private package for exact owner likeness and movement acceptance. No further operator-identified visual repair is recorded at this checkpoint. ID 1332 includes documented toe contact as a support adaptation. Whether that contact matches the exact source variant remains unverified; owner/qualified movement review is still required. Keep all 25 private and undeployed until acceptance and a separately verified release. The 813 illustrated/511 remaining target is conditional. Batch 31 is unchanged.",
     "releaseGate": "NO_NEW_ARTWORK_PUBLICATION",
     "candidateIds": [
       "1742",
@@ -86,38 +86,418 @@
     ],
     "candidateSha256s": {
       "1742": "1a653691a1fedf0bc34f5d1c698330086a0fae30a3f769a93cb3aa0cf2d561f7",
-      "1743": "332482a70f47363434d738520e58167a417659b191d3b31ff49df5e4e47de05a",
+      "1743": "f5f077e5c4e4c0373c2a5dbaf5218af8b5b17d02bebf69a97c7733e56047474a",
       "0437": "f19315e0952eae3cf18a659a0d67782547dea6eb40267ea7a31ce1cbb7b5ea76",
       "1765": "92821ad4e88da18d8199b3bd8e8cfbbcf3c17de68a507620dc04b0b0115780eb",
-      "0864": "4bc11c967dc7d287d14b94e85bb2cee7b29068fa4708c23634459c0e66296d66",
+      "0864": "f61080abc71cc7d32e735cf2a53bbd9ae92ecda1f3548ad2754acaf373a71b58",
       "5201": "2c447d2691b10a70f050e651189995a79c6fca60ec5743fa2227bbb0da937c45",
       "0438": "f4550b241c7dbdf54a9a2f1a6d1a0c998a83aecbc45db2306e31a990a8643e89",
       "0439": "be0d24226b21ca0a0c1b3c32484cdd4bdb4d3c099e536053cbcfe8d3371c631c",
       "2294": "44484fb1acf0f9b5d4bc684bb4335d212c1050a41d265caa6fc2fa6c0c6456b9",
       "2189": "1f2b9ef5d12c647640f50f4be9e8dff6a5d970d3a9c82b0519b62d8c6f71cf11",
       "1167": "9373ba334fabfe48ea5bf38d8642d771c665ebbe3b49c5ce62d38ef5c5758d3d",
-      "3287": "fd086a64154e447829dd8243d1f07f7794a48a5a1e1507bf6d5d9a633bd34fa2",
-      "1772": "f040a16c8638d0f771ef1fc30f90f7bc66c0274240e5a811d22aa403cb5b2528",
-      "0443": "e78c381d83dabdc3c95fdabaf85fc005ac4201dade173a86267578367eb5dd5f",
-      "3292": "5142babb363676ecc23bf33bbb150d34b9e80d47d6474d3e1f692e15cf092d4d",
-      "1332": "7e58bde631093c5a53a640e52f5840d51c70f2babe4f39e88f35a4163858349c",
+      "3287": "2fa0989435ac052734559dede3d54aa40bfa4515bcccf95f445688e1f8e11320",
+      "1772": "404dc335cf277cfd464a8756deff5ffe2806e554ed561ad5d359e3d59a1a9559",
+      "0443": "b3e415f877d3d958683e02c08ec1254b4712990027ce664bf97f1b81b388d32f",
+      "3292": "5406116cebd8220b5a5b6f782708e20f5b43efac21f2fa56c980312e8e15e324",
+      "1332": "2767f26a689986d871fd84e6f353c637b7a118dd9d14440f2995522e9c9b4a80",
       "1333": "242d417339e4f4f0db4b8d437b54e5568cbc20dbedeb5a736a4e045e8cc928ae",
       "1334": "3372aa97307e0b1e6eac972fa76f000230c296b2827d34ec4b2ac474cb88ac25",
-      "1335": "2af66cda9db37349a9fdf871bf881ea7617252fb6b1aef4d0b111489a453ca88",
-      "1336": "72a8c39a28b844eb9fc005b2bb2b25c1ce17bb4e770edce26c081ff42952a983",
+      "1335": "a6623e0fe197d53bf805f4b20573d060dfd4a561a58ebeea90ba51188fbc997c",
+      "1336": "c05939c38a8bd1c5b27df7d16306b82ac5eed61188ab76f93cca16475468f8e1",
       "1744": "9efeb84bd77c3c00ee8397a89253a12eefb5c08f8fdebe921ff915488c40fa5c",
       "1559": "d7e8f4908acdc32c55294e3ceac61f0aed9429445d7b1415d80bf9f1ab473644",
       "1338": "32b6bb239fe5242e67403d6e6ec5d6f96f918a8e3ff16310c2789ca0058c7c72",
-      "1339": "d22a5fe69c17e37e5002341b2524576b884f5c902b59e74857957751d99d3000",
+      "1339": "cbe55d2485d2d63812c119d73852318ef68bceb39362c6c8513c327674b20fda",
       "1341": "aaeec2c91c325a744b4dca1e9a8d2cb86ba0887188267200c93fa0538123b80d"
     },
-    "previousPrivateReviewFile": "TriValley_Batch30_PRIVATE_PARTIAL_REVIEW_2026-11-24.zip",
-    "previousPrivateReviewZipSha256": "b41eb7bc8c6634dbf90ff7d4dfb4d6c50439d8022dc58089762598cc7098fd78",
+    "previousPrivateReviewFile": "TriValley_Batch30_PRIVATE_REVIEW_2026-11-24.zip",
+    "previousPrivateReviewZipSha256": "1fa7873dabe6efcbbf560674874fdd49d53df3c14bb0d1586cc47810fce8cc55",
     "privateReviewLibraryId": "libfile_fde3_f-af2742e0447481918051354fbdadb49d_05d34ca9816081918921e8c0ed10831c",
     "successfulImageCallsThisContinuation": 2,
-    "remainingVisualRevisionIds": [
-      "0443"
-    ]
+    "remainingVisualRevisionIds": [],
+    "privateReviewHistory": [
+      {
+        "file": "TriValley_Batch30_PRIVATE_PARTIAL_REVIEW_2026-11-24.zip",
+        "sha256": "b41eb7bc8c6634dbf90ff7d4dfb4d6c50439d8022dc58089762598cc7098fd78",
+        "scope": "Earlier partial private review"
+      },
+      {
+        "file": "TriValley_Batch30_PRIVATE_REVIEW_2026-11-24.zip",
+        "sha256": "1fa7873dabe6efcbbf560674874fdd49d53df3c14bb0d1586cc47810fce8cc55",
+        "scope": "Previous complete 25-candidate private review",
+        "candidateSha256s": {
+          "1742": "1a653691a1fedf0bc34f5d1c698330086a0fae30a3f769a93cb3aa0cf2d561f7",
+          "1743": "332482a70f47363434d738520e58167a417659b191d3b31ff49df5e4e47de05a",
+          "0437": "f19315e0952eae3cf18a659a0d67782547dea6eb40267ea7a31ce1cbb7b5ea76",
+          "1765": "92821ad4e88da18d8199b3bd8e8cfbbcf3c17de68a507620dc04b0b0115780eb",
+          "0864": "4bc11c967dc7d287d14b94e85bb2cee7b29068fa4708c23634459c0e66296d66",
+          "5201": "2c447d2691b10a70f050e651189995a79c6fca60ec5743fa2227bbb0da937c45",
+          "0438": "f4550b241c7dbdf54a9a2f1a6d1a0c998a83aecbc45db2306e31a990a8643e89",
+          "0439": "be0d24226b21ca0a0c1b3c32484cdd4bdb4d3c099e536053cbcfe8d3371c631c",
+          "2294": "44484fb1acf0f9b5d4bc684bb4335d212c1050a41d265caa6fc2fa6c0c6456b9",
+          "2189": "1f2b9ef5d12c647640f50f4be9e8dff6a5d970d3a9c82b0519b62d8c6f71cf11",
+          "1167": "9373ba334fabfe48ea5bf38d8642d771c665ebbe3b49c5ce62d38ef5c5758d3d",
+          "3287": "fd086a64154e447829dd8243d1f07f7794a48a5a1e1507bf6d5d9a633bd34fa2",
+          "1772": "f040a16c8638d0f771ef1fc30f90f7bc66c0274240e5a811d22aa403cb5b2528",
+          "0443": "e78c381d83dabdc3c95fdabaf85fc005ac4201dade173a86267578367eb5dd5f",
+          "3292": "5142babb363676ecc23bf33bbb150d34b9e80d47d6474d3e1f692e15cf092d4d",
+          "1332": "7e58bde631093c5a53a640e52f5840d51c70f2babe4f39e88f35a4163858349c",
+          "1333": "242d417339e4f4f0db4b8d437b54e5568cbc20dbedeb5a736a4e045e8cc928ae",
+          "1334": "3372aa97307e0b1e6eac972fa76f000230c296b2827d34ec4b2ac474cb88ac25",
+          "1335": "2af66cda9db37349a9fdf871bf881ea7617252fb6b1aef4d0b111489a453ca88",
+          "1336": "72a8c39a28b844eb9fc005b2bb2b25c1ce17bb4e770edce26c081ff42952a983",
+          "1744": "9efeb84bd77c3c00ee8397a89253a12eefb5c08f8fdebe921ff915488c40fa5c",
+          "1559": "d7e8f4908acdc32c55294e3ceac61f0aed9429445d7b1415d80bf9f1ab473644",
+          "1338": "32b6bb239fe5242e67403d6e6ec5d6f96f918a8e3ff16310c2789ca0058c7c72",
+          "1339": "d22a5fe69c17e37e5002341b2524576b884f5c902b59e74857957751d99d3000",
+          "1341": "aaeec2c91c325a744b4dca1e9a8d2cb86ba0887188267200c93fa0538123b80d"
+        },
+        "candidateEntries": [
+          {
+            "id": "1742",
+            "name": "dumbbell tricep kickback with stork stance",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": true,
+            "candidateSha256": "145c0b2e8ed720ff9c07bd49b81ecc205895fbfe54333893f9c313e86a83f3cf",
+            "reviewScope": "Private exact-ID draft only; verify original source dumbbell count, free-hand position, elbow/wrist alignment and owner likeness before release.",
+            "assetSha256": "1a653691a1fedf0bc34f5d1c698330086a0fae30a3f769a93cb3aa0cf2d561f7"
+          },
+          {
+            "id": "1743",
+            "name": "dumbbell twisting bench press",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "332482a70f47363434d738520e58167a417659b191d3b31ff49df5e4e47de05a"
+          },
+          {
+            "id": "0437",
+            "name": "dumbbell upright row",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": true,
+            "candidateSha256": "f19315e0952eae3cf18a659a0d67782547dea6eb40267ea7a31ce1cbb7b5ea76",
+            "reviewScope": "Private exact-ID draft only; owner likeness and wrist/elbow/source alignment review pending.",
+            "assetSha256": "f19315e0952eae3cf18a659a0d67782547dea6eb40267ea7a31ce1cbb7b5ea76"
+          },
+          {
+            "id": "1765",
+            "name": "dumbbell upright row (back pov)",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "92821ad4e88da18d8199b3bd8e8cfbbcf3c17de68a507620dc04b0b0115780eb"
+          },
+          {
+            "id": "0864",
+            "name": "dumbbell upright shoulder external rotation",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "4bc11c967dc7d287d14b94e85bb2cee7b29068fa4708c23634459c0e66296d66"
+          },
+          {
+            "id": "5201",
+            "name": "dumbbell waiter biceps curl",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "2c447d2691b10a70f050e651189995a79c6fca60ec5743fa2227bbb0da937c45"
+          },
+          {
+            "id": "0438",
+            "name": "dumbbell w-press",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "f4550b241c7dbdf54a9a2f1a6d1a0c998a83aecbc45db2306e31a990a8643e89"
+          },
+          {
+            "id": "0439",
+            "name": "dumbbell zottman curl",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "be0d24226b21ca0a0c1b3c32484cdd4bdb4d3c099e536053cbcfe8d3371c631c"
+          },
+          {
+            "id": "2294",
+            "name": "dumbbell zottman preacher curl",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "44484fb1acf0f9b5d4bc684bb4335d212c1050a41d265caa6fc2fa6c0c6456b9"
+          },
+          {
+            "id": "2189",
+            "name": "dumbbells seated triceps extension",
+            "equipment": "dumbbell",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "1f2b9ef5d12c647640f50f4be9e8dff6a5d970d3a9c82b0519b62d8c6f71cf11"
+          },
+          {
+            "id": "1167",
+            "name": "dynamic chest stretch (male)",
+            "equipment": "body weight",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "9373ba334fabfe48ea5bf38d8642d771c665ebbe3b49c5ce62d38ef5c5758d3d"
+          },
+          {
+            "id": "3287",
+            "name": "elbow dips",
+            "equipment": "body weight",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "fd086a64154e447829dd8243d1f07f7794a48a5a1e1507bf6d5d9a633bd34fa2"
+          },
+          {
+            "id": "1772",
+            "name": "elbow lift - reverse push-up",
+            "equipment": "body weight",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "f040a16c8638d0f771ef1fc30f90f7bc66c0274240e5a811d22aa403cb5b2528"
+          },
+          {
+            "id": "0443",
+            "name": "elbow-to-knee",
+            "equipment": "body weight",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "e78c381d83dabdc3c95fdabaf85fc005ac4201dade173a86267578367eb5dd5f"
+          },
+          {
+            "id": "3292",
+            "name": "elevator",
+            "equipment": "body weight",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "5142babb363676ecc23bf33bbb150d34b9e80d47d6474d3e1f692e15cf092d4d"
+          },
+          {
+            "id": "1332",
+            "name": "exercise ball alternating arm ups",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "7e58bde631093c5a53a640e52f5840d51c70f2babe4f39e88f35a4163858349c"
+          },
+          {
+            "id": "1333",
+            "name": "exercise ball back extension with arms extended",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "242d417339e4f4f0db4b8d437b54e5568cbc20dbedeb5a736a4e045e8cc928ae"
+          },
+          {
+            "id": "1334",
+            "name": "exercise ball back extension with hands behind head",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "3372aa97307e0b1e6eac972fa76f000230c296b2827d34ec4b2ac474cb88ac25"
+          },
+          {
+            "id": "1335",
+            "name": "exercise ball back extension with knees off ground",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "2af66cda9db37349a9fdf871bf881ea7617252fb6b1aef4d0b111489a453ca88"
+          },
+          {
+            "id": "1336",
+            "name": "exercise ball back extension with rotation",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "72a8c39a28b844eb9fc005b2bb2b25c1ce17bb4e770edce26c081ff42952a983"
+          },
+          {
+            "id": "1744",
+            "name": "exercise ball dip",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "9efeb84bd77c3c00ee8397a89253a12eefb5c08f8fdebe921ff915488c40fa5c"
+          },
+          {
+            "id": "1559",
+            "name": "exercise ball hip flexor stretch",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "d7e8f4908acdc32c55294e3ceac61f0aed9429445d7b1415d80bf9f1ab473644"
+          },
+          {
+            "id": "1338",
+            "name": "exercise ball hug",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "32b6bb239fe5242e67403d6e6ec5d6f96f918a8e3ff16310c2789ca0058c7c72"
+          },
+          {
+            "id": "1339",
+            "name": "exercise ball lat stretch",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "d22a5fe69c17e37e5002341b2524576b884f5c902b59e74857957751d99d3000"
+          },
+          {
+            "id": "1341",
+            "name": "exercise ball lower back stretch (pyramid)",
+            "equipment": "stability ball",
+            "status": "generated_review_pending",
+            "batch": "core-batch30-20261124",
+            "claimOwner": "owner-chat-batch30-20261124-private-review",
+            "deployed": false,
+            "releaseAccepted": false,
+            "generated": false,
+            "assetSha256": "aaeec2c91c325a744b4dca1e9a8d2cb86ba0887188267200c93fa0538123b80d"
+          }
+        ],
+        "remainingVisualRevisionIds": [
+          "0443"
+        ]
+      }
+    ],
+    "privateReviewLibraryVersion": "6",
+    "privateReviewRevision": {
+      "asOf": "2026-12-04",
+      "metadataPreparedAt": "2026-12-04T15:11:58.753624+00:00",
+      "sourceBranchHead": "37145d9106cd454b2f8b402a459ae94fd75f7427",
+      "candidateManifestSha256": "1a52ef7511fe4cd99e5c2158e64c617aac5b7c1640d500ac63b30694ddf075b7",
+      "revisionsManifestSha256": "33f70aebadc24e2cdb7ea827dc8b2dca2e2b9831a37e1013345e2dbc40a73f32",
+      "repairedCandidateIds": [
+        "1743",
+        "0864",
+        "3287",
+        "1772",
+        "0443",
+        "3292",
+        "1332",
+        "1335",
+        "1336",
+        "1339"
+      ],
+      "repairedCandidateCount": 10,
+      "selectedCandidateCount": 25,
+      "operatorReviewComplete": true,
+      "ownerLikenessApproval": "PENDING",
+      "qualifiedHumanMovementReview": "UNVERIFIED",
+      "acceptedCount": 0,
+      "newlyDeployedCount": 0,
+      "remainingSourceAdaptationReviewIds": [
+        "1332"
+      ],
+      "sourceAdaptationDisclosure": {
+        "1332": "ID 1332 includes documented toe contact as a support adaptation. Whether that contact matches the exact source variant remains unverified; owner/qualified movement review is still required."
+      },
+      "generationCounterScope": "Legacy image-call counters retained; selected revised cards are counted separately. No lifetime generation-call reconciliation claimed."
+    }
   },
   "entries": [
     {
@@ -7375,8 +7755,8 @@
       "deployed": false,
       "releaseAccepted": false,
       "generated": true,
-      "candidateSha256": "145c0b2e8ed720ff9c07bd49b81ecc205895fbfe54333893f9c313e86a83f3cf",
-      "reviewScope": "Private exact-ID draft only; verify original source dumbbell count, free-hand position, elbow/wrist alignment and owner likeness before release.",
+      "candidateSha256": "1a653691a1fedf0bc34f5d1c698330086a0fae30a3f769a93cb3aa0cf2d561f7",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published.",
       "assetSha256": "1a653691a1fedf0bc34f5d1c698330086a0fae30a3f769a93cb3aa0cf2d561f7"
     },
     {
@@ -7388,8 +7768,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "332482a70f47363434d738520e58167a417659b191d3b31ff49df5e4e47de05a"
+      "generated": true,
+      "assetSha256": "f5f077e5c4e4c0373c2a5dbaf5218af8b5b17d02bebf69a97c7733e56047474a",
+      "candidateSha256": "f5f077e5c4e4c0373c2a5dbaf5218af8b5b17d02bebf69a97c7733e56047474a",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "0437",
@@ -7402,7 +7784,7 @@
       "releaseAccepted": false,
       "generated": true,
       "candidateSha256": "f19315e0952eae3cf18a659a0d67782547dea6eb40267ea7a31ce1cbb7b5ea76",
-      "reviewScope": "Private exact-ID draft only; owner likeness and wrist/elbow/source alignment review pending.",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published.",
       "assetSha256": "f19315e0952eae3cf18a659a0d67782547dea6eb40267ea7a31ce1cbb7b5ea76"
     },
     {
@@ -7414,8 +7796,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "92821ad4e88da18d8199b3bd8e8cfbbcf3c17de68a507620dc04b0b0115780eb"
+      "generated": true,
+      "assetSha256": "92821ad4e88da18d8199b3bd8e8cfbbcf3c17de68a507620dc04b0b0115780eb",
+      "candidateSha256": "92821ad4e88da18d8199b3bd8e8cfbbcf3c17de68a507620dc04b0b0115780eb",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "0864",
@@ -7426,8 +7810,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "4bc11c967dc7d287d14b94e85bb2cee7b29068fa4708c23634459c0e66296d66"
+      "generated": true,
+      "assetSha256": "f61080abc71cc7d32e735cf2a53bbd9ae92ecda1f3548ad2754acaf373a71b58",
+      "candidateSha256": "f61080abc71cc7d32e735cf2a53bbd9ae92ecda1f3548ad2754acaf373a71b58",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "5201",
@@ -7438,8 +7824,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "2c447d2691b10a70f050e651189995a79c6fca60ec5743fa2227bbb0da937c45"
+      "generated": true,
+      "assetSha256": "2c447d2691b10a70f050e651189995a79c6fca60ec5743fa2227bbb0da937c45",
+      "candidateSha256": "2c447d2691b10a70f050e651189995a79c6fca60ec5743fa2227bbb0da937c45",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "0438",
@@ -7450,8 +7838,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "f4550b241c7dbdf54a9a2f1a6d1a0c998a83aecbc45db2306e31a990a8643e89"
+      "generated": true,
+      "assetSha256": "f4550b241c7dbdf54a9a2f1a6d1a0c998a83aecbc45db2306e31a990a8643e89",
+      "candidateSha256": "f4550b241c7dbdf54a9a2f1a6d1a0c998a83aecbc45db2306e31a990a8643e89",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "0439",
@@ -7462,8 +7852,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "be0d24226b21ca0a0c1b3c32484cdd4bdb4d3c099e536053cbcfe8d3371c631c"
+      "generated": true,
+      "assetSha256": "be0d24226b21ca0a0c1b3c32484cdd4bdb4d3c099e536053cbcfe8d3371c631c",
+      "candidateSha256": "be0d24226b21ca0a0c1b3c32484cdd4bdb4d3c099e536053cbcfe8d3371c631c",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "2294",
@@ -7474,8 +7866,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "44484fb1acf0f9b5d4bc684bb4335d212c1050a41d265caa6fc2fa6c0c6456b9"
+      "generated": true,
+      "assetSha256": "44484fb1acf0f9b5d4bc684bb4335d212c1050a41d265caa6fc2fa6c0c6456b9",
+      "candidateSha256": "44484fb1acf0f9b5d4bc684bb4335d212c1050a41d265caa6fc2fa6c0c6456b9",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "2189",
@@ -7486,8 +7880,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "1f2b9ef5d12c647640f50f4be9e8dff6a5d970d3a9c82b0519b62d8c6f71cf11"
+      "generated": true,
+      "assetSha256": "1f2b9ef5d12c647640f50f4be9e8dff6a5d970d3a9c82b0519b62d8c6f71cf11",
+      "candidateSha256": "1f2b9ef5d12c647640f50f4be9e8dff6a5d970d3a9c82b0519b62d8c6f71cf11",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1167",
@@ -7498,8 +7894,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "9373ba334fabfe48ea5bf38d8642d771c665ebbe3b49c5ce62d38ef5c5758d3d"
+      "generated": true,
+      "assetSha256": "9373ba334fabfe48ea5bf38d8642d771c665ebbe3b49c5ce62d38ef5c5758d3d",
+      "candidateSha256": "9373ba334fabfe48ea5bf38d8642d771c665ebbe3b49c5ce62d38ef5c5758d3d",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "3287",
@@ -7510,8 +7908,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "fd086a64154e447829dd8243d1f07f7794a48a5a1e1507bf6d5d9a633bd34fa2"
+      "generated": true,
+      "assetSha256": "2fa0989435ac052734559dede3d54aa40bfa4515bcccf95f445688e1f8e11320",
+      "candidateSha256": "2fa0989435ac052734559dede3d54aa40bfa4515bcccf95f445688e1f8e11320",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1772",
@@ -7522,8 +7922,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "f040a16c8638d0f771ef1fc30f90f7bc66c0274240e5a811d22aa403cb5b2528"
+      "generated": true,
+      "assetSha256": "404dc335cf277cfd464a8756deff5ffe2806e554ed561ad5d359e3d59a1a9559",
+      "candidateSha256": "404dc335cf277cfd464a8756deff5ffe2806e554ed561ad5d359e3d59a1a9559",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "0443",
@@ -7534,8 +7936,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "e78c381d83dabdc3c95fdabaf85fc005ac4201dade173a86267578367eb5dd5f"
+      "generated": true,
+      "assetSha256": "b3e415f877d3d958683e02c08ec1254b4712990027ce664bf97f1b81b388d32f",
+      "candidateSha256": "b3e415f877d3d958683e02c08ec1254b4712990027ce664bf97f1b81b388d32f",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "3292",
@@ -7546,8 +7950,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "5142babb363676ecc23bf33bbb150d34b9e80d47d6474d3e1f692e15cf092d4d"
+      "generated": true,
+      "assetSha256": "5406116cebd8220b5a5b6f782708e20f5b43efac21f2fa56c980312e8e15e324",
+      "candidateSha256": "5406116cebd8220b5a5b6f782708e20f5b43efac21f2fa56c980312e8e15e324",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1332",
@@ -7558,8 +7964,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "7e58bde631093c5a53a640e52f5840d51c70f2babe4f39e88f35a4163858349c"
+      "generated": true,
+      "assetSha256": "2767f26a689986d871fd84e6f353c637b7a118dd9d14440f2995522e9c9b4a80",
+      "candidateSha256": "2767f26a689986d871fd84e6f353c637b7a118dd9d14440f2995522e9c9b4a80",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published. ID 1332 includes documented toe contact as a support adaptation. Whether that contact matches the exact source variant remains unverified; owner/qualified movement review is still required."
     },
     {
       "id": "1333",
@@ -7570,8 +7978,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "242d417339e4f4f0db4b8d437b54e5568cbc20dbedeb5a736a4e045e8cc928ae"
+      "generated": true,
+      "assetSha256": "242d417339e4f4f0db4b8d437b54e5568cbc20dbedeb5a736a4e045e8cc928ae",
+      "candidateSha256": "242d417339e4f4f0db4b8d437b54e5568cbc20dbedeb5a736a4e045e8cc928ae",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1334",
@@ -7582,8 +7992,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "3372aa97307e0b1e6eac972fa76f000230c296b2827d34ec4b2ac474cb88ac25"
+      "generated": true,
+      "assetSha256": "3372aa97307e0b1e6eac972fa76f000230c296b2827d34ec4b2ac474cb88ac25",
+      "candidateSha256": "3372aa97307e0b1e6eac972fa76f000230c296b2827d34ec4b2ac474cb88ac25",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1335",
@@ -7594,8 +8006,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "2af66cda9db37349a9fdf871bf881ea7617252fb6b1aef4d0b111489a453ca88"
+      "generated": true,
+      "assetSha256": "a6623e0fe197d53bf805f4b20573d060dfd4a561a58ebeea90ba51188fbc997c",
+      "candidateSha256": "a6623e0fe197d53bf805f4b20573d060dfd4a561a58ebeea90ba51188fbc997c",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1336",
@@ -7606,8 +8020,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "72a8c39a28b844eb9fc005b2bb2b25c1ce17bb4e770edce26c081ff42952a983"
+      "generated": true,
+      "assetSha256": "c05939c38a8bd1c5b27df7d16306b82ac5eed61188ab76f93cca16475468f8e1",
+      "candidateSha256": "c05939c38a8bd1c5b27df7d16306b82ac5eed61188ab76f93cca16475468f8e1",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1744",
@@ -7618,8 +8034,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "9efeb84bd77c3c00ee8397a89253a12eefb5c08f8fdebe921ff915488c40fa5c"
+      "generated": true,
+      "assetSha256": "9efeb84bd77c3c00ee8397a89253a12eefb5c08f8fdebe921ff915488c40fa5c",
+      "candidateSha256": "9efeb84bd77c3c00ee8397a89253a12eefb5c08f8fdebe921ff915488c40fa5c",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1559",
@@ -7630,8 +8048,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "d7e8f4908acdc32c55294e3ceac61f0aed9429445d7b1415d80bf9f1ab473644"
+      "generated": true,
+      "assetSha256": "d7e8f4908acdc32c55294e3ceac61f0aed9429445d7b1415d80bf9f1ab473644",
+      "candidateSha256": "d7e8f4908acdc32c55294e3ceac61f0aed9429445d7b1415d80bf9f1ab473644",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1338",
@@ -7642,8 +8062,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "32b6bb239fe5242e67403d6e6ec5d6f96f918a8e3ff16310c2789ca0058c7c72"
+      "generated": true,
+      "assetSha256": "32b6bb239fe5242e67403d6e6ec5d6f96f918a8e3ff16310c2789ca0058c7c72",
+      "candidateSha256": "32b6bb239fe5242e67403d6e6ec5d6f96f918a8e3ff16310c2789ca0058c7c72",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1339",
@@ -7654,8 +8076,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "d22a5fe69c17e37e5002341b2524576b884f5c902b59e74857957751d99d3000"
+      "generated": true,
+      "assetSha256": "cbe55d2485d2d63812c119d73852318ef68bceb39362c6c8513c327674b20fda",
+      "candidateSha256": "cbe55d2485d2d63812c119d73852318ef68bceb39362c6c8513c327674b20fda",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1341",
@@ -7666,8 +8090,10 @@
       "claimOwner": "owner-chat-batch30-20261124-private-review",
       "deployed": false,
       "releaseAccepted": false,
-      "generated": false,
-      "assetSha256": "aaeec2c91c325a744b4dca1e9a8d2cb86ba0887188267200c93fa0538123b80d"
+      "generated": true,
+      "assetSha256": "aaeec2c91c325a744b4dca1e9a8d2cb86ba0887188267200c93fa0538123b80d",
+      "candidateSha256": "aaeec2c91c325a744b4dca1e9a8d2cb86ba0887188267200c93fa0538123b80d",
+      "reviewScope": "Private operator visual review complete; owner likeness acceptance and qualified human movement acceptance pending. Candidate only; not published."
     },
     {
       "id": "1342",
