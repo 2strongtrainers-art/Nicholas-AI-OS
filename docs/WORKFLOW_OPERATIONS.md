@@ -65,7 +65,11 @@ never copied into reports. No model calls, provider secrets, outbound messages o
 GitHub mutations occur in the new health reader.
 
 `RUN_VERIFIED` is deliberately narrow. The Mac watchdog can execute successfully
-while reporting a stale worker in the existing Automation Health issue. Provider
+while reporting a stale worker in the existing Automation Health issue. Its monitor
+asserts the completed watchdog job only: the GitHub API was observed returning a
+successful completed job while leaving its github-script step marked in progress.
+Worker health must still be read from the existing issue; no heartbeat success is
+inferred from the job result. Provider
 configuration checks do not prove model responses. A content artifact proves draft
 generation, not social publication. Global Intel evidence does not prove claim
 accuracy or Chief receipt. Market coverage may still reject source data. Browser

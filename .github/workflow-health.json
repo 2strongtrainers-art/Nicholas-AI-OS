@@ -1,7 +1,7 @@
 {
   "version": 1,
   "monitors": {
-    "automation-backbone-watchdog.yml": {"max_age_hours": 6, "jobs": ["watchdog"], "steps": ["Check Mac worker heartbeat and running jobs"], "scope": "Watchdog execution; worker health is reported in the existing Automation Health issue"},
+    "automation-backbone-watchdog.yml": {"max_age_hours": 6, "jobs": ["watchdog"], "scope": "Watchdog execution; worker health is reported in the existing Automation Health issue"},
     "free-ai-8-health.yml": {"max_age_hours": 48, "jobs": ["health", "switchboard-readiness"], "steps": ["Generate health report", "Check the public Switchboard contract"], "scope": "Provider configuration and public endpoint contract; model responses unverified"},
     "trivalley-content-studio.yml": {"max_age_hours": 48, "jobs": ["offline-quality", "prepare-draft"], "steps": ["Generate public-safe content draft artifact"], "artifact_prefix": "trivalley-content-draft-", "scope": "Draft generation only; social publishing and recipient acknowledgment unverified"},
     "global-intel-desk.yml": {"max_age_hours": 12, "jobs": ["offline-tests", "refresh-and-publish-if-enabled"], "steps": ["Refresh permitted public sources", "Verify normalized snapshot and publish attribution"], "artifact_prefix": "intel-desk-evidence-", "scope": "Source ingestion and evidence artifact; claim accuracy and Chief acknowledgment unverified"},
