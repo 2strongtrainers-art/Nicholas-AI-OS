@@ -169,20 +169,63 @@ installed version remains **UNKNOWN** until host administration verifies it.
 | Live NK update | Existing Action refreshed: seven operations including list; Mac execution wording removed; bearer/owner additions preserved | UPDATED |
 | Fresh ChatGPT acceptance | `hermes-mx9eyfqr-855e745d`; created 20:05:44.115Z, started 20:06:26.400Z, completed 20:07:09.175Z. Returned the expected `CHATGPT_HERMES_ACCEPTANCE_20261204_A` marker, public KV explanation and official docs; Linux logs, research_readonly, openrouter/free. Same ID retrieved independently after completion | PASS against prior production release |
 | Read-only production preflight | [run 47415720776](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47415720776), receipt at 20:10:06.719Z / 12:10:06 p.m. PST; active version `ab37ed7b-90fd-45bb-b268-2aeba9652f0a`, namespace verified, production_mutated=false | PASS |
-| Hosted release attempt | [run 47415948793](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47415948793), source `54d510dc0cec8d368cb7f58515828ab2d91147d7`; exact verified namespace supplied. Stopped at 20:11:17.465Z because a newer staged version needs review, before upload/promotion | BLOCKED; traffic unchanged |
-| Staged-version inspection | [run 47417097753](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47417097753), verified at 20:18:14.474Z / 12:18:14 p.m. PST; active version remains `ab37ed7b-90fd-45bb-b268-2aeba9652f0a`. Latest uploaded version `b3ea9be4-f510-4a62-8d7c-91df6023bb25`, created 19:10:19.163567Z, is not active and has no source SHA/tag. Binding metadata matches production, but secret values are opaque | PASS, read-only; staged source/credential provenance still needs review |
-| Muse key and independent jobs | Preflight confirms MUSE_HERMES_KEY absent. Email verification led to account-creation onboarding; stopped before creating any account or accepting terms. Existing Phil conversation not reached | BLOCKED on existing-account authentication and secure provisioning |
-| Cloudflare owner authentication and staged-key provenance | Owner completed sign-in. Dashboard history identifies unpublished `b3ea9be4` as “Updated secret: HERMES_WORKER_KEY” at 19:10:19 UTC; active `ab37ed7b` remains at 100%. Preserve the active binding through explicit version inheritance | VERIFIED; recovery deployment pending |
+| Earlier hosted release attempt | [run 47415948793](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47415948793), source `54d510dc0cec8d368cb7f58515828ab2d91147d7`; exact verified namespace supplied. Stopped at 20:11:17.465Z because a newer staged version needs review, before upload/promotion | STOPPED SAFELY; resolved by verified active-binding release below |
+| Staged-version inspection | [run 47417097753](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47417097753), verified at 20:18:14.474Z / 12:18:14 p.m. PST; active version remains `ab37ed7b-90fd-45bb-b268-2aeba9652f0a`. Latest uploaded version `b3ea9be4-f510-4a62-8d7c-91df6023bb25`, created 19:10:19.163567Z, is not active and has no source SHA/tag. Binding metadata matches production, but secret values are opaque | PASS, read-only; provenance subsequently verified in dashboard |
+| Active-binding recovery CI | [PR #231](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/231), reviewed head `53935f6adeca60b4bfe8101acb832384d836d9ff`; Switchboard [run 47429988347](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47429988347), Bridge/Hermes and workflow checks passed. 39 Python tests passed locally; CI ran 15 Switchboard tests, typecheck and bundle build | PASS; merged `677bba1196eab0af243070bd606347cc08c56467` |
+| Hosted production deployment | [run 47430303526](https://github.com/2strongtrainers-art/Nicholas-AI-OS/actions/runs/47430303526), verified 21:37:10.406Z / 1:37:10 p.m. PST. Source `677bba1196eab0af243070bd606347cc08c56467`; version `79347d63-baea-422d-bd16-85996721af51`; Cloudflare dashboard independently shows 100% traffic. Every existing binding inherited server-side from active `ab37ed7b-90fd-45bb-b268-2aeba9652f0a`; unpublished `b3ea9be4-f510-4a62-8d7c-91df6023bb25` explicitly reviewed. Public verification passed; model probe skipped | DEPLOYED; rollback `ab37ed7b-90fd-45bb-b268-2aeba9652f0a` retained |
+| Post-deployment ChatGPT acceptance | `hermes-mx9iaoxc-ba741008`; created 21:39:14.736Z, started 21:42:18.450Z, completed 21:42:57.769Z / 1:42:57 p.m. PST. `research_readonly`, provider `openrouter`, model `openrouter/free`, error null. Exact marker `CHATGPT_HERMES_DEPLOYED_20261204_B` and public KV explanation returned. Same ID retrieved to completion in [NK conversation](https://chatgpt.com/g/g-6a8f2b9dee108191ac6f6706ed0596e0-nk/c/6b131bbe-2e88-83e8-b8fe-66b9b076acbc); Linux logs below. One submission; no duplicate or paid fallback | PASS against deployed release |
+| Muse key and independent jobs | Dashboard confirms MUSE_HERMES_KEY absent. Prepared Production secret form: name filled, Secret checked, value empty for owner entry. Existing email verification led to new-account birthday/terms onboarding; stopped before creating any account or accepting terms. Existing Phil conversation not reached | BLOCKED on existing-account authentication and secure provisioning |
+| Cloudflare owner authentication and staged-key provenance | Owner completed sign-in. Dashboard history identifies unpublished `b3ea9be4` as “Updated secret: HERMES_WORKER_KEY” at 19:10:19 UTC; active `ab37ed7b` remains at 100%. Preserve the active binding through explicit version inheritance | VERIFIED; active credentials preserved in successful release below |
 | Cross-agent retrieval | Both assistants' own receipts required after deployment | NOT VERIFIED |
 | Linux persistence/version | Host administrative endpoint and service evidence unavailable; completed Linux job alone is insufficient | UNKNOWN |
 
-### Continuation at the owner-access boundary
+### Latest deployment receipt and remaining owner-access boundary
 
-PRs [#229](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/229) and [#230](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/230) merged the read-only inspection and runbook corrections after Switchboard/Bridge CI passed. The last inspected source is `449074c506827472faac25e1d65de23c69ea516d`; the deployment source includes PR #228. No production candidate was uploaded or promoted by the blocked deployment. No secrets were rotated and no paid model fallback was used. Synthetic tests do not establish live Muse access.
+PRs [#229](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/229)
+and [#230](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/230)
+added read-only inspection and documentation corrections. The original guard
+stopped the first deployment before upload or traffic change. Owner sign-in
+then exposed the unpublished worker-key change in Cloudflare history.
+Cloudflare uploads normally inherit from the latest upload, so matching secret
+names alone cannot establish matching secret values.
+[Official inheritance behavior](https://developers.cloudflare.com/workers/observability/errors/#inherit-binding-errors-10057).
 
-Cloudflare uploads inherit bindings from the latest uploaded version, which may differ from the active version; matching secret names do not prove identical secret values. [Official inheritance behavior](https://developers.cloudflare.com/workers/observability/errors/#inherit-binding-errors-10057). Keep the staged-version guard. Inspect the unpublished version's source and credential-change provenance through the existing authorized Cloudflare account before another upload. Do not treat a metadata match as authority to reuse unknown staged credentials.
+Reviewed and merged PR #231 retains that guard and provides the exact-version
+inheritance recovery described above. Hosted run **47430303526** successfully
+deployed the PR #228 integration. Its nonsecret receipts are:
 
-Owner has now completed Cloudflare sign-in. Dashboard history confirmed that the unpublished version updated the worker credential; the active credential must be retained. The paired recovery inputs above allow this without copying or rotating any secret. The existing Muse email was owner-confirmed, but verification opened a new-account birthday/terms screen rather than Phil; no new account was created and no terms were accepted. Use the existing account's supported login, not onboarding. Once access is restored, configure the absent Muse key through secure settings and run the two-assistant acceptance above. Obtain the actual Linux host's administrative access to verify persistence and installed version; do not install another runner or enable maintenance to work around that missing access.
+```text
+SWITCHBOARD_BINDINGS_INHERITED_FROM_ACTIVE version=ab37ed7b-90fd-45bb-b268-2aeba9652f0a reviewed_latest=b3ea9be4-f510-4a62-8d7c-91df6023bb25
+SWITCHBOARD_DEPLOY_VERIFIED commit=677bba1196eab0af243070bd606347cc08c56467 version=79347d63-baea-422d-bd16-85996721af51 rollback_version=ab37ed7b-90fd-45bb-b268-2aeba9652f0a model_probe=skipped
+```
+
+The fresh ChatGPT job above completed after this deployment. Actual returned logs:
+
+```text
+Worker claimed job; host=linux; profile=research_readonly
+Completed on linux with profile=research_readonly
+```
+
+Queue wait was 183.714 seconds and execution 39.319 seconds. Three immediate
+queued reads were not a failure; a later retrieval of the same ID completed.
+The result linked official Cloudflare KV consistency documentation. The free
+route and Linux execution are recorded; underlying responding model and actual
+billing are not independently verified.
+
+No existing credential was rotated, no duplicate infrastructure was created,
+and no paid model fallback was used. The Muse credential remains absent and
+therefore disabled. Owner must enter and submit a distinct strong secret in
+Cloudflare's prepared encrypted-secret form, keep it privately, and configure
+the same value in the existing Muse account's supported secure credential store.
+Never send the value through chat or publish it here.
+
+The existing Muse email is owner-confirmed, but the earlier verification opened
+new-account birthday/terms onboarding rather than Phil; no new account was
+created and no terms were accepted. Resolve the existing account session, then
+run Muse's own job and both cross-agent retrievals. Obtain the actual Linux
+host's authorized administrative access to verify service persistence and
+installed version; do not install another runner or enable maintenance to work
+around missing access. No Hermes upgrade has been performed.
 
 Do not call this rollout complete until both assistants' jobs and cross-agent
 retrieval pass against the deployed release and persistent non-Mac operation is verified.
