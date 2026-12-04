@@ -1,0 +1,199 @@
+<script>
+(() => {
+  'use strict';
+  const KEY = '__tvAskNickV1';
+  if (window[KEY]) return;
+  const AGENT = 'agent_4501m7avnshdetavzt1611xhdgrs';
+  const PORTRAIT = 'https://static.wixstatic.com/media/856ae2_1ce87455481f4537a05d2b81b57a29c8~mv2.png';
+  const AUDIO = 'https://music.wixstatic.com/mp3/856ae2_68ae6578c4f44a70b7789646b19ed676.mp3';
+  const PRODUCT = '/product-page/four-week-dumbbell-strength-starter';
+  const routes = new Set(['/', '/home', '/coaching', '/fitness-guides', PRODUCT, '/product-page/trx-suspension-strength', '/product-page/shoulder-rehab-companion', '/service-page/start-here-elite-assessment']);
+  const audioRoutes = new Set(['/fitness-guides', PRODUCT]);
+  const path = () => location.pathname.replace(/\/+$/, '') || '/';
+  let currentPath = '', frame = null, loader = null, loadTimeout = null;
+  const style = document.createElement('style');
+  style.id = 'tv-ask-nick-style';
+  style.textContent = `
+    #tv-ask-nick-launch { position:fixed;left:20px;bottom:24px;z-index:1000001;border:1px solid #E4BD75;border-radius:999px;background:#08131F;color:#F5F7FA;padding:10px 17px 10px 10px;display:flex;align-items:center;gap:10px;min-height:52px;font:700 15px/1.3 "Noto Sans Display",system-ui,sans-serif;box-shadow:0 5px 22px #0005;cursor:pointer;max-width:calc(100vw - 40px);touch-action:manipulation }
+    #tv-ask-nick-launch img { width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:1px solid #E4BD75 }
+    #tv-ask-nick-launch small { display:block;font-size:11px;font-weight:400;letter-spacing:.02em;color:#A9BCCB }
+    #tv-ask-nick-launch:focus-visible,#tv-nick-audio a:focus-visible,#tv-nick-audio summary:focus-visible { outline:3px solid #51D6C1;outline-offset:4px }
+    #tv-ask-nick-widget { position:fixed;inset:0;z-index:1000001 }
+    #tv-ask-nick-notice { position:fixed;left:20px;bottom:90px;width:min(340px,calc(100vw - 40px));z-index:1000002;border:1px solid #A9BCCB;border-radius:12px;background:#102334;color:#F5F7FA;font:14px/1.5 system-ui,sans-serif;padding:14px }
+    #tv-ask-nick-notice a { color:#E4BD75 }
+    /* Desktop homepage only: keep the fixed launcher off the hero helper copy. */
+    @media (min-width: 1000px) {
+      body:has(#tv-coaching-hero) #tv-ask-nick-launch,
+      body:has(#tv-coaching-hero) #tv-ask-nick-notice { left:auto;right:20px }
+    }
+    #tv-nick-audio { box-sizing:border-box;margin:24px auto;padding:24px;max-width:780px;width:100%;border:1px solid #3D555C;border-radius:16px;background:#08131F;color:#F5F7FA;text-align:left;font:16px/1.55 "Noto Sans Display",system-ui,sans-serif }
+    #tv-nick-audio * { box-sizing:border-box }
+    #tv-nick-audio .tv-audio-top { display:flex;align-items:center;gap:14px;margin-bottom:16px }
+    #tv-nick-audio img { width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:1px solid #E4BD75 }
+    #tv-nick-audio .tv-audio-label { color:#E4BD75;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:0 0 5px }
+    #tv-nick-audio h2 { color:#F5F7FA;font-size:22px;line-height:1.25;margin:0 }
+    #tv-nick-audio p { color:#A9BCCB;margin:10px 0;font-size:15px }
+    #tv-nick-audio audio { display:block;width:100%;height:44px;margin:14px 0;color-scheme:dark }
+    #tv-nick-audio summary { cursor:pointer;color:#E4BD75;min-height:44px;padding:10px 0;font-size:15px }
+    #tv-nick-audio .tv-transcript p { color:#F5F7FA }
+    #tv-nick-audio .tv-audio-scope { font-size:13px }
+    #tv-nick-audio a { color:#E4BD75;text-decoration:underline;text-underline-offset:3px }
+    @media(max-width:760px) {
+      #tv-ask-nick-launch { position:static;inset:auto;max-width:100%;width:fit-content;min-height:48px;margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#191D22;color:#F5F2EC;box-shadow:none;font-size:15px }
+      #tv-ask-nick-widget { inset:0 0 calc(96px + env(safe-area-inset-bottom)) 0 }
+      #tv-ask-nick-notice { position:static;inset:auto;width:min(100%,340px);box-sizing:border-box;margin:8px 0 }
+      #tv-nick-audio { padding:18px;margin-block:18px }
+      #tv-nick-audio h2 { font-size:20px }
+    }
+  `;
+  document.head.appendChild(style);
+
+  function removeWidget() {
+    const widget = document.getElementById('tv-ask-nick-widget');
+    if (widget && typeof widget.endConversation === 'function') {
+      try { widget.endConversation(); } catch (_) {}
+    }
+    widget?.remove();
+    document.getElementById('tv-ask-nick-notice')?.remove();
+    if (loadTimeout) clearTimeout(loadTimeout);
+  }
+
+const mobileMedia = matchMedia('(max-width:760px)');
+  function launcherTarget() {
+    const now = path();
+    const by = id => document.getElementById(id);
+    return ((now === '/' || now === '/home') ? by('tv-home-process') : now === '/coaching' ? by('tv-online-coaching-conversion-v1')?.querySelector('.tv-card') : now === '/fitness-guides' ? by('tv-guide-chooser') : null) || by('tv-site-support');
+  }
+  function placeLauncher() {
+    if (!mobileMedia.matches) return;
+    const launch = document.getElementById('tv-ask-nick-launch'), target = launcherTarget();
+    if (launch && target && launch.parentElement !== target && !launch.disabled) target.appendChild(launch);
+  }
+  function addLauncher() {
+    if (document.getElementById('tv-ask-nick-launch') || document.getElementById('tv-ask-nick-widget')) return;
+    const button = document.createElement('button');
+    button.id = 'tv-ask-nick-launch';
+    button.type = 'button';
+    button.setAttribute('aria-label', "Open Nick's AI guide for voice or text questions");
+    button.innerHTML = '<img src="' + PORTRAIT + '" alt="" loading="lazy"><span>Ask Nick<small>AI guide · voice or text</small></span>';
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      button.querySelector('small').textContent = 'Opening AI guide…';
+      const widget = document.createElement('elevenlabs-convai');
+      widget.id = 'tv-ask-nick-widget';
+      widget.setAttribute('agent-id', AGENT);
+      widget.setAttribute('avatar-image-url', PORTRAIT);
+      widget.setAttribute('action-text', "Ask Nick’s AI guide");
+      widget.setAttribute('expand-text', 'Open text chat');
+      widget.setAttribute('start-call-text', 'Start voice chat');
+      widget.setAttribute('dismissible', 'true');
+      widget.setAttribute('markdown-link-allowed-hosts', 'trivalley.fit');
+      widget.setAttribute('markdown-link-allow-http', 'false');
+      document.body.appendChild(widget);
+      // Loading a widget does not automatically start a conversation or microphone.
+      const ready = () => {
+        if (!widget.isConnected) return;
+        button.remove();
+        if (loadTimeout) clearTimeout(loadTimeout);
+      };
+      if (customElements.get('elevenlabs-convai')) ready();
+      else {
+        if (!loader) {
+          loader = document.createElement('script');
+          loader.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.25.2/dist/index.js';
+          loader.async = true;
+          loader.id = 'tv-ask-nick-vendor';
+          document.body.appendChild(loader);
+        }
+        customElements.whenDefined('elevenlabs-convai').then(ready);
+      }
+      loadTimeout = setTimeout(() => {
+        if (customElements.get('elevenlabs-convai') || !widget.isConnected) return;
+        widget.remove();
+        button.disabled = false;
+        button.querySelector('small').textContent = 'Try opening again';
+        if (loader) { loader.remove(); loader = null; }
+        let notice = document.getElementById('tv-ask-nick-notice');
+        if (!notice) {
+          notice = document.createElement('div');
+          notice.id = 'tv-ask-nick-notice';
+          notice.setAttribute('role', 'status');
+          notice.innerHTML = 'The AI guide could not load. You can still <a href="/coaching">explore coaching</a> or <a href="mailto:2strongtrainers@gmail.com">email Nick</a>.';
+          (mobileMedia.matches ? (launcherTarget() || document.body) : document.body).appendChild(notice);
+        }
+      }, 12000);
+    });
+    (mobileMedia.matches ? (launcherTarget() || document.body) : document.body).appendChild(button);
+  }
+
+  function addAudio() {
+    if (document.getElementById('tv-nick-audio')) return;
+    const support = document.getElementById('tv-site-support');
+    if (!support) return;
+    const card = document.createElement('section');
+    card.id = 'tv-nick-audio';
+    card.setAttribute('aria-labelledby', 'tv-nick-audio-heading');
+    card.innerHTML = `
+      <div class="tv-audio-top">
+        <img src="${PORTRAIT}" width="56" height="56" alt="Nick Kaplan" loading="lazy">
+        <div><p class="tv-audio-label">Listen with Nick · 39 seconds</p><h2 id="tv-nick-audio-heading">Plan your first week</h2></div>
+      </div>
+      <p>A quick audio guide to getting started with the Dumbbell Strength Starter v2.2 workbook.</p>
+      <audio controls preload="none" aria-label="Nick's AI voice explains how to plan week one">
+        <source src="${AUDIO}" type="audio/mpeg">
+        Your browser does not support this audio player.
+      </audio>
+      <p class="tv-audio-scope">AI narration using Nick’s approved voice. General adult fitness education. Read the workbook’s readiness guidance before exercise.</p>
+      <details><summary>Read the transcript</summary><div class="tv-transcript">
+        <p>I'm Nick. Here's how to use week one of the Dumbbell Strength Starter.</p>
+        <p>First, save your workbook and read pages two through four before lifting.</p>
+        <p>On page five, choose three nonconsecutive days. Week one is A, B, then A, with a rest day between.</p>
+        <p>Open Workout A on page six and review its movement guides. Follow the warm-up and choose a load you can control. Week one can use one working set per exercise.</p>
+        <p>Then open the week-one log on page twenty. Record your actual load and reps. RIR means how many clean reps you estimate you had left.</p>
+        <p>Your next step: open your workbook and plan that first session.</p>
+      </div></details>
+      <p><a href="${PRODUCT}">View the Dumbbell Strength Starter</a></p>`;
+    support.appendChild(card);
+  }
+
+  function sync() {
+    if (!document.body) return;
+    const now = path();
+    if (now !== currentPath) {
+      removeWidget();
+      document.getElementById('tv-ask-nick-launch')?.remove();
+      const audio = document.querySelector('#tv-nick-audio audio');
+      if (audio) audio.pause();
+      document.getElementById('tv-nick-audio')?.remove();
+      currentPath = now;
+    }
+    if (routes.has(now)) { addLauncher(); placeLauncher(); }
+    if (audioRoutes.has(now)) addAudio();
+  }
+  function schedule() {
+    if (frame !== null) return;
+    frame = requestAnimationFrame(() => { frame = null; sync(); });
+  }
+  const observer = new MutationObserver(records => {
+    const launch=document.getElementById('tv-ask-nick-launch'), target=launcherTarget();
+    if (path() !== currentPath || (audioRoutes.has(path()) && !document.getElementById('tv-nick-audio')) || (mobileMedia.matches && routes.has(path()) && !document.getElementById('tv-ask-nick-widget') && (!launch || (target && launch.parentElement !== target && !launch.disabled)))) schedule();
+  });
+  observer.observe(document.documentElement, { childList:true, subtree:true });
+  window.addEventListener('popstate', schedule);
+  mobileMedia.addEventListener('change', schedule);
+  window[KEY] = { dispose() {
+    observer.disconnect();
+    window.removeEventListener('popstate', schedule);
+    mobileMedia.removeEventListener('change', schedule);
+    if (frame !== null) cancelAnimationFrame(frame);
+    if (loadTimeout) clearTimeout(loadTimeout);
+    removeWidget();
+    document.getElementById('tv-ask-nick-launch')?.remove();
+    document.querySelector('#tv-nick-audio audio')?.pause();
+    document.getElementById('tv-nick-audio')?.remove();
+    style.remove();
+    delete window[KEY];
+  }};
+  schedule();
+})();
+</script>

@@ -1,6 +1,6 @@
 # TriValley.fit Wix release and reporting
 
-The two published HTML files match the Classic site's coaching embed (revision 4) and the Dumbbell offer (revision 12) verified November 12, 2026. Both use the existing essential body-start placement. Revision 4 underlines the inline online coaching link. Wix owns page content, bookings, products and checkout.
+Five presentation sources were reconciled with fresh Wix native embeds for the November 30, 2026 audit repair. The release under `releases/audit-20261130/` records current native revisions, exact rollback snapshots and acceptance evidence. Other files in this directory are historical or separately managed; this directory is not a bulk deployment bundle. The native Wix service remains authoritative for current live embeds, page content, bookings, products and checkout. Reconcile the older overlapping draft PR #210 before any future merge or deployment.
 
 Use the matching Wix custom-embed revision when applying a change. Retain the prior content for a rollback. Confirm the published page in a fresh visitor session. Keep paid files, analytics exports, customer records and credentials in the authorized systems.
 

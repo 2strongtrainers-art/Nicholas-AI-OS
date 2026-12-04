@@ -69,7 +69,7 @@ test("coaching homepage renders, fits the viewport, and passes scoped accessibil
     (document.querySelector("#tv-coaching-hero").compareDocumentPosition(el) &
       Node.DOCUMENT_POSITION_FOLLOWING) !== 0
   ))).toBe(true);
-  await expect(hero.getByRole("link", { name: "Explore online coaching", exact: true }))
+  await expect(hero.getByRole("link", { name: "explore your coaching options", exact: true }))
     .toHaveCSS("text-decoration-line", "underline");
   const accessibility = await new AxeBuilder({ page }).include(heroId)
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
@@ -81,7 +81,8 @@ test("coaching homepage renders, fits the viewport, and passes scoped accessibil
 test("local coaching starts with the application and offers the $297 assessment", async ({ page }) => {
   const hero = await openHome(page);
   await hero.getByRole("link", { name: "Apply for Local Coaching", exact: true }).click();
-  await expect(page).toHaveURL(url => url.pathname === coachingPath);
+  await expect(page).toHaveURL(url => url.pathname === coachingPath && url.hash === "#tv-coaching-application");
+  await expect(page.getByRole("heading", { name: "Local coaching application", exact: true })).toBeFocused();
   await expect(page.getByRole("button", { name: "Get My Coaching Recommendation", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Assessment Details", exact: true }).click();
   await expect(page).toHaveURL(url => url.pathname === assessmentPath);
@@ -95,7 +96,7 @@ test("local coaching starts with the application and offers the $297 assessment"
 
 test("online coaching links to live Stripe enrollment at $497 per month", async ({ page }) => {
   const hero = await openHome(page);
-  await hero.getByRole("link", { name: "Explore online coaching", exact: true }).press("Enter");
+  await hero.getByRole("link", { name: "explore your coaching options", exact: true }).press("Enter");
   await expect(page).toHaveURL(url => url.pathname === "/coaching");
   const enroll = page.getByRole("link", { name: "Start Online Coaching — $497/month", exact: true });
   await expect(enroll).toBeVisible();
@@ -107,8 +108,9 @@ test("the homepage shop link shows all three guide listings", async ({ page }) =
   await hero.getByRole("link", { name: "Shop Fitness Guides", exact: true }).click();
   await expect(page).toHaveURL(url => url.pathname === shopPath);
   for (const guide of guides) {
-    await expect(page.getByRole("link", { name: `${guide.name} Price ${guide.price}`, exact: true }))
-      .toHaveAttribute("href", new RegExp(`/product-page/${guide.slug}$`));
+    const listing = page.locator(`#tv-guide-chooser a[href="/product-page/${guide.slug}"]`);
+    await expect(listing).toBeVisible();
+    await expect(listing).toHaveAttribute("href", `/product-page/${guide.slug}`);
   }
 });
 
@@ -177,5 +179,18 @@ test("the Dumbbell guide can enter a temporary cart and reach the checkout contr
       return url.origin === location.origin && url.pathname === "/checkout";
     });
     expect(validPath, "The checkout link should stay on the Wix checkout route").toBe(true);
+  }
+});
+
+// WCAG 2.5.3 is outside the older wcag21aa-scoped hero check above.
+test("audited controls retain visible names and cart controls have names", async ({ page }) => {
+  for (const route of ["/", "/coaching", "/fitness-guides"]) {
+    await page.goto(route + qaQuery, { waitUntil: "load" });
+    await expect(page.locator("#tv-ask-nick-launch")).toBeVisible();
+    const result = await new AxeBuilder({ page })
+      .withRules(["label-content-name-mismatch", "aria-command-name"]).analyze();
+    expect(result.violations.map(({ id, nodes }) => ({
+      id, targets: nodes.map(node => node.target),
+    }))).toEqual([]);
   }
 });

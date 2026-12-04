@@ -1,0 +1,78 @@
+{
+  "siteId": "9e6343d9-5a1c-45e2-8596-f73408e38402",
+  "baseMain": "246c4f089a26bbbbbb5a4581e414bf2b9354f62b",
+  "changes": [
+    {
+      "id": "7aefc6ce-3b41-4e1e-a7bb-f5bcf557588a",
+      "name": "TriValley mobile and desktop experience repairs - Nov 9 2026",
+      "sourcePath": "website/wix/mobile-desktop-repairs.html",
+      "expectedRevision": "10",
+      "beforeSha256": "efdc25114ee390a1b3b971cbb777dbdc49a9e4e8d1339a1f75232827fd0daa09",
+      "afterSha256": "38dcf59a90eac6ca57072059cadca9636ebb914d778905dd1e35a4141a20e2fd",
+      "characters": 14952,
+      "publishedRevision": "11"
+    },
+    {
+      "id": "0df50191-baee-47d2-9372-4e4a63dcf6d5",
+      "name": "TriValley coaching homepage and guide samples",
+      "sourcePath": "website/wix/coaching-homepage-and-samples.html",
+      "expectedRevision": "8",
+      "beforeSha256": "4af1269b39c924bfefd4b2bc0c26472fcbc7489ab211f282c7008c870d921ba4",
+      "afterSha256": "c17dae996cd4d2269b8787332c12718d6e240036b476c9bfa87580baca13590c",
+      "characters": 12086,
+      "publishedRevision": "10",
+      "initialPublishedRevision": "9",
+      "layoutRefinementBeforeSha256": "2afa1aadec00531a558a88005ef6886f66d30b9da5e8554f9efa0c16d307811b"
+    },
+    {
+      "id": "f9bfa212-28a3-4ac5-95cf-8df387bc3f40",
+      "name": "TriValley Ask Nick and Listen with Nick — ElevenLabs",
+      "sourcePath": "website/wix/ask-nick.html",
+      "expectedRevision": "4",
+      "beforeSha256": "0cb40ad2c809de2aa0a1553c073fd57d1c8383408c7680c40ff90eb8d219cad8",
+      "afterSha256": "60a014adb13912faf5299ad98fc3c18dc0b665dd8ef9f78263033e6d792a9273",
+      "characters": 11877,
+      "publishedRevision": "5"
+    },
+    {
+      "id": "1eb2d113-8fe4-4504-94a6-88035fa32dfb",
+      "name": "TriValley Fitness Guide Comparison - Nov 19 2026",
+      "sourcePath": "website/wix/fitness-guide-comparison.html",
+      "expectedRevision": "4",
+      "beforeSha256": "8a7ec8694b4d39ddfae2d4ee54c3976abe9eec8d89d91f0b7e5d55d53c0897c7",
+      "afterSha256": "6891fe0455673d77fa97102bf99796e1cc6d8ff141f3e777bf36fee2c0dcbd15",
+      "characters": 9673,
+      "publishedRevision": "5"
+    },
+    {
+      "id": "1e198ee6-fe2a-4da1-8134-521f126431cb",
+      "name": "TriValley Training App — install from website",
+      "sourcePath": "website/wix/training-app-promotion.html",
+      "expectedRevision": "7",
+      "beforeSha256": "04ce334ff29a070330d10668f5407619a75b3c1e5ca671b32cb845147b1480db",
+      "afterSha256": "6f4c8944ed8ffcf2e5ffb133913a23e65ea7a59a7d1895294c5e93f75f4b8675",
+      "characters": 8818,
+      "publishedRevision": "8"
+    }
+  ],
+  "status": "VERIFIED_LIVE_SCOPE",
+  "acceptance": {
+    "result": "PASS",
+    "mode": "Chromium mobile emulation and desktop; named audit defects plus application jump",
+    "physicalIPhone": "UNVERIFIED"
+  },
+  "layoutRefinement": {
+    "cause": "A late-loaded conversion section could separate the heading from the actual form.",
+    "behavior": "Heading now belongs to the form; intended jump stabilizes for at most five seconds and cancels on user interaction.",
+    "revision": "10",
+    "savedHtmlMatched": true,
+    "sourceHash": "c17dae996cd4d2269b8787332c12718d6e240036b476c9bfa87580baca13590c",
+    "captureVerified": {
+      "headingTop": 119.6875,
+      "firstFieldTop": 357.28125,
+      "viewportHeight": 569,
+      "formFields": 8
+    },
+    "physicalIPhone": "UNVERIFIED"
+  }
+}

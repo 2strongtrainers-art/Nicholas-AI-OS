@@ -1,0 +1,136 @@
+{
+  "mode": "live",
+  "startedAt": "2026-12-01T01:17:26.381Z",
+  "states": [
+    {
+      "configuredWidth": 390,
+      "url": "https://www.trivalley.fit/",
+      "width": 320,
+      "documentWidth": 320,
+      "cart": [
+        "Shopping cart"
+      ],
+      "portrait": "https://static.wixstatic.com/media/856ae2_1ce87455481f4537a05d2b81b57a29c8~mv2.png/v1/fit/w_192,h_240,q_82/ask-nick.png",
+      "localLink": "/coaching#tv-coaching-application",
+      "stripe": [
+        "https://buy.stripe.com/dRm28sfiqb7ggrt4U2f3a00"
+      ],
+      "product": [
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter"
+      ],
+      "app": [
+        "https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/#/start"
+      ],
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": [
+            {
+              "target": [
+                ".Sl5hF6"
+              ],
+              "html": "<div class=\"Sl5hF6\">\n        <strong>Join us on the App</strong>\n        <br>\n        Easily stay updated on the go\n      </div>"
+            },
+            {
+              "target": [
+                ".fWR4L0"
+              ],
+              "html": "<span data-hook=\"wix-app-banner-link\" class=\"fWR4L0\">\n        Go to App\n      </span>"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "configuredWidth": 390,
+      "url": "https://www.trivalley.fit/coaching",
+      "width": 320,
+      "documentWidth": 320,
+      "cart": [
+        "Shopping cart"
+      ],
+      "portrait": "https://static.wixstatic.com/media/856ae2_1ce87455481f4537a05d2b81b57a29c8~mv2.png/v1/fit/w_192,h_240,q_82/ask-nick.png",
+      "stripe": [
+        "https://buy.stripe.com/dRm28sfiqb7ggrt4U2f3a00"
+      ],
+      "product": [
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter"
+      ],
+      "app": [],
+      "violations": [],
+      "errors": []
+    },
+    {
+      "configuredWidth": 390,
+      "url": "https://www.trivalley.fit/fitness-guides",
+      "width": 320,
+      "documentWidth": 320,
+      "cart": [
+        "Shopping cart"
+      ],
+      "portrait": "https://static.wixstatic.com/media/856ae2_1ce87455481f4537a05d2b81b57a29c8~mv2.png/v1/fit/w_192,h_240,q_82/ask-nick.png",
+      "stripe": [],
+      "product": [
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter"
+      ],
+      "app": [
+        "https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/#/start"
+      ],
+      "violations": [],
+      "errors": []
+    },
+    {
+      "configuredWidth": 1366,
+      "url": "https://www.trivalley.fit/",
+      "width": 1366,
+      "documentWidth": 1369,
+      "cart": [
+        "Shopping cart"
+      ],
+      "portrait": "https://static.wixstatic.com/media/856ae2_1ce87455481f4537a05d2b81b57a29c8~mv2.png/v1/fit/w_192,h_240,q_82/ask-nick.png",
+      "localLink": "/coaching#tv-coaching-application",
+      "stripe": [
+        "https://buy.stripe.com/dRm28sfiqb7ggrt4U2f3a00"
+      ],
+      "product": [
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter",
+        "https://www.trivalley.fit/product-page/four-week-dumbbell-strength-starter"
+      ],
+      "app": [
+        "https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/#/start"
+      ],
+      "violations": [],
+      "errors": [
+        "wixTagManager is not defined"
+      ]
+    }
+  ],
+  "replacements": [],
+  "limitations": [
+    "Chromium emulation; physical iPhone Safari and VoiceOver unverified.",
+    "No form submissions, cart changes, payments or AI conversations.",
+    "Live production responses; no response rewriting. Functional embed consent category preserved."
+  ],
+  "application": {
+    "url": "https://www.trivalley.fit/coaching#tv-coaching-application",
+    "focus": "tv-coaching-application",
+    "headingTop": 120,
+    "formTop": 224,
+    "viewportHeight": 693,
+    "formFields": 8,
+    "headingCount": 1
+  },
+  "result": "PASS",
+  "completedAt": "2026-12-01T01:17:55.686Z"
+}

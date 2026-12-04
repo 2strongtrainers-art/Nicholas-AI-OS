@@ -1,0 +1,131 @@
+<style id="tv-guide-chooser-style">
+#PAGES_CONTAINER:has(> #tv-guide-chooser){height:auto!important;min-height:0!important}
+#tv-guide-chooser{box-sizing:border-box;width:min(1080px,calc(100% - 40px),calc(100vw - 40px));margin:28px auto 12px;padding:clamp(22px,3vw,36px);border:1px solid #51412b;border-radius:18px;background:#121314;color:#f8f5ee;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#tv-guide-chooser *{box-sizing:border-box}
+#tv-guide-chooser .tv-kicker{margin:0 0 8px;color:#ebc681;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+#tv-guide-chooser h1{margin:0 0 12px;font-size:clamp(28px,3.4vw,42px);line-height:1.12;letter-spacing:-.025em;color:#f8f5ee}
+#tv-guide-chooser .tv-intro{margin:0 0 22px;max-width:790px;color:#ded9d0}
+#tv-guide-chooser .tv-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#tv-guide-chooser article{min-width:0;display:flex;flex-direction:column;padding:20px;border:1px solid #5b4b34;border-radius:12px;background:#191a1b}
+#tv-guide-chooser .tv-setup{margin:0 0 8px;color:#ebc681;font-size:13px;font-weight:700}
+#tv-guide-chooser h2{margin:0 0 12px;color:#f8f5ee;font-size:21px;line-height:1.22}
+#tv-guide-chooser .tv-facts{margin:0 0 16px;padding:0;list-style:none;color:#ded9d0;font-size:15px}
+#tv-guide-chooser .tv-facts li{margin:0 0 8px}
+#tv-guide-chooser strong{font-weight:750;color:#f8f5ee}
+#tv-guide-chooser .tv-price{margin:auto 0 10px;font-size:14px;color:#ded9d0}
+#tv-guide-chooser .tv-price strong{font-size:24px;color:#ebc681}
+#tv-guide-chooser a{color:#ebc681;text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+#tv-guide-chooser a:focus-visible,#tv-guide-chooser summary:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#tv-guide-chooser .tv-action{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;border-radius:7px;border:1px solid #ebc681;color:#18130e;background:#ebc681;font-weight:750;line-height:1.3;text-decoration:none;text-align:center}
+#tv-guide-chooser .tv-action:hover{background:#f5d8a5}
+#tv-guide-chooser .tv-sample{display:inline-flex;align-items:center;min-height:44px;margin-top:5px;font-size:14px}
+#tv-guide-chooser details{margin-top:20px;border-top:1px solid #5b4b34}
+#tv-guide-chooser summary{cursor:pointer;min-height:48px;padding:12px 0;color:#ebc681;font-weight:700}
+#tv-guide-chooser details ol{padding-left:23px;margin:6px 0 16px;color:#ded9d0}
+#tv-guide-chooser details li{margin-bottom:9px}
+#tv-guide-chooser .tv-scope{margin:18px 0 0;color:#ded9d0;font-size:15px}
+@media(max-width:760px){#tv-guide-chooser{width:calc(100vw - 32px);margin:16px 16px 8px;padding:20px;border-radius:14px}#tv-guide-chooser .tv-guide-grid{grid-template-columns:minmax(0,1fr)}#tv-guide-chooser article{padding:18px}#tv-guide-chooser h1{font-size:30px}}
+@media print{#tv-guide-chooser{color:#111;background:#fff;border-color:#666}#tv-guide-chooser article{color:#111;background:#fff;break-inside:avoid}#tv-guide-chooser :is(h1,h2,p,li,strong,a,summary){color:#111!important}}
+</style>
+<script>
+(() => {
+  "use strict";
+  const key = "__tvGuideChooser20261119";
+  if (window[key]) window[key].dispose();
+  const id = "tv-guide-chooser";
+  let frame = null;
+  function build() {
+    const section = document.createElement("section");
+    section.id = id;
+    section.setAttribute("aria-labelledby", "tv-guide-chooser-heading");
+    section.innerHTML = `
+      <p class="tv-kicker">TriValley.fit · Choose your guide</p>
+      <h1 id="tv-guide-chooser-heading">Find your starting point.</h1>
+      <p class="tv-intro">Choose by your equipment and the kind of support you need. These are one-time digital downloads. Personal coaching is available separately.</p>
+      <div class="tv-guide-grid">
+        <article aria-labelledby="tv-guide-dumbbell">
+          <p class="tv-setup">I have dumbbells</p>
+          <h2 id="tv-guide-dumbbell">Dumbbell Strength Starter</h2>
+          <ul class="tv-facts">
+            <li><strong>For:</strong> independent adult beginners and returning exercisers.</li>
+            <li><strong>Plan:</strong> 12 sessions over four weeks; a two-day option spans six weeks.</li>
+            <li><strong>Includes:</strong> a 28-page fillable workbook, workout cards and training logs.</li>
+            <li><strong>Setup:</strong> dumbbells, a stable chair, mat, timer and clear floor space.</li>
+          </ul>
+          <p class="tv-price"><strong>$39</strong> · one time</p>
+          <a class="tv-action" href="/product-page/four-week-dumbbell-strength-starter">View Dumbbell Starter</a>
+          <a class="tv-sample" href="https://static.wixstatic.com/media/856ae2_261459a134c24fe694fd685e340ba15d~mv2.jpg" target="_blank" rel="noopener" aria-label="Preview sample image — Dumbbell Starter (opens in a new tab)">Preview sample image</a>
+        </article>
+        <article aria-labelledby="tv-guide-trx">
+          <p class="tv-setup">I have a suspension trainer</p>
+          <h2 id="tv-guide-trx">TRX Suspension Strength</h2>
+          <ul class="tv-facts">
+            <li><strong>For:</strong> adults starting or returning to suspension training.</li>
+            <li><strong>Plan:</strong> two full-body workouts across 12 sessions in four weeks.</li>
+            <li><strong>Includes:</strong> a 14-page fillable workbook, six movement cards and two phone workout cards.</li>
+            <li><strong>Setup:</strong> a suspension trainer and manufacturer-approved anchor.</li>
+          </ul>
+          <p class="tv-price"><strong>$39</strong> · one time</p>
+          <a class="tv-action" href="/product-page/trx-suspension-strength">View TRX Strength</a>
+          <a class="tv-sample" href="https://static.wixstatic.com/media/856ae2_685f304c4adc4c2a9c267e64c3c1b5a0~mv2.jpg" target="_blank" rel="noopener" aria-label="Preview sample image — TRX Strength (opens in a new tab)">Preview sample image</a>
+        </article>
+        <article aria-labelledby="tv-guide-shoulder">
+          <p class="tv-setup">I am following a PT plan</p>
+          <h2 id="tv-guide-shoulder">Shoulder Rehab Companion</h2>
+          <ul class="tv-facts">
+            <li><strong>For:</strong> adults already following a physical therapist's shoulder home-exercise plan.</li>
+            <li><strong>Plan:</strong> follow your treating clinician's exercise choices, dose and progression.</li>
+            <li><strong>Includes:</strong> a 16-page fillable PDF and eight illustrated phone cards.</li>
+            <li><strong>Purpose:</strong> organize assigned exercises, symptoms and questions. This is not a standalone rehab program.</li>
+          </ul>
+          <p class="tv-price"><strong>$19</strong> · one time</p>
+          <a class="tv-action" href="/product-page/shoulder-rehab-companion">View PT Companion</a>
+          <a class="tv-sample" href="https://static.wixstatic.com/media/856ae2_b0eef5c2db3e49a491e5b8fdbffcf71a~mv2.jpg" target="_blank" rel="noopener" aria-label="Preview sample image — Shoulder Companion (opens in a new tab)">Preview sample image</a>
+        </article>
+      </div>
+      <details>
+        <summary>How your download works</summary>
+        <ol>
+          <li><strong>Review the product:</strong> check its sample, equipment, program scope and refund terms before buying.</li>
+          <li><strong>Save your ZIP:</strong> after confirmed payment, use the download link on the thank-you page or in your email. There is no physical shipment or subscription.</li>
+          <li><strong>Open and save:</strong> unzip the package and read its starting instructions. For fillable PDFs, use a reader that supports forms; save, close and reopen a test entry before relying on your log.</li>
+        </ol>
+        <p>Need access help? <a href="mailto:2strongtrainers@gmail.com">Email Nick with your order number</a>.</p>
+      </details>
+      <p class="tv-scope"><a id="tv-companion-link" href="https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/">Open the free Training Companion</a> for workout timers, set logging and device-local history. Use a starter routine or enter your own plan.</p><p class="tv-scope">Want a plan tailored to you? <a href="/coaching">Explore personal coaching</a>. The guides do not include individualized assessment or live coaching.</p>`;
+    return section;
+  }
+  function sync() {
+    const onGuides = location.pathname.replace(/\/+$/, "") === "/fitness-guides";
+    const existing = document.getElementById(id);
+    if (!onGuides) {
+      if (existing) existing.remove();
+      return;
+    }
+    const native = document.querySelector("#PAGES_CONTAINER > #SITE_PAGES");
+    if (native && native.querySelector("#occ2l") && !existing) native.before(build());
+    const chooser=document.getElementById(id),heading=document.getElementById('comp-mwe0m6hm');
+    if(chooser&&heading){const title=heading.querySelector('h1,h2,h3,h4,h5,h6,p');if(title&&title.textContent.trim()==='Fitness Guides')title.textContent='Browse all store products';}
+  }
+  function schedule() {
+    if (frame !== null) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      sync();
+    });
+  }
+  const observer = new MutationObserver(schedule);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("popstate", schedule);
+  window[key] = {
+    dispose() {
+      observer.disconnect();
+      window.removeEventListener("popstate", schedule);
+      if (frame !== null) cancelAnimationFrame(frame);
+      document.getElementById(id)?.remove();
+      delete window[key];
+    }
+  };
+  schedule();
+})();
+</script>
