@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Deploy the existing Switchboard from trusted main using GitHub-hosted compute."""
 
+import base64
 import json
 import os
 import re
 import subprocess
 import tempfile
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 SERVICE = Path(__file__).resolve().parents[1] / "services" / "ai-switchboard"
@@ -17,6 +20,80 @@ REQUIRED_SECRETS = {"SWITCHBOARD_API_KEY", "OPENROUTER_API_KEY"}
 INHERITED_TYPES = {"plain_text", "json", "secret_text", "secret_key", "kv_namespace"}
 VERSION_ID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 NAMESPACE_ID = re.compile(r"[0-9a-f]{32}")
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, message, headers, newurl):
+        # Never forward the deployment bearer or private bundle to another URL.
+        return None
+
+
+def build_bundle(config):
+    entry = (SERVICE / config["main"]).resolve()
+    if not entry.is_relative_to(SERVICE) or not entry.is_file():
+        raise ValueError("Expected a Switchboard source entry inside the service.")
+    with tempfile.TemporaryDirectory() as directory:
+        output = Path(directory) / "hermes-index.js"
+        result = subprocess.run(
+            [str(SERVICE / "node_modules/.bin/esbuild"), str(entry), "--bundle",
+             "--format=esm", "--loader:.txt=text", f"--outfile={output}"],
+            cwd=SERVICE, capture_output=True, text=True, timeout=90,
+        )
+        if result.returncode or not output.is_file():
+            raise RuntimeError("Switchboard bundle failed; no version was uploaded.")
+        return output.read_bytes()
+
+
+def active_binding_payload(config, existing, expected, base_version, sha, bundle):
+    if not VERSION_ID.fullmatch(base_version) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError("An exact active version and source commit are required.")
+    inherited = []
+    for name, binding in expected.items():
+        if name in existing:
+            inherited.append({"name": name, "type": "inherit", "version_id": base_version})
+        elif binding["type"] == "kv_namespace":
+            inherited.append(binding)
+        else:
+            raise ValueError("Only the verified missing Hermes KV binding may be restored.")
+    inherited.extend({"name": name, "type": "plain_text", "text": value}
+                     for name, value in config["vars"].items() if name not in expected)
+    return {
+        "main_module": "hermes-index.js",
+        "modules": [{"name": "hermes-index.js", "content_type": "application/javascript+module",
+                     "content_base64": base64.b64encode(bundle).decode("ascii")}],
+        "compatibility_date": config["compatibility_date"],
+        "compatibility_flags": config.get("compatibility_flags", []),
+        "bindings": inherited,
+        "annotations": {"workers/tag": sha, "workers/triggered_by": "upload",
+                        "workers/message": f"GitHub source; bindings inherited from active {base_version}"},
+    }
+
+
+def upload_active_binding_version(payload):
+    # The documented Workers Versions API accepts explicit inheritance by UUID.
+    # The older script-upload API only supports latest, which can have different
+    # credentials. This endpoint stages on the SAME Worker, with deploy=false.
+    account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+    token = os.environ.get("CLOUDFLARE_API_TOKEN", "")
+    if not NAMESPACE_ID.fullmatch(account) or not token:
+        raise RuntimeError("The existing scoped Cloudflare connection is required.")
+    url = (f"https://api.cloudflare.com/client/v4/accounts/{account}"
+           "/workers/workers/nicholas-ai-switchboard/versions?deploy=false")
+    request = urllib.request.Request(url, method="POST", data=json.dumps(payload).encode(),
+                                     headers={"Authorization": f"Bearer {token}",
+                                              "Content-Type": "application/json"})
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(request, timeout=90) as response:
+            body = json.load(response)
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(f"Cloudflare pinned-version upload failed (HTTP {error.code}); no traffic was moved.") from None
+    except (OSError, ValueError):
+        raise RuntimeError("Cloudflare pinned-version upload could not be confirmed; inspect versions before retrying.") from None
+    result = body.get("result") if isinstance(body, dict) else None
+    candidate = result.get("id") if isinstance(result, dict) else None
+    if not isinstance(body, dict) or body.get("success") is not True or not isinstance(candidate, str) or not VERSION_ID.fullmatch(candidate):
+        raise RuntimeError("Cloudflare did not confirm a staged version; inspect versions before retrying.")
+    return candidate
 
 
 def wrangler(*args, output_path=None):
@@ -83,7 +160,7 @@ def deployment_config(config, existing):
 
 
 def check_bindings(expected, staged, defaults):
-    # Secret values are opaque. Wrangler inherits them from the latest upload.
+    # Secret values remain opaque. Recovery pins their inheritance to active.
     new_pins = {name: {"type": "plain_text", "text": value} for name, value in defaults.items()}
     if binding_manifest(expected | new_pins) != binding_manifest(staged):
         raise RuntimeError("The staged version does not match the active Worker's bindings. No traffic was moved.")
@@ -162,6 +239,12 @@ def main():
     sha = os.environ.get("GITHUB_SHA", "")
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise ValueError("A valid GitHub commit is required.")
+    pinned_active = os.environ.get("SWITCHBOARD_ACTIVE_VERSION_ID", "").strip()
+    reviewed_latest = os.environ.get("SWITCHBOARD_REVIEWED_LATEST_ID", "").strip()
+    if bool(pinned_active) != bool(reviewed_latest) or any(
+        value and not VERSION_ID.fullmatch(value) for value in (pinned_active, reviewed_latest)
+    ):
+        raise ValueError("Provide both exact active and reviewed latest version IDs for recovery.")
     namespace_id = os.environ.get("HERMES_JOBS_NAMESPACE_ID", "").strip()
     if namespace_id and not NAMESPACE_ID.fullmatch(namespace_id):
         raise ValueError("Provide the verified production Hermes KV namespace ID.")
@@ -211,7 +294,24 @@ def main():
         return
 
     candidate = current_id
-    if (current.get("annotations") or {}).get("workers/tag") != sha or binding_manifest(expected) != binding_manifest(existing):
+    if pinned_active:
+        if pinned_active != current_id:
+            raise RuntimeError("The reviewed active version changed; no version was uploaded.")
+        latest = json.loads(wrangler("versions", "list", "--json"))[-1]
+        if latest["id"] != reviewed_latest:
+            raise RuntimeError("The reviewed latest version changed; inspect it before recovery.")
+        config = deployment_config(config, expected)
+        payload = active_binding_payload(config, existing, expected, current_id, sha, build_bundle(config))
+        if (active_version() != (deployed_id, current_id)
+                or json.loads(wrangler("versions", "list", "--json"))[-1]["id"] != reviewed_latest):
+            raise RuntimeError("Production or the reviewed staged version changed before upload.")
+        candidate = upload_active_binding_version(payload)
+        check_bindings(expected, bindings(get_version(candidate)), config["vars"])
+        if (active_version() != (deployed_id, current_id)
+                or json.loads(wrangler("versions", "list", "--json"))[-1]["id"] != candidate):
+            raise RuntimeError("The deployment or latest version changed during upload; no traffic was moved.")
+        print(f"SWITCHBOARD_BINDINGS_INHERITED_FROM_ACTIVE version={current_id} reviewed_latest={reviewed_latest}")
+    elif (current.get("annotations") or {}).get("workers/tag") != sha or binding_manifest(expected) != binding_manifest(existing):
         latest = json.loads(wrangler("versions", "list", "--json"))[-1]
         if latest["id"] != current_id and (latest.get("annotations") or {}).get("workers/tag") != sha:
             raise RuntimeError("There is a newer staged Cloudflare version. Review it before uploading another version.")
@@ -244,7 +344,7 @@ def main():
         raise
     if active_version()[1] != candidate:
         raise RuntimeError("Cloudflare does not show the verified version at 100% traffic.")
-    print(f"SWITCHBOARD_DEPLOY_VERIFIED commit={sha} version={candidate} model_probe=skipped")
+    print(f"SWITCHBOARD_DEPLOY_VERIFIED commit={sha} version={candidate} rollback_version={current_id} model_probe=skipped")
 
 
 if __name__ == "__main__":

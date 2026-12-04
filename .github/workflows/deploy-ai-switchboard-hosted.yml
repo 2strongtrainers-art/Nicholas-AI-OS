@@ -12,6 +12,14 @@ on:
         description: Existing production KV namespace ID, verified in Cloudflare (optional)
         type: string
         required: false
+      active_version_id:
+        description: Verified live version whose credentials must be inherited (paired recovery input)
+        type: string
+        required: false
+      reviewed_latest_version_id:
+        description: Exact unpublished version reviewed before using active-version inheritance
+        type: string
+        required: false
 
 permissions:
   actions: read
@@ -63,4 +71,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           HERMES_JOBS_NAMESPACE_ID: ${{ inputs.hermes_namespace_id }}
           SWITCHBOARD_PREFLIGHT_ONLY: ${{ inputs.preflight_only }}
+          SWITCHBOARD_ACTIVE_VERSION_ID: ${{ inputs.active_version_id }}
+          SWITCHBOARD_REVIEWED_LATEST_ID: ${{ inputs.reviewed_latest_version_id }}
         run: python3 ../../scripts/deploy_switchboard_hosted.py
