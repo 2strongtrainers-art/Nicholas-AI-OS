@@ -54,6 +54,10 @@ jobs:
           docker compose -f .devcontainer/compose.yaml exec -T dev node --version
           docker compose -f .devcontainer/compose.yaml exec -T dev python3 -m unittest discover -s tests -p 'test_dev_environment.py' -v
           docker compose -f .devcontainer/compose.yaml exec -T dev python3 scripts/dev_agent_smoke.py
+      - name: Verify Codespaces ownership setup and unprivileged session
+        run: |
+          docker compose -f .devcontainer/compose.yaml exec -T --user root dev python3 -c 'import os, tempfile; p=tempfile.mkstemp()[1]; os.chown(p,1000,1000); assert os.stat(p).st_uid == 1000; os.unlink(p)'
+          docker compose -f .devcontainer/compose.yaml exec -T dev python3 -c 'import os, pathlib; s=dict(line.split(":",1) for line in pathlib.Path("/proc/self/status").read_text().splitlines() if ":" in line); assert os.geteuid()!=0; assert int(s["CapEff"].strip(),16)==0; assert s["NoNewPrivs"].strip()=="1"; assert not pathlib.Path("/var/run/docker.sock").exists(); print("Non-root, zero effective capabilities, no-new-privileges and no host Docker socket verified")'
       - name: Stop containers
         if: always()
         run: docker compose -f .devcontainer/compose.yaml down --remove-orphans || true

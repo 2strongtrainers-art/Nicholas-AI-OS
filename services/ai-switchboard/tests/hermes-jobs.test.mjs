@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { routeHermesJobs } from '../src/hermes-jobs.ts';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+
+// The dev image's Node 22.16 does not enable TypeScript imports by default.
+// Compile with the existing build dependency, as the routing tests do, instead
+// of depending on a newer Node minor or an experimental runtime flag.
+const { outputFiles } = await build({
+  entryPoints: [fileURLToPath(new URL('../src/hermes-jobs.ts', import.meta.url))],
+  bundle: true, write: false, format: 'esm', platform: 'node',
+});
+const { routeHermesJobs } = await import(
+  `data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`
+);
 function setup() {
   const values = new Map();
   const env = { SWITCHBOARD_API_KEY: 'test-user', HERMES_WORKER_KEY: 'test-worker', HERMES_JOBS: {
