@@ -104,7 +104,7 @@
     {
       "kind": "comparison",
       "seconds": 7,
-      "headline": "Two attempts. One object.",
+      "headline": "Two attempts. One key.",
       "body": "In this local simulation, reusing the key returns the same object.",
       "note": "Local counts only. No live Stripe call or business result.",
       "evidence_label": "LOCAL SIMULATION",
