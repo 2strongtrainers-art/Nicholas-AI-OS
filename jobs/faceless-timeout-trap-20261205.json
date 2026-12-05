@@ -1,0 +1,155 @@
+{
+  "workflow_id": "ai-with-nick-timeout-trap-20261205",
+  "request": "Private text-led educational reel. Public sources and fictional local evidence only.",
+  "created_at": "2026-12-05",
+  "visual_mode": "evidence_reel_v1",
+  "story_type": "illustrated_workflow_v1",
+  "automatic_publish": false,
+  "allow_paid_media": false,
+  "output_filename": "AI_With_Nick_Timeout_Trap_2026-12-05.mp4",
+  "brand": "AI WITH NICK",
+  "case_label": "PRIVATE REVIEW \u00b7 NO NARRATION",
+  "evidence": {
+    "kind": "local_teaching_fixture_not_provider_test",
+    "network_calls": 0,
+    "payment_attempts": 0,
+    "real_customer_data": false,
+    "sources": [
+      "https://docs.stripe.com/api/idempotent_requests",
+      "https://docs.stripe.com/error-low-level"
+    ],
+    "trace": {
+      "kind": "local_teaching_fixture_not_provider_test",
+      "network_calls": 0,
+      "payment_attempts": 0,
+      "real_customer_data": false,
+      "objects_after_lost_reply": 1,
+      "objects_after_same_key_retry": 1,
+      "same_object_returned": {
+        "id": "demo_object_001"
+      },
+      "changed_inputs_rejected": true,
+      "objects_with_different_keys": 2,
+      "assertions_passed": 5,
+      "omitted": [
+        "durable storage",
+        "concurrency",
+        "expiry",
+        "provider error caching"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "kind": "request_reply",
+      "seconds": 3,
+      "headline": "The timeout trap",
+      "body": "No reply does not mean nothing happened.",
+      "note": "Concept diagram. No live provider request.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "STRIPE DOCS / API V1 \u00b7 SOURCES IN REVIEW PACK",
+      "cards": [
+        {
+          "title": "REQUEST",
+          "detail": "Sent once"
+        },
+        {
+          "title": "RECORD",
+          "detail": "May exist"
+        }
+      ]
+    },
+    {
+      "kind": "request_reply",
+      "seconds": 5,
+      "headline": "The work may be done.",
+      "body": "A timeout leaves the outcome uncertain.",
+      "note": "Stripe API v1 example. Check the actual outcome.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "STRIPE DOCS / API V1 \u00b7 SOURCES IN REVIEW PACK",
+      "cards": [
+        {
+          "title": "REQUEST",
+          "detail": "Received"
+        },
+        {
+          "title": "RECORD",
+          "detail": "Created"
+        }
+      ]
+    },
+    {
+      "kind": "converge",
+      "seconds": 7,
+      "headline": "Same operation. Same key.",
+      "body": "Keep retry inputs identical.",
+      "note": "A replay can return a cached error too.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "STRIPE DOCS / API V1 \u00b7 SOURCES IN REVIEW PACK",
+      "cards": [
+        {
+          "title": "ATTEMPT 1",
+          "detail": "demo-key"
+        },
+        {
+          "title": "ATTEMPT 2",
+          "detail": "demo-key"
+        },
+        {
+          "title": "ONE LOCAL OBJECT",
+          "detail": "demo_object_001"
+        }
+      ]
+    },
+    {
+      "kind": "comparison",
+      "seconds": 7,
+      "headline": "Two attempts. One key.",
+      "body": "In this local simulation, reusing the key returns the same object.",
+      "note": "Local counts only. No live Stripe call or business result.",
+      "evidence_label": "LOCAL SIMULATION",
+      "source_label": "STRIPE DOCS / API V1 \u00b7 SOURCES IN REVIEW PACK",
+      "unit": "LOCAL OBJECT COUNT",
+      "bars": [
+        {
+          "label": "Same key",
+          "value": 1
+        },
+        {
+          "label": "Different keys",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "kind": "window",
+      "seconds": 6,
+      "headline": "Bound your retry window.",
+      "body": "For API v1, retry within 24 hours of the first request.",
+      "note": "Unknown after that? Reconcile. API v2 differs.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "STRIPE DOCS / API V1 \u00b7 SOURCES IN REVIEW PACK",
+      "value": "24h",
+      "caption": "SAME OPERATION + SAME INPUTS"
+    },
+    {
+      "kind": "action",
+      "seconds": 6,
+      "headline": "Ask your automation builder:",
+      "body": "Do retries reuse the same operation key?",
+      "note": "One next action: check your retry design.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "STRIPE DOCS / API V1 \u00b7 SOURCES IN REVIEW PACK",
+      "cards": [
+        {
+          "title": "SAME OPERATION",
+          "detail": "Same key + same inputs"
+        },
+        {
+          "title": "UNKNOWN OUTCOME",
+          "detail": "Reconcile provider records"
+        }
+      ]
+    }
+  ]
+}

@@ -23,6 +23,16 @@ The scope is a faceless proof/explainer format, not a replacement for bespoke 3D
 
 ## Inputs and boundaries
 
+### Illustrated local workflow evidence
+
+`story_type: illustrated_workflow_v1` is an optional branch **inside** `evidence_reel_v1`, using the same entry point, workflow, original synthesized score and private-output guards. The default `website_audit_v1` remains unchanged. No new service, schedule or publishing connection is created.
+
+Use `jobs/faceless-timeout-trap-20261205.json` only for its actual subject. Its six data-driven scenes use request/reply diagrams, converging attempts, a zero-based local-count chart, a bounded retry window and one owner question. Every scene identifies illustration or local simulation. Primary-source URLs accompany a reproducible offline trace from `scripts/retry_teaching_fixture.py`. This is **not a Stripe API test**, production retry middleware, measured savings, or proof of universal exactly-once delivery.
+
+Illustrated jobs do not install a browser or capture a website, and reject capture inputs and image-saving fields. Only bounded, labeled local teaching fixtures fit this first illustrated template. Other subjects need their own verified evidence and a reviewed layout rather than disguising new facts as the old audit. Counts in the comparison must match the supplied trace; CI independently reruns the teaching fixture. This demonstrates the code model, not provider conformance. Persistence, concurrency, expiry and provider-error caching are omitted.
+
+Media QA now extracts the contact sheet from the final decoded MP4, including any capture overlay, instead of reconstructing pre-composite frames. The manifest includes MP4 and cover SHA-256 values plus actual GitHub environment identifiers when executed there. Automated checks still need human review of the actual frames and physical-device playback before posting.
+
 `automatic_publish` and `allow_paid_media` must both be false. Unsupported capture targets, output traversal, impossible byte savings and oversized on-screen copy are rejected. The recorder clicks only the existing application navigation link, observes focus and scrolls a blank form. It does not enter or submit client information, alter a cart or start an AI conversation.
 
 The pilot's 2,286,308→84,831-byte comparison comes from the dated website repair in PR #215. It measures image data, not rankings, sales or total page-load improvement. New episodes need their own evidence and claims. Do not re-label this historical case as a fresh result.

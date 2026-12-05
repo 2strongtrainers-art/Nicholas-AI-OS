@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from render_evidence_reel import validate,frame
+from retry_teaching_fixture import run as teaching_fixture
 
 class EvidenceReelTests(unittest.TestCase):
     def setUp(self):
@@ -59,5 +60,49 @@ class EvidenceReelTests(unittest.TestCase):
             git('add','.');git('commit','-qm','job');git('checkout','-q','main');git('merge','--no-ff','-qm','merge','feature')
             result=subprocess.check_output(['bash','-c',assignment+'\nprintf "%s" "$JOB_PATH"'],cwd=td,env={**os.environ,'GITHUB_SHA':git('rev-parse','HEAD')},text=True)
             self.assertEqual(result,'jobs/case.json')
+
+
+class IllustratedWorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.job=json.loads((ROOT/'jobs/faceless-timeout-trap-20261205.json').read_text())
+
+    def test_trace_is_reproducible_and_graph_uses_actual_local_counts(self):
+        self.assertEqual(self.job['evidence']['trace'],teaching_fixture())
+        self.assertEqual(validate(self.job),34)
+        changed=copy.deepcopy(self.job);changed['scenes'][3]['bars'][0]['value']=0
+        with self.assertRaises(ValueError):validate(changed)
+
+    def test_rejects_unlabeled_or_misrepresented_evidence(self):
+        mutations=[
+            lambda j:j.update(capture={'target':'trivalley-local-application'}),
+            lambda j:j['evidence'].update(network_calls=1),
+            lambda j:j['scenes'][3].update(evidence_label='ILLUSTRATION'),
+            lambda j:j['evidence'].update(sources=['https://example.invalid/?token=private']),
+            lambda j:j.update(story_type='unknown'),
+            lambda j:j['scenes'][0].update(seconds=float('nan')),
+            lambda j:j['scenes'][0].update(headline='W'*80),
+            lambda j:j.update(output_filename='../escape.mp4'),
+            lambda j:j.update(automatic_publish=True),
+            lambda j:j.update(allow_paid_media=True),
+        ]
+        for mutate in mutations:
+            with self.subTest(mutation=mutate):
+                changed=copy.deepcopy(self.job);mutate(changed)
+                with self.assertRaises(ValueError):validate(changed)
+
+    def test_actual_entrypoint_renders_without_capture_or_audit_evidence(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);job=p/'illustration.json'
+            job.write_text(json.dumps(self.job))
+            # No capture.json, browser, provider client or image-byte fields exist.
+            subprocess.run([sys.executable,str(ROOT/'scripts/render_video.py'),str(job)],cwd=p,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            manifest=json.loads((p/'output/AI_With_Nick_Timeout_Trap_2026-12-05.manifest.json').read_text())
+            self.assertEqual(manifest['qa'],'passed')
+            self.assertFalse(manifest['capture']['performed'])
+            self.assertFalse(manifest['render']['narration'])
+            self.assertEqual(manifest['render']['duration_seconds'],34)
+            self.assertEqual(len(manifest['sha256']),64)
+            self.assertEqual(len(manifest['cover_sha256']),64)
+            self.assertTrue((p/'output/evidence-illustration/contact-sheet.png').is_file())
 
 if __name__=='__main__':unittest.main()

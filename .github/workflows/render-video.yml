@@ -7,11 +7,15 @@ on:
       - '!jobs/openmontage/**'
       - 'scripts/render_video.py'
       - 'scripts/render_evidence_reel.py'
+      - 'scripts/illustrated_evidence.py'
+      - 'scripts/retry_teaching_fixture.py'
       - 'scripts/capture_audit_reel.cjs'
   pull_request:
     paths:
       - 'scripts/render_video.py'
       - 'scripts/render_evidence_reel.py'
+      - 'scripts/illustrated_evidence.py'
+      - 'scripts/retry_teaching_fixture.py'
       - 'scripts/capture_audit_reel.cjs'
       - 'tests/test_evidence_reel.py'
       - '.github/workflows/render-video.yml'
@@ -87,6 +91,8 @@ jobs:
           test -f "$JOB_PATH"
           [[ "$JOB_PATH" =~ ^jobs/[a-zA-Z0-9_./-]+\.json$ ]]
           MODE=$(python3 -c 'import json,pathlib,sys; p=pathlib.Path(sys.argv[1]).resolve(); p.relative_to(pathlib.Path("jobs").resolve()); m=json.load(open(p)).get("visual_mode", "proof"); assert m in ("proof", "evidence_reel_v1"); print(m)' "$JOB_PATH")
+          CAPTURE=$(python3 -c 'import json,sys; j=json.load(open(sys.argv[1])); print("false" if j.get("story_type")=="illustrated_workflow_v1" else "true")' "$JOB_PATH")
+          echo "capture=$CAPTURE" >> "$GITHUB_OUTPUT"
           echo "path=$JOB_PATH" >> "$GITHUB_OUTPUT"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -97,11 +103,15 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq python3-pil python3-numpy
+
+      - name: Install browser only for the reviewed website capture
+        if: steps.job.outputs.skip != 'true' && steps.job.outputs.mode == 'evidence_reel_v1' && steps.job.outputs.capture == 'true'
+        run: |
           npm ci --prefix tests/trivalley-site --ignore-scripts
           node tests/trivalley-site/node_modules/playwright/cli.js install --with-deps chromium
 
       - name: Capture the allowlisted public application journey
-        if: steps.job.outputs.skip != 'true' && steps.job.outputs.mode == 'evidence_reel_v1'
+        if: steps.job.outputs.skip != 'true' && steps.job.outputs.mode == 'evidence_reel_v1' && steps.job.outputs.capture == 'true'
         run: node scripts/capture_audit_reel.cjs "${{ steps.job.outputs.path }}"
 
       - name: Render vertical MP4
@@ -118,6 +128,7 @@ jobs:
             output/*.manifest.json
             output/*_Cover.png
             output/*.srt
+            output/evidence-*/contact-sheet.png
           if-no-files-found: error
           retention-days: 14
 
