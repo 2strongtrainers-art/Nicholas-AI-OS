@@ -31,6 +31,12 @@ def validate(job):
     name=job.get('output_filename','')
     if Path(name).name!=name or not name.endswith('.mp4'):
         raise ValueError('Output must be a plain .mp4 filename')
+    story=job.get('story_type','website_audit_v1')
+    if story=='illustrated_workflow_v1':
+        from illustrated_evidence import validate as validate_illustration
+        return validate_illustration(job)
+    if story!='website_audit_v1':
+        raise ValueError('Unsupported evidence story type')
     kinds=['hook','weight','screen','labels','recap','cta']
     if [x.get('kind') for x in job['scenes']]!=kinds:
         raise ValueError('Expected the six reviewed evidence scene types')
@@ -88,6 +94,9 @@ def scene_at(job,t):
         start+=s['seconds']
 
 def frame(job,t):
+    if job.get('story_type')=='illustrated_workflow_v1':
+        from illustrated_evidence import frame as illustrated_frame
+        return illustrated_frame(job,t)
     im=BACKGROUND.copy();d=ImageDraw.Draw(im)
     i,s,u,start=scene_at(job,t);enter=1-math.exp(-u*8);shift=int(26*(1-enter))
     text(d,job['brand'],(88,92),30,GOLD,900)
@@ -174,11 +183,16 @@ def cmd(args):
 def render(job,job_path):
     duration=validate(job);out=Path('output');out.mkdir(exist_ok=True)
     work=out/('evidence-'+Path(job_path).stem)
-    capture=json.loads((work/'capture.json').read_text())
-    if capture.get('formSubmitted') or capture.get('hasPrivateData'):
-        raise ValueError('Unapproved capture')
-    src=work/capture['clip']
-    if src.parent!=work or not src.is_file():raise ValueError('Invalid capture path')
+    work.mkdir(exist_ok=True)
+    illustrated=job.get('story_type')=='illustrated_workflow_v1'
+    if illustrated:
+        capture={'performed':False,'reason':'Offline illustration; no website or provider API access','formSubmitted':False,'hasPrivateData':False}
+    else:
+        capture=json.loads((work/'capture.json').read_text())
+        if capture.get('formSubmitted') or capture.get('hasPrivateData'):
+            raise ValueError('Unapproved capture')
+        src=work/capture['clip']
+        if src.parent!=work or not src.is_file():raise ValueError('Invalid capture path')
     base=work/'motion.mp4';audio=work/'original-score.wav';final=out/job['output_filename']
     proc=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',str(base)],stdin=subprocess.PIPE)
     try:
@@ -186,20 +200,27 @@ def render(job,job_path):
     finally:proc.stdin.close()
     if proc.wait()!=0:raise RuntimeError('Motion render failed')
     soundtrack(duration,audio)
-    screen_start=sum(s['seconds'] for s in job['scenes'][:2])
-    screen_end=screen_start+job['scenes'][2]['seconds']
-    filt=f"[1:v]scale=684:1216,setsar=1,tpad=stop_mode=clone:stop_duration=1,setpts=PTS-STARTPTS+{screen_start}/TB[screen];[0:v][screen]overlay=198:500:enable='between(t,{screen_start},{screen_end-1/FPS})':eof_action=pass[v];[2:a]loudnorm=I=-18:TP=-1.5:LRA=9[a]"
-    cmd(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',base,'-ss',str(capture['trimStartSeconds']),'-t','7.2','-i',src,'-i',audio,'-filter_complex',filt,'-map','[v]','-map','[a]','-t',str(duration),'-r',str(FPS),'-c:v','libx264','-threads','2','-preset','medium','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',final])
+    if illustrated:
+        cmd(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',base,'-i',audio,'-map','0:v','-map','1:a','-af','loudnorm=I=-18:TP=-1.5:LRA=9','-t',str(duration),'-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',final])
+    else:
+        screen_start=sum(s['seconds'] for s in job['scenes'][:2])
+        screen_end=screen_start+job['scenes'][2]['seconds']
+        filt=f"[1:v]scale=684:1216,setsar=1,tpad=stop_mode=clone:stop_duration=1,setpts=PTS-STARTPTS+{screen_start}/TB[screen];[0:v][screen]overlay=198:500:enable='between(t,{screen_start},{screen_end-1/FPS})':eof_action=pass[v];[2:a]loudnorm=I=-18:TP=-1.5:LRA=9[a]"
+        cmd(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',base,'-ss',str(capture['trimStartSeconds']),'-t','7.2','-i',src,'-i',audio,'-filter_complex',filt,'-map','[v]','-map','[a]','-t',str(duration),'-r',str(FPS),'-c:v','libx264','-threads','2','-preset','medium','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',final])
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(final)],text=True))
     v=next(s for s in probe['streams'] if s['codec_type']=='video');a=next(s for s in probe['streams'] if s['codec_type']=='audio')
     if (v['width'],v['height'],v['codec_name'],a['codec_name'])!=(W,H,'h264','aac'):raise RuntimeError('Output format QA failed')
     if abs(float(probe['format']['duration'])-duration)>.15:raise RuntimeError('Duration QA failed')
     cmd(['ffmpeg','-hide_banner','-loglevel','error','-i',final,'-f','null','-'])
-    poster=out/(final.stem+'_Cover.png');frame(job,6).save(poster)
+    poster=out/(final.stem+'_Cover.png');frame(job,1 if illustrated else 6).save(poster)
     # Contact sheet is an internal QA artifact, not customer footage.
     sheet=Image.new('RGB',(1080,1280),'#080B10')
-    for i,t in enumerate([1,6,13,20,25,30]):
-        sheet.paste(frame(job,t).resize((360,640)),((i%3)*360,(i//3)*640))
+    sample_times=[1,6,13,20,25,30]
+    for i,t in enumerate(sample_times):
+        decoded=work/f'qa-{i}.png'
+        cmd(['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(min(t,duration-.1)),'-i',final,'-frames:v','1',decoded])
+        with Image.open(decoded) as actual:
+            sheet.paste(actual.resize((360,640)),((i%3)*360,(i//3)*640))
     sheet.save(work/'contact-sheet.png')
     cues=[];start=0
     def stamp(sec):
@@ -207,7 +228,10 @@ def render(job,job_path):
     for i,s in enumerate(job['scenes'],1):
         cues.append(f'{i}\n{stamp(start)} --> {stamp(start+s["seconds"])}\n{s["headline"]}\n{s["body"]}\n');start+=s['seconds']
     (out/(final.stem+'.srt')).write_text('\n'.join(cues))
-    receipt={'workflow_id':job['workflow_id'],'visual_mode':job['visual_mode'],'automatic_publish':False,'paid_media_calls':0,'render':{'output':str(final),'width':W,'height':H,'fps':FPS,'duration_seconds':float(probe['format']['duration']),'has_video':True,'has_audio':True,'narration':False,'audio':'Original synthesized score and edit cues'},'qa':'passed','capture':capture,'sha256':hashlib.sha256(final.read_bytes()).hexdigest(),'source':job['evidence']['source_url'],'limitations':['Not yet viewed on a physical iPhone.','No social account or public post created.','Automated media checks do not replace editorial review.']}
+    receipt={'workflow_id':job['workflow_id'],'visual_mode':job['visual_mode'],'story_type':job.get('story_type','website_audit_v1'),'automatic_publish':False,'paid_media_calls':0,'render':{'output':str(final),'width':W,'height':H,'fps':FPS,'duration_seconds':float(probe['format']['duration']),'has_video':True,'has_audio':True,'narration':False,'audio':'Original synthesized score and edit cues'},'qa':'passed','capture':capture,'sha256':hashlib.sha256(final.read_bytes()).hexdigest(),'cover_sha256':hashlib.sha256(poster.read_bytes()).hexdigest(),'source':job['evidence'].get('sources',job['evidence'].get('source_url')),'limitations':['Not yet viewed on a physical iPhone.','No social account or public post created.','Automated media checks do not replace editorial review.']}
+    if illustrated:
+        receipt['evidence']=job['evidence']
+    receipt['cloud']={k:__import__('os').environ.get(k) for k in ['GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_WORKFLOW']}
     (out/(final.stem+'.manifest.json')).write_text(json.dumps(receipt,indent=2))
     print(json.dumps(receipt,indent=2))
     return receipt
