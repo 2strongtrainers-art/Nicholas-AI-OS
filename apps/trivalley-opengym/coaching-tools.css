@@ -1,0 +1,16 @@
+.tv-coaching-card>img{float:right;object-fit:cover;border-radius:14px;margin:0 0 12px 14px}
+.tv-coaching-card h2{margin:8px 0}.tv-coaching-card p,.tv-coaching-page p,.tv-backup-check p{line-height:1.55}
+.tv-coaching-page h1{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.15}
+.tv-coaching-page label,.tv-quick-fields label{display:grid;gap:8px;font-weight:600}
+.tv-coaching-page select,.tv-coaching-page textarea{width:100%;min-height:48px;padding:12px;background:var(--bg-2,var(--bg));color:var(--label);border:1px solid var(--line);border-radius:12px;font:inherit;margin:8px 0 14px}
+.tv-coaching-page textarea{resize:vertical;line-height:1.55;min-height:240px}
+.tv-coaching-page ul{padding-left:22px;line-height:1.7}.tv-coaching-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tv-coaching-actions>.btn{min-height:48px;white-space:normal;text-align:center;flex:1 1 190px}
+.tv-quick-mode{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+.tv-quick-mode .btn{min-height:44px}.tv-quick-mode span{font-size:.85rem;color:var(--label-2)}
+.tv-quick-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.tv-quick-fields .num{width:100%;min-height:60px;font-size:1.6rem;text-align:center;border:1px solid var(--line);border-radius:12px}
+.tv-quick-log h3{font-size:1.3rem;line-height:1.4;margin:8px 0}.tv-quick-log .tv-text-action{white-space:normal;text-align:left;min-height:44px}
+.tv-file-input{display:none}.tv-backup-result{margin-top:16px;padding:14px;border:1px solid var(--acc);border-radius:12px}
+.tv-coaching-page :focus-visible,.tv-quick-log :focus-visible,.tv-backup-check :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(max-width:420px){.tv-coaching-actions{flex-direction:column}.tv-coaching-actions>.btn{flex:auto;width:100%}}
