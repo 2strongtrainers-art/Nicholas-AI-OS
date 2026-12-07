@@ -76,3 +76,18 @@ export async function parseWorkoutBackup(raw) {
   assert(!('format' in json), 'Unsupported backup document')
   return {state: validate(json), verified: false, legacy: true}
 }
+
+// Read-only drill: authenticate and parse the saved file using the same boundary
+// as restore. Return a content inventory, never write to the live state/store.
+export async function inspectWorkoutBackup(raw) {
+  const { state, verified, legacy } = await parseWorkoutBackup(raw)
+  const envelope = JSON.parse(raw)
+  return {
+    verified, legacy,
+    exportedAt: verified && typeof envelope.exportedAt === 'string' && Number.isFinite(Date.parse(envelope.exportedAt)) ? envelope.exportedAt : null,
+    sessions: state.workouts.length,
+    routines: state.routines.length,
+    performedSets: state.workouts.reduce((n, workout) => n + workout.entries.reduce((m, entry) => m + entry.sets.filter(set => set.done === true).length, 0), 0),
+    activeSession: !!state.active,
+  }
+}
