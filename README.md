@@ -15,6 +15,10 @@ ChatGPT acts as the orchestrator. This repository stores the durable, versioned 
 - Improve reusable workflows after real-world runs.
 - Use specialist plugins only when they add clear value.
 
+## Offline command center
+
+Use the [Command Center guide](docs/MASTER_SYSTEM.md) to find existing mission routes, capabilities, workflow and artifact contracts, and repository references in one place.
+
 ## Initial system components
 
 - Workflow Router

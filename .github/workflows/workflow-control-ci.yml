@@ -5,12 +5,20 @@ on:
     paths:
       - '.github/**'
       - 'scripts/workflow_ops.py'
+      - 'scripts/master_system.*'
+      - 'tests/test_master_system.py'
+      - 'capabilities.yaml'
+      - '.gitmodules'
       - 'tests/test_workflow_ops.py'
   push:
     branches: [main]
     paths:
       - '.github/**'
       - 'scripts/workflow_ops.py'
+      - 'scripts/master_system.*'
+      - 'tests/test_master_system.py'
+      - 'capabilities.yaml'
+      - '.gitmodules'
       - 'tests/test_workflow_ops.py'
   workflow_dispatch:
 
@@ -41,6 +49,10 @@ jobs:
         run: python3 -m pip install PyYAML==6.0.3
       - name: Verify evidence classification, API failures and policy regression cases
         run: python3 -m unittest discover -s tests -p 'test_workflow_ops.py' -v
+      - name: Test and build the offline command center
+        run: |
+          python3 -m unittest discover -s tests -p 'test_master_system.py' -v
+          python3 scripts/master_system.py build "$RUNNER_TEMP/Nicholas_AI_OS_Command_Center.html"
       - name: Audit every workflow and scheduled monitor contract
         run: python3 scripts/workflow_ops.py audit --output "$RUNNER_TEMP/workflow-inventory.json"
       - name: Preserve inventory for review
