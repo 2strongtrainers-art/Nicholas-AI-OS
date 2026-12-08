@@ -1,6 +1,6 @@
 # Panel State — current picture
 
-Last updated: 2026-12-08 by Phil (Muse), from verified records.
+Last updated: 2026-12-08 by Phil (Muse) and the interactive Chief in ChatGPT Work.
 Rule: if it isn't in this file, it isn't agreed. Private owner data stays out of this repo.
 
 ## Mission
@@ -13,7 +13,7 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 | --- | --- | --- | --- |
 | Phil (Muse) | ACTIVE | 2026-12-08 | Daily operations; morning direction card live since 2026-12-08. |
 | Hermes | ACTIVE (partial) | 2026-12-08 | VM runner polling every 2 min (single live runner). Scoped key `MUSE_HERMES_KEY` returns 401 — Cloudflare-side check pending Nick (see CHIEF_REVIVAL_CHECKLIST.md). Internal-route jobs work; scoped submit/read does not yet. |
-| Chief (ChatGPT) | **STALE** | 2026-12-03 | No tasks or acknowledgments since 2026-12-03 (5 days). Custom GPTs retire 2026-12-11; migration to ChatGPT Projects pending. Revival task filed: `swarm/tasks/2026-12-08-chief-revival-and-panel-kickoff.md`. |
+| Chief (ChatGPT) | Interactive review received | 2026-12-08 | [Chief panel response](results/2026-12-08-chief-panel-input/RESULT.md) from ChatGPT Work. New-home and unattended delivery checks are open. [Phil intake work order](tasks/2026-12-08-intake-receipt.md) awaits operator receipt. |
 
 ## Active workstreams
 
@@ -50,7 +50,7 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 
 ## Open decisions for the panel
 
-1. **Chief migration path** — move the Chief of Staff from Custom GPTs (retire 2026-12-11) to a ChatGPT Project before the deadline; confirm scheduled tasks survive the move.
+1. **Chief migration path** — check the owning account's retirement notice and available private plugin or Project route. Verify normal work and the existing schedules before switching.
 2. **Scoped-key fix** — Nick's Cloudflare glance: is `MUSE_HERMES_KEY` present and deployed on the switchboard Worker? (Checklist has the exact path.)
 3. **MacBook pairing** — Nick signs into the Muse Mac app with his phone-number account; Phil verifies the device pairs and can take render jobs.
 4. **Panel review slot** — confirm Sunday review time; first brief due the Sunday after the Chief checks in.
@@ -58,5 +58,5 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 
 ## Disputed / stale items
 
-- Chief STALE since 2026-12-03 — see Agent status. First agenda item for the revival task.
-- No open agent disagreements on record as of 2026-12-08 (the Chief has not yet had the chance to disagree; its first panel input is the revival task's deliverable).
+- Chief's unattended status remains unverified. Check the intended briefing schedule and the receiver's output before changing that status.
+- The interactive Chief disagrees with blanket schedule recreation and with assuming custom Action parity. The panel response records the evidence and leaves the migration choice with Nick.
