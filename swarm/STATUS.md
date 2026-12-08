@@ -1,10 +1,10 @@
 # Swarm STATUS — single source of truth
 
-Updated: 2026-12-08 (Phil: panel system build). ChatGPT: report swarm state from this file only. No result file = not executed.
+Updated: 2026-12-08 (Phil panel build and interactive Chief acknowledgment). ChatGPT: report swarm state from this file only. No result file = not executed.
 
 ## Panel (adopted 2026-12-08)
 - Protocol: `swarm/PANEL.md`. Current picture: `swarm/PANEL_STATE.md`. Decisions: `swarm/DECISIONS.md`. Weekly brief template: `swarm/PANEL_BRIEF_TEMPLATE.md`.
-- Agent status 2026-12-08: Phil ACTIVE; Hermes ACTIVE (VM runner; scoped key 401 pending owner's Cloudflare check); Chief **STALE since 2026-12-03** (Custom GPTs retire 2026-12-11; migration pending). Revival task: `swarm/tasks/2026-12-08-chief-revival-and-panel-kickoff.md`. Owner checklist: `swarm/CHIEF_REVIVAL_CHECKLIST.md`.
+- Agent status 2026-12-08: Phil ACTIVE; Hermes ACTIVE (VM runner; scoped key 401 pending owner's Cloudflare check); Chief [responded from ChatGPT Work](results/2026-12-08-chief-panel-input/RESULT.md). Migrated-home and unattended delivery checks remain open. Revival task: `swarm/tasks/2026-12-08-chief-revival-and-panel-kickoff.md`. Owner checklist: `swarm/CHIEF_REVIVAL_CHECKLIST.md`.
 
 ## Runtime
 - Execution runtime: Phil (Muse) — subagent swarms, tools pipeline, crons, connectors.
@@ -15,7 +15,8 @@ Updated: 2026-12-08 (Phil: panel system build). ChatGPT: report swarm state from
 ## Queue
 | Task | Status | Result |
 | --- | --- | --- |
-| Chief revival + first panel input (2026-12-08) | Filed by Phil; awaiting Chief | `swarm/tasks/2026-12-08-chief-revival-and-panel-kickoff.md` |
+| Chief revival + first panel input (2026-12-08) | Interactive Chief response filed, briefing replay verified. | [Result](results/2026-12-08-chief-panel-input/RESULT.md) |
+| Coaching intake receipt (2026-12-08) | Assigned to Phil. Awaiting operator acknowledgment and host result. | [Work order](tasks/2026-12-08-intake-receipt.md) |
 | Portable development environment and Hermes live runner acceptance (2026-12-03) | Phil CI review complete; ChatGPT repaired/tested existing turbo Codespace; persistent Hermes + model comparison blocked; Chief/Phil follow-up acknowledgment unobserved | `swarm/results/portable-dev-environment/RESULT.md`; newer `CODESPACES_ACCEPTANCE_2026-12-03.md` |
 | Ergo carousel consult (PR #218) | filed, awaiting owner merge | Producer review requested; nothing posts without owner's tap |
 

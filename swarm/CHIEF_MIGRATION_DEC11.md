@@ -1,11 +1,11 @@
 # Chief of Staff — Custom GPT Retirement Migration (Dec 11, 2026)
 
-**Deadline: Fri Dec 11, 2026** (OpenAI retires Custom GPTs). **Target: migration complete Dec 10.** Owner: Nick (paste/tap steps only). Prepared by Phil, Dec 8, 2026.
+**Standard retirement date is Friday, December 11, 2026.** Check the notice in the account that owns the GPT. The panel's readiness target is December 10. Nick owns the account decision. See [OpenAI’s migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq).
 
 ## What moves
-- Chief of Staff workflows (briefing, weekly review, Advisor/Council, Producer, revenue pilot, skill editor) → a ChatGPT **Project** ("Chief of Staff — TriValley") with paste-ready instructions + 13 attached knowledge files from this repo.
-- ChatGPT scheduled tasks → recreated inside the Project (daily briefing, weekly review, monthly Advisor, Sunday panel input).
-- The "NK" Switchboard GPT's custom **Action** (`/hermes`, `/tool` routing) cannot move to Projects. Replacement: Chief files swarm task files; Phil executes Hermes/tool work and returns cited results in `swarm/results/`. The switchboard Worker and its `/openapi.json` stay live unchanged.
+- If offered to the creator, **Migrate to plugin** copies the published instructions, knowledge and connected apps into a private plugin. The original becomes read-only. Review any unpublished edits first. A ChatGPT Project with the repository instructions and verified knowledge files is a separate continuity option. Test the chosen home from the owner account.
+- Inspect the existing schedules by stable task ID, enabled state and recent execution before changing anything. Preserve paused work and reuse existing enabled tasks. Verify the next expected run and delivery for each task that should run. The Sunday panel time is an owner decision.
+- The "NK" Switchboard GPT's custom **Action** (`/hermes`, `/tool` routing) cannot move to Projects. Interim route: Chief files a scoped task in `swarm/tasks/`; Phil returns a same-ID result in `swarm/results/`. Until a result is retrieved, record operator acceptance as pending. The switchboard Worker and its `/openapi.json` stay live unchanged.
 
 ## What does not move (already safe)
 - All prompt/skill sources live in this repo (`.agents/skills/trivalley-chief-of-staff/`, `services/ai-switchboard/`).
@@ -21,10 +21,10 @@
 - `VERIFICATION.md` — Phil's post-migration checks + Dec 11 fallback (Phil covers Chief duties from repo state; panel continues with Chief seat marked VACANT, never silently)
 
 ## Sequence
-1. Nick: rescue check on old GPT knowledge (before Dec 11) → create Project → paste instructions → attach files → verify GitHub connector reads `swarm/PANEL_STATE.md` → recreate 4 scheduled tasks → run `swarm/tasks/2026-12-08-chief-revival-and-panel-kickoff.md`.
+1. Nick: review the account notice, published instructions, knowledge files and any essential unpublished edits. Check the available migration option and its effect on the original. In the chosen private home, run a familiar briefing, read `swarm/PANEL_STATE.md`, and exercise a tool-dependent handoff. Compare existing schedule IDs and their states. The [interactive Chief response](results/2026-12-08-chief-panel-input/RESULT.md) records what already passed.
 2. Phil: verify panel input filed, first briefing fires, PANEL_STATE/STATUS/DECISIONS updated; Dec 11 sweep confirms nothing stranded.
 
 ## Risks
-- **HIGH**: scheduled tasks not recreated → Chief stays silent (already silent since Dec 3). Mitigated by paste-ready prompts + verification.
-- **HIGH**: Action loss → mitigated by the swarm-task replacement path (one extra hop, no capability lost).
+- **HIGH**: missing or duplicate delivery. Compare pre- and post-change schedules, verify the intended recipients actually receive the expected output, and retain the existing prompts for recovery.
+- **HIGH**: custom Actions do not migrate automatically. Test the replacement integration separately. A GitHub task is an asynchronous fallback. Claim only the operations actually exercised and acknowledged.
 - **MEDIUM**: GPT-only knowledge uploads or chats not in this repo → Nick's 2-minute rescue check (Step 2) before Dec 11.
