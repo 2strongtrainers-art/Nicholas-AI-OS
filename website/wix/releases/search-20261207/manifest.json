@@ -7,15 +7,20 @@
       "sourcePath": "website/wix/coaching-homepage-and-samples.html",
       "previousSourceCommit": "f361551d6abd726d8cc2aca08eccb80d41598d12",
       "previousRevision": "10",
-      "publishedRevision": "11",
+      "publishedRevision": "12",
       "previousSha256": "c17dae996cd4d2269b8787332c12718d6e240036b476c9bfa87580baca13590c",
-      "publishedSha256": "2724475997b29f882e612d704ea1872ac19c1132bcc5e596d96945d7fe28a356",
+      "publishedSha256": "65c9714a44f758e90136fe7b1f7ab746e080b7202f1cf87d880bbae55a0050e5",
       "nativeReadbackMatched": true
     },
     "onlineCoachingDescription": {
       "path": "/service-page/elite-online-personal-coaching",
       "previousRevision": "9",
       "savedRevision": "10"
+    },
+    "onlineCoachingEnrollment": {
+      "path": "/service-page/elite-online-personal-coaching",
+      "sourcePath": "website/wix/coaching-homepage-and-samples.html",
+      "destination": "Existing Stripe enrollment for monthly online coaching"
     },
     "verifiedPublicSearchTitles": {
       "/": "Personal Training & Online Strength Coaching | TriValley.fit",

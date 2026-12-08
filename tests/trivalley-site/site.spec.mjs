@@ -119,6 +119,9 @@ test("the public online coaching service explains direct enrollment", async ({ p
   const directEnrollment = page.getByText(/new online-only clients: .*enroll directly in monthly coaching/i);
   await expect(directEnrollment.filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByText(/complete the short application|apply before booking/i)).toHaveCount(0);
+  const enroll = page.getByRole("link", { name: "Start Online Coaching — $497/month", exact: true });
+  await expect(enroll).toBeVisible();
+  await expect(enroll).toHaveAttribute("href", "https://buy.stripe.com/dRm28sfiqb7ggrt4U2f3a00");
 });
 
 for (const [route, title] of searchTitles) {
