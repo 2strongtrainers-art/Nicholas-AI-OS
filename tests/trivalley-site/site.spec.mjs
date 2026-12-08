@@ -4,14 +4,16 @@ import AxeBuilder from "@axe-core/playwright";
 const heroId = "#tv-coaching-hero";
 const shopPath = "/fitness-guides";
 const coachingPath = "/coaching";
+const resultsPath = "/results";
 const onlineServicePath = "/service-page/elite-online-personal-coaching";
+const inPersonServicePath = "/service-page/1-on-1-in-person-training-single-session";
 const assessmentPath = "/service-page/start-here-elite-assessment";
 const qaQuery = "?utm_source=trivalley_qa";
 const searchTitles = [
   ["/", "Personal Training & Online Strength Coaching | TriValley.fit"],
   [coachingPath, "Personal Training in San Ramon & Dublin | TriValley.fit"],
   [shopPath, "Dumbbell & TRX Workout Guides | TriValley.fit"],
-  ["/service-page/1-on-1-in-person-training-single-session", "One-on-One Personal Training | San Ramon & Dublin, CA"],
+  [inPersonServicePath, "One-on-One Personal Training | San Ramon & Dublin, CA"],
 ];
 const guides = [
   {
@@ -123,6 +125,21 @@ test("the public online coaching service explains direct enrollment", async ({ p
   await expect(enroll).toBeVisible();
   await expect(enroll).toHaveAttribute("href", "https://buy.stripe.com/dRm28sfiqb7ggrt4U2f3a00");
 });
+
+for (const route of [coachingPath, resultsPath]) {
+  test(`the public ${route} page links to both coaching services`, async ({ page }) => {
+    await page.goto(route + qaQuery, { waitUntil: "load" });
+    const content = page.getByRole("navigation", { name: "Explore coaching services", exact: true });
+    const online = content.getByRole("link", { name: "Explore online coaching", exact: true });
+    const inPerson = content.getByRole("link", { name: "Explore one-on-one personal training", exact: true });
+    await expect(online).toBeVisible();
+    await expect(online).toHaveAttribute("href", onlineServicePath);
+    await online.click({ trial: true });
+    await expect(inPerson).toBeVisible();
+    await expect(inPerson).toHaveAttribute("href", inPersonServicePath);
+    await inPerson.click({ trial: true });
+  });
+}
 
 for (const [route, title] of searchTitles) {
   test(`the public ${route} page renders its search title`, async ({ page }) => {

@@ -142,6 +142,7 @@
 }
 #tv-online-service-enrollment:hover { background: #f2ce90; }
 #tv-online-service-enrollment:focus-visible { outline: 3px solid #986422; outline-offset: 4px; }
+#tv-coaching-service-links { margin-bottom: 8px; font-weight: 700; }
 @media (max-width: 1000px) {
   #tv-coaching-hero {
     /* The Wix desktop layout can stay wider than the viewport. */
@@ -348,6 +349,24 @@
     updateSample(samples.get(path));
     updateApplication(path === "/coaching");
     updateOnlineEnrollment(path === "/service-page/elite-online-personal-coaching");
+    updateServiceLinks(path);
+  }
+
+  function updateServiceLinks(path) {
+    const id = "tv-coaching-service-links";
+    const current = document.getElementById(id);
+    const support = path === "/coaching" || path === "/results"
+      ? document.getElementById("tv-site-support") : null;
+    if (support && current?.parentElement === support) return;
+    current?.remove();
+    if (!support) return;
+    const links = document.createElement("nav");
+    links.id = id;
+    links.setAttribute("aria-label", "Explore coaching services");
+    links.innerHTML = `
+      <a href="/service-page/elite-online-personal-coaching">Explore online coaching</a>
+      <a href="/service-page/1-on-1-in-person-training-single-session">Explore one-on-one personal training</a>`;
+    support.prepend(links);
   }
 
   let pending = false;
