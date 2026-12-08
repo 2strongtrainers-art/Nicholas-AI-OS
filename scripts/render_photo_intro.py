@@ -2,6 +2,7 @@
 import json, os, subprocess, sys, tempfile, urllib.request, urllib.error
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
+from media_spend_policy import require_paid_ai
 
 W, H, FPS = 1080, 1920, 30
 VOICE_ID = "eZ6srIcJSJNcqcDrI68r"
@@ -23,6 +24,7 @@ def probe_duration(path):
 
 
 def tts(text, out_path):
+    require_paid_ai()
     key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if not key:
         raise RuntimeError("ELEVENLABS_API_KEY is unavailable")

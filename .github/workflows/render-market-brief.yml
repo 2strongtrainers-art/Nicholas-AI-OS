@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - 'jobs/market-brief-*.json'
-      - 'scripts/render_market_brief.py'
 
 # Jobs that publish retain their narrower job-level write override.
 permissions:
@@ -12,6 +11,7 @@ permissions:
 
 jobs:
   render-market-brief:
+    if: github.ref == 'refs/heads/main' && vars.ALLOW_PAID_AI == 'true'
     timeout-minutes: 30
     runs-on: ubuntu-latest
     permissions:
@@ -45,6 +45,7 @@ jobs:
       - name: Render with August Nick
         if: steps.job.outputs.skip != 'true'
         env:
+          ALLOW_PAID_AI: ${{ vars.ALLOW_PAID_AI || 'false' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python3 scripts/render_market_brief.py "${{ steps.job.outputs.path }}"
 
