@@ -4,6 +4,7 @@ on:
     branches:
       - feat/trivalley-opengym-free-20261116
       - feat/trivalley-companion-coaching-rea-20261207
+      - fix/trivalley-coaching-host-readback
       - feat/trivalley-abs-avatar-20261120
       - feat/trivalley-opengym-art-b5-20261121
       - feat/trivalley-opengym-art-b6-20261121
@@ -241,13 +242,20 @@ jobs:
               req = urllib.request.Request(host + name, headers={'User-Agent':'TriValley-host-integrity/2', 'Cache-Control':'no-cache'})
               with urllib.request.urlopen(req, timeout=20) as response:
                   data = response.read()
-                  print('WIX_SHARED_HOST_RESPONSE_META', json.dumps({'path': name, 'status': response.status, 'bytes': len(data), 'contentType': response.headers.get('Content-Type'), 'contentEncoding': response.headers.get('Content-Encoding')}, sort_keys=True), flush=True)
+                  print('WIX_SHARED_HOST_RESPONSE_META', json.dumps({
+                      'path': name, 'status': response.status, 'bytes': len(data),
+                      'contentType': response.headers.get('Content-Type'),
+                      'contentEncoding': response.headers.get('Content-Encoding'),
+                      'enforcingCspHeaderCount': len(response.headers.get_all('Content-Security-Policy', [])),
+                      'reportOnlyCspHeaderCount': len(response.headers.get_all('Content-Security-Policy-Report-Only', [])),
+                  }, sort_keys=True), flush=True)
                   assert response.status == 200 and len(data) > 500, 'Missing: ' + name
                   return data
           bundled = {name: blob((Path('upstream/frontend/dist') / name).read_bytes()) for name in prior}
           # Diagnostic only: do not normalize, approve or ignore changed bytes.
           from html.parser import HTMLParser
           from urllib.parse import urlsplit
+          import re
           def html_delta(expected, actual):
               prefix = 0
               while prefix < min(len(expected), len(actual)) and expected[prefix] == actual[prefix]:
@@ -267,7 +275,7 @@ jobs:
               class Tags(HTMLParser):
                   def __init__(self):
                       super().__init__()
-                      self.tags, self.script_hosts = [], []
+                      self.tags, self.script_hosts, self.wix_script_paths = [], [], []
                   def handle_starttag(self, tag, attrs):
                       self.tags.append(tag)
                       if tag == 'script':
@@ -276,16 +284,21 @@ jobs:
                               u = urlsplit(src)
                               if u.hostname:
                                   self.script_hosts.append(u.hostname)
+                              if u.hostname in {'www.wixapis.com', 'manage.wix.com'} and re.fullmatch(r'/[A-Za-z0-9_./-]{1,160}', u.path):
+                                  self.wix_script_paths.append(u.path)
                           except ValueError:
                               pass
               parser = Tags()
               parser.feed(added.decode('utf-8', errors='replace'))
               parser.close()
+              meta_match = re.search(rb'<meta\b[^>]*\bhttp-equiv=["\']content-security-policy["\']', actual, re.I)
               return {'prefixBytes': prefix, 'suffixBytes': suffix, 'removedBytes': len(removed),
                       'addedBytes': len(added), 'addedSha256': hashlib.sha256(added).hexdigest(),
                       'removedSha256': hashlib.sha256(removed).hexdigest(),
                       'singleInsertion': not removed and bool(added),
-                      'tags': parser.tags[:20], 'scriptHosts': parser.script_hosts[:10]}
+                      'tags': parser.tags[:20], 'scriptHosts': parser.script_hosts[:10],
+                      'wixScriptPaths': parser.wix_script_paths[:10],
+                      'externalScriptBeforeMetaCsp': bool(parser.script_hosts and meta_match and prefix < meta_match.start())}
           source=b'<html><head></head><body>test</body></html>'
           extra=b'<script src="https://static.example.invalid/wix.js?x=private"></script>'
           fixture=html_delta(source,source.replace(b'</head>',extra+b'</head>'))
@@ -295,7 +308,13 @@ jobs:
           assert html_delta(b'abc',b'abcX')['addedBytes']==1
           assert html_delta(b'abcX',b'abc')['removedBytes']==1
           assert 'private' not in str(fixture)
-          print('HTML_DELTA_DIAGNOSTIC_FIXTURES_PASS 6', flush=True)
+          portal = b'<html><head><meta http-equiv="Content-Security-Policy" content="script-src \'self\'"></head></html>'
+          provider_tag = b'<script src="https://www.wixapis.com/trusted/path.js?keep-private=yes"></script>'
+          before = html_delta(portal, portal.replace(b'<meta ', provider_tag + b'<meta '))
+          after = html_delta(portal, portal.replace(b'</head>', provider_tag + b'</head>'))
+          assert before['externalScriptBeforeMetaCsp'] and not after['externalScriptBeforeMetaCsp']
+          assert before['wixScriptPaths'] == ['/trusted/path.js'] and 'keep-private' not in str(before)
+          print('HTML_DELTA_DIAGNOSTIC_FIXTURES_PASS 8', flush=True)
           live_bytes = {name: read(name) for name in prior}
           live = {name: blob(data) for name, data in live_bytes.items()}
           for name in prior:
@@ -373,7 +392,6 @@ jobs:
           assert manifest.get('storage') == 'browser-local; no client cloud sync'
           assert manifest.get('backend') == 'disabled'
           assert manifest.get('version') and manifest.get('sourceCommit')
-          import re
 
           def checked_art_map(document, label):
               if document.get('product') != 'TriValley FIT' or document.get('backend') != 'disabled' or document.get('storage') != 'browser-local; no client cloud sync':
