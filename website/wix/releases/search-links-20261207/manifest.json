@@ -1,0 +1,42 @@
+{
+  "site": "https://www.trivalley.fit/",
+  "releaseDatePacific": "2026-12-07",
+  "contextualServiceLinks": {
+    "sourcePages": [
+      "/coaching",
+      "/results"
+    ],
+    "targets": [
+      "/service-page/elite-online-personal-coaching",
+      "/service-page/1-on-1-in-person-training-single-session"
+    ]
+  },
+  "wixEmbed": {
+    "id": "0df50191-baee-47d2-9372-4e4a63dcf6d5",
+    "sourcePath": "website/wix/coaching-homepage-and-samples.html",
+    "previousSourceCommit": "1693f2a11227b9de1c7517a83d2fea9945406cc8",
+    "previousRevision": "12",
+    "savedRevision": "13",
+    "previousSha256": "65c9714a44f758e90136fe7b1f7ab746e080b7202f1cf87d880bbae55a0050e5",
+    "savedSha256": "b2d5dd0ef10283e27f7ebf7a1b96f11392ef6a0bb8ac0cae0b9e318a4c512f70",
+    "nativeReadbackMatched": true
+  },
+  "nativeServiceChanges": [
+    {
+      "path": "/service-page/elite-online-personal-coaching",
+      "previousRevision": "11",
+      "savedRevision": "12",
+      "paymentMatch": true,
+      "onlineBookingMatch": true,
+      "updatedText": "New online-only clients: choose Start Online Coaching on this page to enroll directly in monthly coaching."
+    },
+    {
+      "path": "/service-page/1-on-1-in-person-training-single-session",
+      "previousRevision": "2",
+      "savedRevision": "3",
+      "paymentMatch": true,
+      "onlineBookingMatch": true,
+      "updatedDescription": "Train one-on-one with Nick Kaplan in San Ramon or Dublin, CA. In your private 60-minute session, get coaching on exercise setup and technique, with exercises adapted to your goals and training experience.\n\nA single session is $200. This one-time booking is separate from membership packages."
+    }
+  ]
+}
