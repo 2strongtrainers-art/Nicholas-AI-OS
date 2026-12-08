@@ -11,6 +11,12 @@ on:
       - 'scripts/retry_teaching_fixture.py'
       - 'scripts/structured_output_teaching_fixture.py'
       - 'scripts/capture_audit_reel.cjs'
+      - 'scripts/media_spend_policy.py'
+      - 'scripts/render_market_brief.py'
+      - 'scripts/render_photo_intro.py'
+      - 'tests/test_media_spend_policy.py'
+      - '.github/workflows/render-market-brief.yml'
+      - '.github/workflows/render-photo-intro.yml'
   pull_request:
     paths:
       - 'scripts/render_video.py'
@@ -20,6 +26,12 @@ on:
       - 'scripts/structured_output_teaching_fixture.py'
       - 'scripts/capture_audit_reel.cjs'
       - 'tests/test_evidence_reel.py'
+      - 'scripts/media_spend_policy.py'
+      - 'scripts/render_market_brief.py'
+      - 'scripts/render_photo_intro.py'
+      - 'tests/test_media_spend_policy.py'
+      - '.github/workflows/render-market-brief.yml'
+      - '.github/workflows/render-photo-intro.yml'
       - '.github/workflows/render-video.yml'
   workflow_dispatch:
     inputs:
@@ -43,6 +55,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core python3-pil python3-numpy
       - run: /usr/bin/python3 -m unittest discover -s tests -p test_evidence_reel.py -v
+      - run: /usr/bin/python3 -m unittest discover -s tests -p test_media_spend_policy.py -v
   render:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
