@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Master System | Nicholas AI OS</title>
+  <style>
+    :root {
+      --background: #101012;
+      --panel: #19191d;
+      --border: #3a3734;
+      --text: #f4f0e8;
+      --muted: #bbb6ad;
+      --gold: #e4be7d;
+      --focus: #ffda92;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.55;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--gold); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    h2 { font-size: clamp(1.3rem, 2.2vw, 1.65rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.08rem; }
+    main, .header-inner { width: min(100% - 2rem, 71rem); margin-inline: auto; }
+    main { padding-bottom: 4rem; }
+
+    .site-header { border-bottom: 1px solid var(--border); }
+    .header-inner {
+      min-height: 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .25rem 1.2rem;
+      padding-block: .45rem;
+    }
+    .brand { color: var(--text); font-size: .88rem; font-weight: 730; }
+    nav { display: flex; gap: .9rem; font-size: .9rem; }
+    nav a { display: flex; align-items: center; min-height: 2.75rem; }
+    .skip-link { position: absolute; left: 1rem; top: .5rem; padding: .6rem; background: var(--panel); z-index: 1; }
+    .skip-link:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+
+    .intro { padding-block: clamp(2rem, 6vw, 4rem) 2.25rem; }
+    .intro h1 { font-size: clamp(2.05rem, 6vw, 3.75rem); letter-spacing: -.065em; line-height: 1.05; }
+    .intro p { margin-top: .85rem; max-width: 48rem; color: var(--muted); }
+    #mode { color: var(--gold); }
+    .error { margin-top: 1rem; border-left: 2px solid var(--gold); padding: .6rem .8rem; }
+    section + section { margin-top: 2.75rem; }
+    .section-copy { color: var(--muted); margin-top: .35rem; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: .9rem; align-items: end; margin-block: 1rem; }
+    .control { display: grid; gap: .35rem; flex: 1 1 14rem; }
+    .control span { font-size: .86rem; font-weight: 650; }
+    .mission-control { flex: 0 1 25rem; }
+    input, select {
+      width: 100%;
+      max-width: 100%;
+      min-height: 2.8rem;
+      padding: .55rem .7rem;
+      border: 1px solid #6e665e;
+      border-radius: .5rem;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+    }
+    input::placeholder { color: var(--muted); }
+
+    .plan { padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid var(--border); border-radius: .8rem; background: var(--panel); }
+    .plan > p { color: var(--muted); margin-top: .4rem; }
+    .steps { margin: 1rem 0 0; padding-left: 1.65rem; }
+    .steps li { padding: .85rem .1rem .85rem .3rem; border-top: 1px solid var(--border); }
+    .steps li::marker { font-weight: 700; color: var(--gold); }
+    .step-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .65rem; }
+    .step-heading h3 { font-size: .98rem; }
+    .step-kind { font-size: .76rem; color: var(--gold); font-weight: 650; }
+    .step-detail { margin-top: .26rem; color: var(--muted); }
+    .step-source { margin-top: .28rem; font-size: .84rem; overflow-wrap: anywhere; }
+
+    #inventory-status { margin-bottom: .65rem; color: var(--muted); font-size: .88rem; }
+    .inventory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    .group { min-width: 0; padding: 1rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--panel); }
+    .group summary { display: list-item; min-height: 2.75rem; padding-block: .52rem; cursor: pointer; font-weight: 700; }
+    .group summary::marker { color: var(--gold); }
+    .records { list-style: none; padding: 0; margin: 0; }
+    .records li { padding-block: .6rem; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+    .records small { display: block; color: var(--muted); font-size: .83rem; margin-top: .18rem; }
+    .empty { padding: .9rem 0; color: var(--muted); }
+    .path { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .8rem; }
+
+    @media (max-width: 44rem) { .inventory-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="brand">Nicholas AI OS</span>
+      <nav aria-label="Page sections">
+        <a href="#missions">Mission plans</a>
+        <a href="#inventory">Inventory</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="intro">
+      <h1>Master system</h1>
+      <p id="mode" hidden></p>
+      <p>Choose a mission and find the skills, workflows, and repositories that support it. This dashboard opens offline.</p>
+      <p id="data-error" class="error" role="alert" hidden>The inventory could not be read. Regenerate this file from Nicholas AI OS.</p>
+      <noscript><p class="error">JavaScript is required to read the embedded inventory and filter mission plans.</p></noscript>
+    </div>
+
+    <section id="missions" aria-labelledby="missions-heading">
+      <h2 id="missions-heading">Mission plans</h2>
+      <div class="controls">
+        <label class="control mission-control" for="mission-picker">
+          <span>Choose a mission</span>
+          <select id="mission-picker" disabled><option value="">Select a mission</option></select>
+        </label>
+      </div>
+      <article id="mission" class="plan" aria-live="polite">
+        <p>Choose a mission to see its steps.</p>
+      </article>
+    </section>
+
+    <section id="inventory" aria-labelledby="inventory-heading">
+      <h2 id="inventory-heading">Inventory</h2>
+      <p class="section-copy">Search by name, repository, path, adapter, or status.</p>
+      <div class="controls">
+        <label class="control" for="inventory-query">
+          <span>Search inventory</span>
+          <input id="inventory-query" type="search" placeholder="Try coaching, GitHub, or n8n" disabled>
+        </label>
+        <label class="control" for="inventory-category">
+          <span>Category</span>
+          <select id="inventory-category" disabled><option value="all">All categories</option></select>
+        </label>
+      </div>
+      <p id="inventory-status" role="status"></p>
+      <div id="inventory-results" class="inventory-grid"></div>
+    </section>
+  </main>
+
+  <script id="inventory-data" type="application/json">__MASTER_SYSTEM_DATA__</script>
+  <script>
+    (() => {
+      "use strict";
+
+      const dataNode = document.getElementById("inventory-data");
+      let data;
+      try {
+        data = JSON.parse(dataNode.textContent);
+        if (!data || typeof data !== "object" || Array.isArray(data)) throw new TypeError("Invalid inventory");
+      } catch {
+        document.getElementById("data-error").hidden = false;
+        return;
+      }
+
+      const repoBase = "https://github.com/2strongtrainers-art/Nicholas-AI-OS/blob/main/";
+      const asText = value => typeof value === "string" ? value.trim() : "";
+      const asList = value => Array.isArray(value) ? value : [];
+      const join = (...values) => values.map(asText).filter(Boolean).join(" · ");
+      const mode = asText(data.mode);
+      if (mode) {
+        const modeNode = document.getElementById("mode");
+        modeNode.textContent = mode.replace(/[_-]+/g, " ");
+        modeNode.hidden = false;
+      }
+
+      function makeNode(tag, text, className) {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      }
+
+      function githubUrl(value) {
+        if (!/^https:\/\/github\.com\//i.test(value)) return null;
+        try {
+          const url = new URL(value);
+          if (url.protocol === "https:" && url.hostname === "github.com" && !url.username && !url.password && !url.port) return url.href;
+        } catch {
+          return null;
+        }
+        return null;
+      }
+
+      function repoPathUrl(value) {
+        const parts = value.split("/");
+        if (!parts.every(part => /^[A-Za-z0-9._-]+$/.test(part) && part !== "." && part !== "..")) return null;
+        return repoBase + parts.map(encodeURIComponent).join("/");
+      }
+
+      function displaySource(label, source, allowRepoPath, className) {
+        const value = asText(source);
+        const href = githubUrl(value) || (allowRepoPath ? repoPathUrl(value) : null);
+        if (!href) return makeNode("span", label, className);
+        const link = makeNode("a", label, className);
+        link.href = href;
+        return link;
+      }
+
+      const kindLabels = new Map([
+        ["offline", "Offline"],
+        ["local", "Offline"],
+        ["connection", "Connected app"],
+        ["connected", "Connected app"],
+        ["reference", "Reference"],
+        ["blocked", "Blocked"]
+      ]);
+      const missions = asList(data.missions).filter(record => asText(record?.id) && asText(record?.title));
+      const missionPicker = document.getElementById("mission-picker");
+      const missionView = document.getElementById("mission");
+
+      function renderMission() {
+        const mission = missions.find(record => record.id === missionPicker.value);
+        missionView.replaceChildren();
+        if (!mission) {
+          missionView.append(makeNode("p", "No mission plans are available."));
+          return;
+        }
+        missionView.append(makeNode("h3", mission.title));
+        if (asText(mission.summary)) missionView.append(makeNode("p", mission.summary));
+        const steps = asList(mission.steps).filter(step => asText(step?.label));
+        if (!steps.length) {
+          missionView.append(makeNode("p", "This mission has no recorded steps."));
+          return;
+        }
+        const list = makeNode("ol", "", "steps");
+        for (const step of steps) {
+          const item = document.createElement("li");
+          const heading = makeNode("div", "", "step-heading");
+          heading.append(makeNode("h3", step.label));
+          heading.append(makeNode("span", kindLabels.get(asText(step.kind).toLowerCase()) || "Review", "step-kind"));
+          item.append(heading);
+          if (asText(step.detail)) item.append(makeNode("p", step.detail, "step-detail"));
+          const source = asText(step.source);
+          if (source) {
+            const sourceRow = makeNode("div", "", "step-source");
+            sourceRow.append(displaySource(source, source, true));
+            item.append(sourceRow);
+          }
+          list.append(item);
+        }
+        missionView.append(list);
+      }
+
+      for (const mission of missions) missionPicker.add(new Option(mission.title, mission.id));
+      if (missions.length) {
+        missionPicker.disabled = false;
+        missionPicker.value = missions[0].id;
+        missionPicker.remove(0);
+        missionPicker.addEventListener("change", renderMission);
+      }
+      renderMission();
+
+      const groups = [
+        {
+          id: "capabilities", name: "Capabilities", records: asList(data.capabilities).map(record => ({
+            title: asText(record?.id), meta: asText(record?.adapter)
+          }))
+        },
+        {
+          id: "skills", name: "Skills", records: asList(data.skills).map(path => ({
+            title: asText(path), source: asText(path), repoPath: true
+          }))
+        },
+        {
+          id: "workflows", name: "Workflows", records: asList(data.workflows).map(path => ({
+            title: asText(path), source: asText(path), repoPath: true
+          }))
+        },
+        {
+          id: "artifacts", name: "Artifact contracts", records: asList(data.artifact_contracts).map(record => ({
+            title: asText(record?.prefix), meta: join(record?.workflow, record?.scope)
+          }))
+        },
+        {
+          id: "repositories", name: "Repositories", records: asList(data.repositories).map(record => ({
+            title: asText(record?.name), meta: join(record?.role, record?.state), source: asText(record?.url)
+          }))
+        }
+      ];
+
+      const category = document.getElementById("inventory-category");
+      const search = document.getElementById("inventory-query");
+      const status = document.getElementById("inventory-status");
+      const results = document.getElementById("inventory-results");
+      for (const group of groups) category.add(new Option(group.name, group.id));
+      category.disabled = false;
+      search.disabled = false;
+
+      function renderInventory() {
+        const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let total = 0;
+        results.replaceChildren();
+        for (const group of groups) {
+          if (category.value !== "all" && category.value !== group.id) continue;
+          const matches = group.records.filter(record => {
+            const haystack = join(record.title, record.meta, record.source, group.name).toLowerCase();
+            return record.title && terms.every(term => haystack.includes(term));
+          });
+          if (!matches.length) continue;
+          total += matches.length;
+          const section = makeNode("details", "", "group");
+          section.open = true;
+          section.append(makeNode("summary", `${group.name} (${matches.length})`));
+          const list = makeNode("ul", "", "records");
+          for (const record of matches) {
+            const item = document.createElement("li");
+            item.append(displaySource(record.title, record.source, record.repoPath, record.repoPath ? "path" : ""));
+            if (record.meta) item.append(makeNode("small", record.meta));
+            list.append(item);
+          }
+          section.append(list);
+          results.append(section);
+        }
+        status.textContent = `${total} ${total === 1 ? "entry" : "entries"}`;
+        if (!total) results.append(makeNode("p", "No entries match the current filters.", "empty"));
+      }
+
+      search.addEventListener("input", renderInventory);
+      category.addEventListener("change", renderInventory);
+      renderInventory();
+    })();
+  </script>
+</body>
+</html>
