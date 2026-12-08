@@ -17,10 +17,16 @@ def validate(job):
     if job.get('capture') or job.get('evidence', {}).get('before_image_bytes'):
         raise ValueError('Illustrations cannot claim a website capture or image saving')
     evidence = job.get('evidence', {})
-    if evidence.get('kind') != 'local_teaching_fixture_not_provider_test':
-        raise ValueError('This illustrated template requires a labeled local teaching fixture')
+    allowed_kinds = {
+        'local_teaching_fixture_not_provider_test',
+        'local_structured_output_validation_fixture',
+    }
+    if evidence.get('kind') not in allowed_kinds:
+        raise ValueError('This illustrated template requires an allowlisted local teaching fixture')
     if evidence.get('network_calls') != 0 or evidence.get('payment_attempts') != 0 or evidence.get('real_customer_data') is not False:
         raise ValueError('Only offline, fictional teaching evidence is supported')
+    if evidence.get('kind') == 'local_structured_output_validation_fixture' and evidence.get('model_calls') != 0:
+        raise ValueError('The structured-output illustration must remain model-free')
     sources = evidence.get('sources', [])
     if not isinstance(sources, list) or not 1 <= len(sources) <= 4:
         raise ValueError('Primary sources are required')
@@ -72,7 +78,13 @@ def validate(job):
                     raise ValueError('Graph requires bounded integer counts')
             checked_text(scene.get('unit'), 24, 'graph unit')
             trace = evidence.get('trace', {})
-            if [bar['value'] for bar in bars] != [trace.get('objects_after_same_key_retry'), trace.get('objects_with_different_keys')]:
+            if any('trace_key' in bar for bar in bars):
+                if not all(isinstance(bar.get('trace_key'), str) and bar['trace_key'].replace('_','').isalnum() for bar in bars):
+                    raise ValueError('Comparison trace keys are invalid')
+                expected = [trace.get(bar['trace_key']) for bar in bars]
+            else:
+                expected = [trace.get('objects_after_same_key_retry'), trace.get('objects_with_different_keys')]
+            if [bar['value'] for bar in bars] != expected:
                 raise ValueError('Graph must match the supplied local trace')
         elif kind == 'window':
             checked_text(scene.get('value'), 10, 'window value')
