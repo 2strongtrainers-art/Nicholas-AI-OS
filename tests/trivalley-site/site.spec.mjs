@@ -129,13 +129,15 @@ test("the public online coaching service explains direct enrollment", async ({ p
 for (const route of [coachingPath, resultsPath]) {
   test(`the public ${route} page links to both coaching services`, async ({ page }) => {
     await page.goto(route + qaQuery, { waitUntil: "load" });
-    const content = page.getByRole("main");
+    const content = page.getByRole("navigation", { name: "Explore coaching services", exact: true });
     const online = content.getByRole("link", { name: "Explore online coaching", exact: true });
     const inPerson = content.getByRole("link", { name: "Explore one-on-one personal training", exact: true });
     await expect(online).toBeVisible();
     await expect(online).toHaveAttribute("href", onlineServicePath);
+    await online.click({ trial: true });
     await expect(inPerson).toBeVisible();
     await expect(inPerson).toHaveAttribute("href", inPersonServicePath);
+    await inPerson.click({ trial: true });
   });
 }
 
