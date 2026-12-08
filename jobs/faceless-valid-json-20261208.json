@@ -1,0 +1,165 @@
+{
+  "workflow_id": "ai-with-nick-valid-json-20261208",
+  "request": "Owner-private educational reel. Official public sources and fictional offline evidence only.",
+  "created_at": "2026-12-08",
+  "visual_mode": "evidence_reel_v1",
+  "story_type": "illustrated_workflow_v1",
+  "automatic_publish": false,
+  "allow_paid_media": false,
+  "output_filename": "AI_With_Nick_Valid_JSON_2026-12-08.mp4",
+  "brand": "AI WITH NICK",
+  "case_label": "PRIVATE REVIEW \u00b7 NO NARRATION",
+  "evidence": {
+    "kind": "local_structured_output_validation_fixture",
+    "network_calls": 0,
+    "model_calls": 0,
+    "payment_attempts": 0,
+    "real_customer_data": false,
+    "sources": [
+      "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "https://json-schema.org/docs"
+    ],
+    "trace": {
+      "kind": "local_structured_output_validation_fixture",
+      "records_evaluated": 3,
+      "shape_only_rejections": 1,
+      "two_gate_rejections": 2,
+      "approved_records": 1,
+      "unsupported_value_rejected": true,
+      "network_calls": 0,
+      "model_calls": 0,
+      "payment_attempts": 0,
+      "real_customer_data": false,
+      "assertions_passed": 6,
+      "limitations": [
+        "not an OpenAI API test",
+        "not a JSON Schema conformance suite",
+        "fictional records and source values",
+        "small illustrative shape and evidence checks"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "kind": "action",
+      "seconds": 4,
+      "headline": "Valid JSON can still be wrong.",
+      "body": "A clean shape does not verify the values.",
+      "note": "Concept diagram. No model or provider request.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "OPENAI + JSON SCHEMA DOCS \u00b7 SOURCES IN REVIEW PACK",
+      "cards": [
+        {
+          "title": "STRUCTURE",
+          "detail": "Fields and types"
+        },
+        {
+          "title": "TRUTH",
+          "detail": "Evidence and rules"
+        }
+      ]
+    },
+    {
+      "kind": "comparison",
+      "seconds": 6,
+      "headline": "One gate misses a bad value.",
+      "body": "The local fixture checks three fictional records.",
+      "note": "Local counts only. Not an OpenAI API test.",
+      "evidence_label": "LOCAL SIMULATION",
+      "source_label": "OPENAI + JSON SCHEMA DOCS \u00b7 SOURCES IN REVIEW PACK",
+      "unit": "RECORDS REJECTED",
+      "bars": [
+        {
+          "label": "Shape only",
+          "value": 1,
+          "trace_key": "shape_only_rejections"
+        },
+        {
+          "label": "Two gates",
+          "value": 2,
+          "trace_key": "two_gate_rejections"
+        }
+      ]
+    },
+    {
+      "kind": "converge",
+      "seconds": 6,
+      "headline": "Use two gates.",
+      "body": "Check the shape, then verify the values.",
+      "note": "One fictional record passes both checks.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "OPENAI + JSON SCHEMA DOCS \u00b7 SOURCES IN REVIEW PACK",
+      "cards": [
+        {
+          "title": "SHAPE",
+          "detail": "Required fields"
+        },
+        {
+          "title": "EVIDENCE",
+          "detail": "Source matches"
+        },
+        {
+          "title": "APPROVED",
+          "detail": "1 of 3 records"
+        }
+      ]
+    },
+    {
+      "kind": "action",
+      "seconds": 6,
+      "headline": "Gate 1: structure.",
+      "body": "Required fields and types make data usable.",
+      "note": "Schema adherence is about defined structure.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "OPENAI + JSON SCHEMA DOCS \u00b7 SOURCES IN REVIEW PACK",
+      "cards": [
+        {
+          "title": "REQUIRED",
+          "detail": "status \u00b7 amount \u00b7 source"
+        },
+        {
+          "title": "STRUCTURED",
+          "detail": "Ready for next check"
+        }
+      ]
+    },
+    {
+      "kind": "action",
+      "seconds": 6,
+      "headline": "Gate 2: verify values.",
+      "body": "Compare claims with sources and business rules.",
+      "note": "The unsupported amount is rejected here.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "OPENAI + JSON SCHEMA DOCS \u00b7 SOURCES IN REVIEW PACK",
+      "cards": [
+        {
+          "title": "SOURCE ID",
+          "detail": "quote-001"
+        },
+        {
+          "title": "VALUE CHECK",
+          "detail": "Amount matches source"
+        }
+      ]
+    },
+    {
+      "kind": "action",
+      "seconds": 6,
+      "headline": "Ask your AI builder:",
+      "body": "What checks values after the schema passes?",
+      "note": "One next action: inspect the value-validation gate.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "OPENAI + JSON SCHEMA DOCS \u00b7 SOURCES IN REVIEW PACK",
+      "cards": [
+        {
+          "title": "STRUCTURED OUTPUT",
+          "detail": "Shape accepted"
+        },
+        {
+          "title": "EVIDENCE CHECK",
+          "detail": "Values verified"
+        }
+      ]
+    }
+  ]
+}

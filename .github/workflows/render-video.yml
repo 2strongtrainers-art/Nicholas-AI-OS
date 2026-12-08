@@ -9,6 +9,7 @@ on:
       - 'scripts/render_evidence_reel.py'
       - 'scripts/illustrated_evidence.py'
       - 'scripts/retry_teaching_fixture.py'
+      - 'scripts/structured_output_teaching_fixture.py'
       - 'scripts/capture_audit_reel.cjs'
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - 'scripts/render_evidence_reel.py'
       - 'scripts/illustrated_evidence.py'
       - 'scripts/retry_teaching_fixture.py'
+      - 'scripts/structured_output_teaching_fixture.py'
       - 'scripts/capture_audit_reel.cjs'
       - 'tests/test_evidence_reel.py'
       - '.github/workflows/render-video.yml'
