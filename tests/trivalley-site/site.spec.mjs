@@ -4,13 +4,21 @@ import AxeBuilder from "@axe-core/playwright";
 const heroId = "#tv-coaching-hero";
 const shopPath = "/fitness-guides";
 const coachingPath = "/coaching";
+const onlineServicePath = "/service-page/elite-online-personal-coaching";
 const assessmentPath = "/service-page/start-here-elite-assessment";
 const qaQuery = "?utm_source=trivalley_qa";
+const searchTitles = [
+  ["/", "Personal Training & Online Strength Coaching | TriValley.fit"],
+  [coachingPath, "Personal Training in San Ramon & Dublin | TriValley.fit"],
+  [shopPath, "Dumbbell & TRX Workout Guides | TriValley.fit"],
+  ["/service-page/1-on-1-in-person-training-single-session", "One-on-One Personal Training | San Ramon & Dublin, CA"],
+];
 const guides = [
   {
     name: "Four-Week Dumbbell Strength Starter",
     slug: "four-week-dumbbell-strength-starter",
     price: "$39.00",
+    searchTitle: "4-Week Dumbbell Workout Plan for Beginners | TriValley.fit",
   },
   {
     name: "TRX Suspension Strength",
@@ -52,6 +60,7 @@ async function activateWixControl(control, outcome) {
 
 test("coaching homepage renders, fits the viewport, and passes scoped accessibility checks", async ({ page }) => {
   const hero = await openHome(page);
+  await expect(hero.getByText("Train one-on-one with Nick in San Ramon or Dublin, or work with him online.")).toBeVisible();
   const photo = hero.getByRole("img", { name: /boxing mitts/ });
   await expect.poll(() => photo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   for (const name of ["Apply for Local Coaching", "Shop Fitness Guides"]) {
@@ -103,6 +112,25 @@ test("online coaching links to live Stripe enrollment at $497 per month", async 
   await expect(enroll).toHaveAttribute("href", /^https:\/\/buy\.stripe\.com\/[^/?#]+/);
 });
 
+test("the public online coaching service explains direct enrollment", async ({ page }) => {
+  await page.goto(onlineServicePath + qaQuery, { waitUntil: "load" });
+  await expect(page).toHaveTitle("Online Strength Coaching with Nick Kaplan | TriValley.fit");
+  await expect(page.getByRole("heading", { name: "Elite Online Personal Coaching", exact: true })).toBeVisible();
+  const directEnrollment = page.getByText(/new online-only clients: .*enroll directly in monthly coaching/i);
+  await expect(directEnrollment.filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByText(/complete the short application|apply before booking/i)).toHaveCount(0);
+  const enroll = page.getByRole("link", { name: "Start Online Coaching — $497/month", exact: true });
+  await expect(enroll).toBeVisible();
+  await expect(enroll).toHaveAttribute("href", "https://buy.stripe.com/dRm28sfiqb7ggrt4U2f3a00");
+});
+
+for (const [route, title] of searchTitles) {
+  test(`the public ${route} page renders its search title`, async ({ page }) => {
+    await page.goto(route + qaQuery, { waitUntil: "load" });
+    await expect(page).toHaveTitle(title);
+  });
+}
+
 test("the homepage shop link shows all three guide listings", async ({ page }) => {
   const hero = await openHome(page);
   await hero.getByRole("link", { name: "Shop Fitness Guides", exact: true }).click();
@@ -117,6 +145,7 @@ test("the homepage shop link shows all three guide listings", async ({ page }) =
 for (const guide of guides) {
   test(`${guide.name} shows its price and opens a readable sample`, async ({ page }) => {
     await openProduct(page, guide);
+    if (guide.searchTitle) await expect(page).toHaveTitle(guide.searchTitle);
     const price = page.locator('[data-hook="product-prices-wrapper"]');
     await expect(price.getByText(guide.price, { exact: true })).toBeVisible();
     const sample = price.getByRole("link", {

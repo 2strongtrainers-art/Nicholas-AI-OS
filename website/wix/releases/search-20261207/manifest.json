@@ -1,0 +1,34 @@
+{
+  "site": "https://www.trivalley.fit/",
+  "releaseDatePacific": "2026-12-07",
+  "changes": {
+    "homepageEmbed": {
+      "id": "0df50191-baee-47d2-9372-4e4a63dcf6d5",
+      "sourcePath": "website/wix/coaching-homepage-and-samples.html",
+      "previousSourceCommit": "f361551d6abd726d8cc2aca08eccb80d41598d12",
+      "previousRevision": "10",
+      "publishedRevision": "12",
+      "previousSha256": "c17dae996cd4d2269b8787332c12718d6e240036b476c9bfa87580baca13590c",
+      "publishedSha256": "65c9714a44f758e90136fe7b1f7ab746e080b7202f1cf87d880bbae55a0050e5",
+      "nativeReadbackMatched": true
+    },
+    "onlineCoachingDescription": {
+      "path": "/service-page/elite-online-personal-coaching",
+      "previousRevision": "9",
+      "savedRevision": "10"
+    },
+    "onlineCoachingEnrollment": {
+      "path": "/service-page/elite-online-personal-coaching",
+      "sourcePath": "website/wix/coaching-homepage-and-samples.html",
+      "destination": "Existing Stripe enrollment for monthly online coaching"
+    },
+    "verifiedPublicSearchTitles": {
+      "/": "Personal Training & Online Strength Coaching | TriValley.fit",
+      "/coaching": "Personal Training in San Ramon & Dublin | TriValley.fit",
+      "/fitness-guides": "Dumbbell & TRX Workout Guides | TriValley.fit",
+      "/service-page/elite-online-personal-coaching": "Online Strength Coaching with Nick Kaplan | TriValley.fit",
+      "/service-page/1-on-1-in-person-training-single-session": "One-on-One Personal Training | San Ramon & Dublin, CA",
+      "/product-page/four-week-dumbbell-strength-starter": "4-Week Dumbbell Workout Plan for Beginners | TriValley.fit"
+    }
+  }
+}
