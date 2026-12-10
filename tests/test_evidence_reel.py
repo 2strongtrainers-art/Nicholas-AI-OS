@@ -13,6 +13,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 from render_evidence_reel import validate,frame
 from retry_teaching_fixture import run as teaching_fixture
 from structured_output_teaching_fixture import run as structured_output_fixture
+from freshness_gate_teaching_fixture import run as freshness_gate_fixture
 
 class EvidenceReelTests(unittest.TestCase):
     def setUp(self):
@@ -139,5 +140,39 @@ class StructuredOutputIllustrationTests(unittest.TestCase):
             self.assertEqual(len(manifest['sha256']),64)
             self.assertEqual(len(manifest['cover_sha256']),64)
             self.assertTrue((p/'output/evidence-valid-json/contact-sheet.png').is_file())
+
+
+class FreshnessGateIllustrationTests(unittest.TestCase):
+    def setUp(self):
+        self.job=json.loads((ROOT/'jobs/faceless-audit-freshness-20261210.json').read_text())
+
+    def test_trace_is_reproducible_and_freshness_chart_is_exact(self):
+        self.assertEqual(self.job['evidence']['trace'],freshness_gate_fixture())
+        self.assertEqual(validate(self.job),34)
+        bars=self.job['scenes'][1]['bars']
+        self.assertEqual(
+            [bar['value'] for bar in bars],
+            [self.job['evidence']['trace'][bar['trace_key']] for bar in bars],
+        )
+
+    def test_rejects_model_calls_or_unverified_graph_counts(self):
+        changed=copy.deepcopy(self.job);changed['evidence']['model_calls']=1
+        with self.assertRaises(ValueError):validate(changed)
+        changed=copy.deepcopy(self.job);changed['scenes'][1]['bars'][1]['value']=2
+        with self.assertRaises(ValueError):validate(changed)
+
+    def test_actual_entrypoint_renders_private_text_led_film(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);job=p/'audit-freshness.json'
+            job.write_text(json.dumps(self.job))
+            subprocess.run([sys.executable,str(ROOT/'scripts/render_video.py'),str(job)],cwd=p,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            manifest=json.loads((p/'output/AI_With_Nick_Audit_Freshness_2026-12-10.manifest.json').read_text())
+            self.assertEqual(manifest['qa'],'passed')
+            self.assertFalse(manifest['capture']['performed'])
+            self.assertFalse(manifest['render']['narration'])
+            self.assertEqual(manifest['render']['duration_seconds'],34)
+            self.assertEqual(len(manifest['sha256']),64)
+            self.assertEqual(len(manifest['cover_sha256']),64)
+            self.assertTrue((p/'output/evidence-audit-freshness/contact-sheet.png').is_file())
 
 if __name__=='__main__':unittest.main()

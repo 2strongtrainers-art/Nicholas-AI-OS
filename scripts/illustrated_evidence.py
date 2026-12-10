@@ -20,13 +20,14 @@ def validate(job):
     allowed_kinds = {
         'local_teaching_fixture_not_provider_test',
         'local_structured_output_validation_fixture',
+        'local_freshness_gate_fixture',
     }
     if evidence.get('kind') not in allowed_kinds:
         raise ValueError('This illustrated template requires an allowlisted local teaching fixture')
     if evidence.get('network_calls') != 0 or evidence.get('payment_attempts') != 0 or evidence.get('real_customer_data') is not False:
         raise ValueError('Only offline, fictional teaching evidence is supported')
-    if evidence.get('kind') == 'local_structured_output_validation_fixture' and evidence.get('model_calls') != 0:
-        raise ValueError('The structured-output illustration must remain model-free')
+    if evidence.get('kind') in ('local_structured_output_validation_fixture', 'local_freshness_gate_fixture') and evidence.get('model_calls') != 0:
+        raise ValueError('The local illustration must remain model-free')
     sources = evidence.get('sources', [])
     if not isinstance(sources, list) or not 1 <= len(sources) <= 4:
         raise ValueError('Primary sources are required')

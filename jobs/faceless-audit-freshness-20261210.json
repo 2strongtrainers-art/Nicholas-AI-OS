@@ -1,0 +1,123 @@
+{
+  "workflow_id": "ai-with-nick-audit-freshness-20261210",
+  "request": "Owner-private educational reel. Official public sources and fictional offline evidence only.",
+  "created_at": "2026-12-10",
+  "visual_mode": "evidence_reel_v1",
+  "story_type": "illustrated_workflow_v1",
+  "automatic_publish": false,
+  "allow_paid_media": false,
+  "output_filename": "AI_With_Nick_Audit_Freshness_2026-12-10.mp4",
+  "brand": "AI WITH NICK",
+  "case_label": "PRIVATE REVIEW · NO NARRATION",
+  "evidence": {
+    "kind": "local_freshness_gate_fixture",
+    "network_calls": 0,
+    "model_calls": 0,
+    "payment_attempts": 0,
+    "real_customer_data": false,
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc9111",
+      "https://www.w3.org/TR/prov-o/"
+    ],
+    "trace": {
+      "kind": "local_freshness_gate_fixture",
+      "records_evaluated": 3,
+      "status_only_accepts": 3,
+      "freshness_gate_accepts": 1,
+      "stale_records_rejected": 2,
+      "max_age_hours": 24,
+      "reference_time": "2026-12-10T15:00:00Z",
+      "network_calls": 0,
+      "model_calls": 0,
+      "payment_attempts": 0,
+      "real_customer_data": false,
+      "assertions_passed": 6,
+      "limitations": [
+        "not a live website or AI audit",
+        "not an HTTP cache implementation",
+        "fictional records and timestamps",
+        "24 hours is an illustrative local policy, not a universal rule"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "kind": "action",
+      "seconds": 4,
+      "headline": "Your AI audit can expire.",
+      "body": "A result can be accurate when collected and stale when used.",
+      "note": "Concept diagram. No website, model, or provider request.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "RFC 9111 + W3C PROV · SOURCES IN REVIEW PACK",
+      "cards": [
+        {"title": "AUDIT RESULT", "detail": "Passed when checked"},
+        {"title": "DECISION TIME", "detail": "May be later"}
+      ]
+    },
+    {
+      "kind": "comparison",
+      "seconds": 6,
+      "headline": "Age changes the decision.",
+      "body": "The local fixture checks three fictional audit records.",
+      "note": "Counts use an illustrative 24-hour policy.",
+      "evidence_label": "LOCAL SIMULATION",
+      "source_label": "RFC 9111 + W3C PROV · SOURCES IN REVIEW PACK",
+      "unit": "RECORDS ACCEPTED",
+      "bars": [
+        {"label": "Status only", "value": 3, "trace_key": "status_only_accepts"},
+        {"label": "Freshness gate", "value": 1, "trace_key": "freshness_gate_accepts"}
+      ]
+    },
+    {
+      "kind": "converge",
+      "seconds": 6,
+      "headline": "Use a freshness gate.",
+      "body": "Compare when it ran with the maximum age you allow.",
+      "note": "The policy should match the risk and rate of change.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "RFC 9111 + W3C PROV · SOURCES IN REVIEW PACK",
+      "cards": [
+        {"title": "CHECKED AT", "detail": "Generation time"},
+        {"title": "MAX AGE", "detail": "Your policy"},
+        {"title": "DECIDE", "detail": "Act or recheck"}
+      ]
+    },
+    {
+      "kind": "action",
+      "seconds": 6,
+      "headline": "Record when it ran.",
+      "body": "Store the audit result with a clear checked_at timestamp.",
+      "note": "W3C PROV provides a standard generation-time concept.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "W3C PROV-O · SOURCE IN REVIEW PACK",
+      "cards": [
+        {"title": "AUDIT RESULT", "detail": "pass"},
+        {"title": "CHECKED_AT", "detail": "2026-12-10T14:30Z"}
+      ]
+    },
+    {
+      "kind": "window",
+      "seconds": 6,
+      "headline": "Set the maximum age.",
+      "body": "This fixture uses 24 hours to demonstrate the gate.",
+      "note": "Choose your own limit. This is not a universal standard.",
+      "evidence_label": "LOCAL SIMULATION",
+      "source_label": "LOCAL POLICY · PRIMARY SOURCES IN REVIEW PACK",
+      "value": "24 HRS",
+      "caption": "Illustrative policy for this local fixture"
+    },
+    {
+      "kind": "action",
+      "seconds": 6,
+      "headline": "Ask before acting:",
+      "body": "When was this result checked?",
+      "note": "One next action: add a timestamp and freshness rule.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "RFC 9111 + W3C PROV · SOURCES IN REVIEW PACK",
+      "cards": [
+        {"title": "RESULT READY", "detail": "Status says pass"},
+        {"title": "AGE VERIFIED", "detail": "Safe to reuse"}
+      ]
+    }
+  ]
+}
