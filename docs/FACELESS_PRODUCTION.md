@@ -33,6 +33,8 @@ Use `jobs/faceless-timeout-trap-20261205.json` only for its actual subject. Its 
 
 `jobs/faceless-audit-freshness-20261210.json` teaches a separate freshness gate: record when an audit result was generated, compare its age with a risk-appropriate local policy, then act or recheck. The chart is generated from three fictional records in `scripts/freshness_gate_teaching_fixture.py`: a status-only check accepts all three, while an illustrative 24-hour gate accepts one. This is a deterministic local illustration with zero network, model, payment or customer-data use. It is **not a live website or AI audit, an HTTP cache implementation, a universal 24-hour standard or a measured customer result**.
 
+`jobs/faceless-public-job-allowlist-20261212.json` teaches a separate public-job export gate: define the only fields a task needs, remove identifiers and secrets, then reject any extra key before export. The chart comes from one fictional five-field record in `scripts/public_job_allowlist_teaching_fixture.py`: the raw-copy comparison contains five fields, while the allowlist contains two public-safe fields. This is a deterministic local illustration with zero network, model, payment or customer-data use. It is **not a live customer-data export, provider/GitHub test, complete privacy program or evidence that a real leak occurred**.
+
 Illustrated jobs do not install a browser or capture a website, and reject capture inputs and image-saving fields. Only bounded, labeled local teaching fixtures fit this first illustrated template. Other subjects need their own verified evidence and a reviewed layout rather than disguising new facts as the old audit. Counts in the comparison must match the supplied trace; CI independently reruns the teaching fixture. This demonstrates the code model, not provider conformance. Persistence, concurrency, expiry and provider-error caching are omitted.
 
 Media QA now extracts the contact sheet from the final decoded MP4, including any capture overlay, instead of reconstructing pre-composite frames. The manifest includes MP4 and cover SHA-256 values plus actual GitHub environment identifiers when executed there. Automated checks still need human review of the actual frames and physical-device playback before posting.
@@ -51,3 +53,4 @@ Publishing requires the intended professional Instagram account and an authorize
 - Google ABCD playbook: https://www.thinkwithgoogle.com/_qs/documents/15987/ABCDs_PDFPlaybook_April2022_Final.pdf — attention, branding, connection and direction. YouTube ad guidance, not a guaranteed Instagram outcome.
 
 These sources support the production method. They do not endorse this project, certify its quality or establish those creators' prices.
+

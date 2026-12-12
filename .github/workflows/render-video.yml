@@ -11,6 +11,7 @@ on:
       - 'scripts/retry_teaching_fixture.py'
       - 'scripts/structured_output_teaching_fixture.py'
       - 'scripts/freshness_gate_teaching_fixture.py'
+      - 'scripts/public_job_allowlist_teaching_fixture.py'
       - 'scripts/capture_audit_reel.cjs'
       - 'scripts/media_spend_policy.py'
       - 'scripts/render_market_brief.py'
@@ -26,6 +27,7 @@ on:
       - 'scripts/retry_teaching_fixture.py'
       - 'scripts/structured_output_teaching_fixture.py'
       - 'scripts/freshness_gate_teaching_fixture.py'
+      - 'scripts/public_job_allowlist_teaching_fixture.py'
       - 'scripts/capture_audit_reel.cjs'
       - 'tests/test_evidence_reel.py'
       - 'scripts/media_spend_policy.py'
@@ -148,4 +150,5 @@ jobs:
             output/evidence-*/contact-sheet.png
           if-no-files-found: error
           retention-days: 14
+
 
