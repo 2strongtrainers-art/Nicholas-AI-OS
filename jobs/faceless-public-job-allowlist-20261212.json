@@ -1,0 +1,125 @@
+{
+  "workflow_id": "ai-with-nick-public-job-allowlist-20261212",
+  "request": "Owner-private educational reel. Official public sources and fictional offline evidence only.",
+  "created_at": "2026-12-12",
+  "visual_mode": "evidence_reel_v1",
+  "story_type": "illustrated_workflow_v1",
+  "automatic_publish": false,
+  "allow_paid_media": false,
+  "output_filename": "AI_With_Nick_Public_Job_Allowlist_2026-12-12.mp4",
+  "brand": "AI WITH NICK",
+  "case_label": "PRIVATE REVIEW · NO NARRATION",
+  "evidence": {
+    "kind": "local_public_job_allowlist_fixture",
+    "network_calls": 0,
+    "model_calls": 0,
+    "payment_attempts": 0,
+    "real_customer_data": false,
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc6973",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+    ],
+    "trace": {
+      "kind": "local_public_job_allowlist_fixture",
+      "fields_received": 5,
+      "raw_export_fields": 5,
+      "allowlist_export_fields": 2,
+      "sensitive_fields_removed": 3,
+      "allowed_fields": ["task", "public_url"],
+      "contains_sensitive_field_after_filter": false,
+      "network_calls": 0,
+      "model_calls": 0,
+      "payment_attempts": 0,
+      "real_customer_data": false,
+      "assertions_passed": 6,
+      "limitations": [
+        "not a live customer-data export",
+        "not an AI provider or GitHub test",
+        "fictional fields and placeholder values",
+        "small illustrative allowlist, not a complete privacy program"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "kind": "action",
+      "seconds": 4,
+      "headline": "Your AI handoff can expose too much.",
+      "body": "A job needs the task—not the whole customer record.",
+      "note": "Concept diagram. No customer, provider, or GitHub request.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "RFC 6973 + OWASP · SOURCES IN REVIEW PACK",
+      "cards": [
+        {"title": "FULL RECORD", "detail": "Five fictional fields"},
+        {"title": "PUBLIC JOB", "detail": "Needs only two"}
+      ]
+    },
+    {
+      "kind": "comparison",
+      "seconds": 6,
+      "headline": "Send only what the job needs.",
+      "body": "The local fixture compares two export paths.",
+      "note": "Counts come from one fictional record.",
+      "evidence_label": "LOCAL SIMULATION",
+      "source_label": "RFC 6973 + OWASP · SOURCES IN REVIEW PACK",
+      "unit": "FIELDS EXPORTED",
+      "bars": [
+        {"label": "Raw copy", "value": 5, "trace_key": "raw_export_fields"},
+        {"label": "Allowlist", "value": 2, "trace_key": "allowlist_export_fields"}
+      ]
+    },
+    {
+      "kind": "converge",
+      "seconds": 6,
+      "headline": "Use a field allowlist.",
+      "body": "Name the only fields allowed to leave the private system.",
+      "note": "This fixture allows the task and a public URL.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "RFC 6973 · DATA MINIMIZATION",
+      "cards": [
+        {"title": "TASK", "detail": "What to do"},
+        {"title": "PUBLIC URL", "detail": "Where to look"},
+        {"title": "SAFE JOB", "detail": "Only allowed keys"}
+      ]
+    },
+    {
+      "kind": "action",
+      "seconds": 6,
+      "headline": "Remove risky fields.",
+      "body": "Drop identifiers and secrets before the handoff.",
+      "note": "OWASP lists tokens, passwords, and sensitive data.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "OWASP LOGGING CHEAT SHEET · SOURCE IN REVIEW PACK",
+      "cards": [
+        {"title": "IDENTIFIERS", "detail": "Name and email"},
+        {"title": "SECRETS", "detail": "Tokens and keys"}
+      ]
+    },
+    {
+      "kind": "action",
+      "seconds": 6,
+      "headline": "Validate before export.",
+      "body": "Reject any key that is not on the approved list.",
+      "note": "The local check leaves two public-safe fields.",
+      "evidence_label": "LOCAL SIMULATION",
+      "source_label": "LOCAL FIXTURE · PRIMARY SOURCES IN REVIEW PACK",
+      "cards": [
+        {"title": "EXPECTED KEYS", "detail": "task · public_url"},
+        {"title": "CHECK PASSED", "detail": "No extra fields"}
+      ]
+    },
+    {
+      "kind": "action",
+      "seconds": 6,
+      "headline": "Ask before sending:",
+      "body": "Which fields are actually required?",
+      "note": "One next action: write the export allowlist.",
+      "evidence_label": "ILLUSTRATION",
+      "source_label": "RFC 6973 + OWASP · SOURCES IN REVIEW PACK",
+      "cards": [
+        {"title": "SOURCE RECORD", "detail": "Five fictional fields"},
+        {"title": "PUBLIC JOB", "detail": "Two allowed fields"}
+      ]
+    }
+  ]
+}

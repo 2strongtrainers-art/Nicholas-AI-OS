@@ -21,12 +21,13 @@ def validate(job):
         'local_teaching_fixture_not_provider_test',
         'local_structured_output_validation_fixture',
         'local_freshness_gate_fixture',
+        'local_public_job_allowlist_fixture',
     }
     if evidence.get('kind') not in allowed_kinds:
         raise ValueError('This illustrated template requires an allowlisted local teaching fixture')
     if evidence.get('network_calls') != 0 or evidence.get('payment_attempts') != 0 or evidence.get('real_customer_data') is not False:
         raise ValueError('Only offline, fictional teaching evidence is supported')
-    if evidence.get('kind') in ('local_structured_output_validation_fixture', 'local_freshness_gate_fixture') and evidence.get('model_calls') != 0:
+    if evidence.get('kind') in ('local_structured_output_validation_fixture', 'local_freshness_gate_fixture', 'local_public_job_allowlist_fixture') and evidence.get('model_calls') != 0:
         raise ValueError('The local illustration must remain model-free')
     sources = evidence.get('sources', [])
     if not isinstance(sources, list) or not 1 <= len(sources) <= 4:
@@ -171,3 +172,4 @@ def frame(job, t):
     text(d, scene['source_label'], (90,1730), 26, GOLD, 890, False, 5)
     text(d, f"{index+1:02} / {len(job['scenes']):02}  ·  {job['case_label']}", (90,1800), 23, MUTED, 900, False)
     return image
+
