@@ -4,12 +4,31 @@ This is an optional production mode in the existing `render-video.yml` / `render
 
 ## Run
 
-1. Author one public-safe job JSON under `jobs/`, using the reviewed `evidence_reel_v1` example.
-2. A push triggers the existing renderer. The evidence mode installs the locked Playwright dependency, records only the allowlisted public TriValley application path, then composes the film.
+1. Prepare a public-only candidate outside Git. Follow the local review steps below before staging any illustrated job.
+2. A push with a changed job selects the reviewed route. Illustrated jobs run offline. Only the historical website pilot uses the browser path.
 3. The artifact contains the 1080x1920 H.264/AAC MP4, cover PNG, timed on-screen-text SRT and media manifest. It is retained for 14 days. Copy a verified final file to the owner's durable private delivery destination before that retention expires.
 4. Verify the run, actual artifact, full decode, visual frames and audio measurements. Review the actual MP4 before publishing.
 
 The local development route uses `CAPTURE_NODE_MODULES` for an installed Playwright and optional process-scoped proxy configuration. CI uses the locked existing website-test package and normal TLS verification. Never enable the local proxy certificate workaround in production.
+
+## AI With Nick intake and delivery
+
+This repository is public. Use only public editorial material and fictional records. Never use a private record as a job input, workflow parameter or test fixture. GitHub checks happen after a push and cannot prevent a disclosure in the commit itself.
+
+For an illustrated release, run these checks from the repository root before staging and again on the actual index before committing. The first command reads a candidate locally and prints no payload. The staged check reads the staged blobs, even when the working files differ.
+
+```sh
+python3 scripts/ai_with_nick_guard.py /path/to/public-candidate.json
+python3 scripts/ai_with_nick_guard.py --staged
+python3 scripts/ai_with_nick_guard.py --catalog
+python3 -m unittest discover -s tests -p 'test_ai_with_nick_*.py'
+```
+
+A local pre-commit hook can invoke the staged check. This repository does not install hooks on other machines. Keep the approved job JSON in `jobs/faceless-*.json`. The guard compares the entire parsed release against a reviewed SHA-256 and independently recreates the local evidence. For a new episode or editorial revision, review the public-only JSON, source URLs, controls and deterministic fixture first. Update `APPROVED` in the same reviewed change using the SHA-256 of `canonical(job)`. Never derive the expected digest from the submitted job at runtime. A review pin detects changes to approved content. It cannot decide whether a new submission is private or factually accurate.
+
+The production selector checks the route before browser installation or capture. The local entry point checks it again before output. Each illustrated run uses an empty output directory. It creates a new evidence record, writes only a brief status to the log, decodes the final streams and checks four file hashes, subtitle text, the expected manifest and the current run identity. The upload step accepts exactly the four checked files plus the manifest. Treat these checks as integrity checks within the reviewed workflow. They are not a signature from an outside party.
+
+Use a standalone `AI-With-Nick: checks-only` line in a maintenance push or merge message to run validation without producing a delivery for an illustrated job. Pull requests and main keep the existing temporary integration tests. Manual dispatch retains the normal route. Browser capture, posting, paid generation and narration remain off for illustrated jobs.
 
 ## What changed
 
@@ -33,7 +52,7 @@ Use `jobs/faceless-timeout-trap-20261205.json` only for its actual subject. Its 
 
 `jobs/faceless-audit-freshness-20261210.json` teaches a separate freshness gate: record when an audit result was generated, compare its age with a risk-appropriate local policy, then act or recheck. The chart is generated from three fictional records in `scripts/freshness_gate_teaching_fixture.py`: a status-only check accepts all three, while an illustrative 24-hour gate accepts one. This is a deterministic local illustration with zero network, model, payment or customer-data use. It is **not a live website or AI audit, an HTTP cache implementation, a universal 24-hour standard or a measured customer result**.
 
-`jobs/faceless-public-job-allowlist-20261212.json` teaches a separate public-job export gate: define the only fields a task needs, remove identifiers and secrets, then reject any extra key before export. The chart comes from one fictional five-field record in `scripts/public_job_allowlist_teaching_fixture.py`: the raw-copy comparison contains five fields, while the allowlist contains two public-safe fields. This is a deterministic local illustration with zero network, model, payment or customer-data use. It is **not a live customer-data export, provider/GitHub test, complete privacy program or evidence that a real leak occurred**.
+`jobs/faceless-public-job-allowlist-20261212.json` demonstrates a local field allowlist with a fictional homepage task. The fixture projects five source fields onto `task` and `public_url`. A second check requires exactly those two outgoing keys. Adding `customer_email` after filtering or omitting a required key raises an error. The renderer reruns this fixture and checks its recorded trace before drawing the comparison. Field names alone cannot verify the contents of a task or URL. There is no production exporter, provider call, customer record, or actual leak in this example.
 
 Illustrated jobs do not install a browser or capture a website, and reject capture inputs and image-saving fields. Only bounded, labeled local teaching fixtures fit this first illustrated template. Other subjects need their own verified evidence and a reviewed layout rather than disguising new facts as the old audit. Counts in the comparison must match the supplied trace; CI independently reruns the teaching fixture. This demonstrates the code model, not provider conformance. Persistence, concurrency, expiry and provider-error caching are omitted.
 

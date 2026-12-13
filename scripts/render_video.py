@@ -55,7 +55,8 @@ def main():
         raise SystemExit("ffmpeg and ffprobe are required")
 
     job_path = Path(sys.argv[1])
-    job = json.loads(job_path.read_text(encoding="utf-8"))
+    from ai_with_nick_guard import load_job
+    job = load_job(job_path)
     validate_job(job)
 
     if job.get("visual_mode") == "evidence_reel_v1":

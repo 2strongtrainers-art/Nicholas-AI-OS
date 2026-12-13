@@ -26,6 +26,8 @@ def font(size,bold=False):
     return FONTS[key]
 
 def validate(job):
+    from ai_with_nick_guard import check_job
+    check_job(job)
     if job.get('automatic_publish') is not False or job.get('allow_paid_media') is not False:
         raise ValueError('Evidence mode requires private output and no paid-media calls')
     name=job.get('output_filename','')
@@ -157,7 +159,7 @@ def frame(job,t):
     text(d,job['case_label'],(88,1814),26,MUTED,910,False)
     return im
 
-def soundtrack(seconds,path):
+def soundtrack(seconds,path,cut_times=None):
     rate=48000;t=np.arange(int(seconds*rate))/rate
     sound=np.zeros_like(t);rng=np.random.default_rng(411)
     # Original four-chord ambient bed, with subdued plucked accents and edit taps.
@@ -169,7 +171,7 @@ def soundtrack(seconds,path):
         q=t-when;env=np.where(q>=0,np.exp(-np.maximum(q,0)*7),0)
         f=[440,523.251,587.33,659.255,392,523.251][idx%6]
         sound+=.026*env*np.sin(2*np.pi*f*q)
-    for when in [3.5,10,18,23,27.5]:
+    for when in (cut_times if cut_times is not None else [3.5,10,18,23,27.5]):
         q=t-when;env=np.exp(-np.maximum(q,0)*65)*(q>=0)
         sound+=.035*env*rng.normal(0,1,len(t))
     sound*=np.minimum(1,t/.5)*np.minimum(1,np.maximum(0,seconds-t)/1.3)
@@ -181,10 +183,18 @@ def cmd(args):
     subprocess.run([str(x) for x in args],check=True,stdout=subprocess.DEVNULL)
 
 def render(job,job_path):
-    duration=validate(job);out=Path('output');out.mkdir(exist_ok=True)
+    duration = validate(job)
+    out = Path('output')
+    illustrated = job.get('story_type') == 'illustrated_workflow_v1'
+    if illustrated:
+        from ai_with_nick_guard import check_job
+        from ai_with_nick_delivery import verify_delivery
+        evidence = check_job(job)
+        if out.is_symlink() or (out.exists() and any(out.iterdir())):
+            raise ValueError('Illustrated jobs require an empty dedicated output directory')
+    out.mkdir(exist_ok=True)
     work=out/('evidence-'+Path(job_path).stem)
     work.mkdir(exist_ok=True)
-    illustrated=job.get('story_type')=='illustrated_workflow_v1'
     if illustrated:
         capture={'performed':False,'reason':'Offline illustration; no website or provider API access','formSubmitted':False,'hasPrivateData':False}
     else:
@@ -199,7 +209,10 @@ def render(job,job_path):
         for n in range(round(duration*FPS)):proc.stdin.write(frame(job,n/FPS).tobytes())
     finally:proc.stdin.close()
     if proc.wait()!=0:raise RuntimeError('Motion render failed')
-    soundtrack(duration,audio)
+    cuts = None
+    if illustrated and job['evidence']['kind'] == 'local_public_job_allowlist_fixture':
+        cuts = np.cumsum([s['seconds'] for s in job['scenes'][:-1]])
+    soundtrack(duration,audio,cuts)
     if illustrated:
         cmd(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',base,'-i',audio,'-map','0:v','-map','1:a','-af','loudnorm=I=-18:TP=-1.5:LRA=9','-t',str(duration),'-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',final])
     else:
@@ -211,7 +224,7 @@ def render(job,job_path):
     v=next(s for s in probe['streams'] if s['codec_type']=='video');a=next(s for s in probe['streams'] if s['codec_type']=='audio')
     if (v['width'],v['height'],v['codec_name'],a['codec_name'])!=(W,H,'h264','aac'):raise RuntimeError('Output format QA failed')
     if abs(float(probe['format']['duration'])-duration)>.15:raise RuntimeError('Duration QA failed')
-    cmd(['ffmpeg','-hide_banner','-loglevel','error','-i',final,'-f','null','-'])
+    cmd(['ffmpeg','-hide_banner','-loglevel','error','-xerror','-i',final,'-map','0:v','-map','0:a','-f','null','-'])
     poster=out/(final.stem+'_Cover.png');frame(job,1 if illustrated else 6).save(poster)
     # Contact sheet is an internal QA artifact, not customer footage.
     sheet=Image.new('RGB',(1080,1280),'#080B10')
@@ -222,16 +235,17 @@ def render(job,job_path):
         with Image.open(decoded) as actual:
             sheet.paste(actual.resize((360,640)),((i%3)*360,(i//3)*640))
     sheet.save(work/'contact-sheet.png')
-    cues=[];start=0
-    def stamp(sec):
-        ms=round(sec*1000);return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
-    for i,s in enumerate(job['scenes'],1):
-        cues.append(f'{i}\n{stamp(start)} --> {stamp(start+s["seconds"])}\n{s["headline"]}\n{s["body"]}\n');start+=s['seconds']
-    (out/(final.stem+'.srt')).write_text('\n'.join(cues))
-    receipt={'workflow_id':job['workflow_id'],'visual_mode':job['visual_mode'],'story_type':job.get('story_type','website_audit_v1'),'automatic_publish':False,'paid_media_calls':0,'render':{'output':str(final),'width':W,'height':H,'fps':FPS,'duration_seconds':float(probe['format']['duration']),'has_video':True,'has_audio':True,'narration':False,'audio':'Original synthesized score and edit cues'},'qa':'passed','capture':capture,'sha256':hashlib.sha256(final.read_bytes()).hexdigest(),'cover_sha256':hashlib.sha256(poster.read_bytes()).hexdigest(),'source':job['evidence'].get('sources',job['evidence'].get('source_url')),'limitations':['Not yet viewed on a physical iPhone.','No social account or public post created.','Automated media checks do not replace editorial review.']}
+    from ai_with_nick_delivery import srt_bytes
+    subtitles = final.with_suffix('.srt')
+    subtitles.write_bytes(srt_bytes(job['scenes']))
+    receipt={'workflow_id':job['workflow_id'],'visual_mode':job['visual_mode'],'story_type':job.get('story_type','website_audit_v1'),'automatic_publish':False,'paid_media_calls':0,'render':{'output':str(final),'width':W,'height':H,'fps':FPS,'duration_seconds':float(probe['format']['duration']),'has_video':True,'has_audio':True,'narration':False,'audio':'Original synthesized score and edit cues'},'qa':'passed','capture':capture,'sha256':hashlib.sha256(final.read_bytes()).hexdigest(),'cover_sha256':hashlib.sha256(poster.read_bytes()).hexdigest(),'source':evidence['sources'] if illustrated else job['evidence']['source_url'],'limitations':['Not yet viewed on a physical iPhone.','No social account or public post created.','Automated media checks do not replace editorial review.']}
     if illustrated:
-        receipt['evidence']=job['evidence']
+        receipt.update(evidence=evidence, allow_paid_media=False,
+                       srt_sha256=hashlib.sha256(subtitles.read_bytes()).hexdigest(),
+                       contact_sheet_sha256=hashlib.sha256((work/'contact-sheet.png').read_bytes()).hexdigest())
     receipt['cloud']={k:__import__('os').environ.get(k) for k in ['GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_WORKFLOW']}
     (out/(final.stem+'.manifest.json')).write_text(json.dumps(receipt,indent=2))
-    print(json.dumps(receipt,indent=2))
+    if illustrated:
+        verify_delivery(job_path, out)
+    print('Evidence QA passed. Publication off. Paid media off.')
     return receipt

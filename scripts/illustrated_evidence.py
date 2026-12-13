@@ -14,21 +14,24 @@ def checked_text(value, maximum, name):
 
 def validate(job):
     from render_evidence_reel import font, lines
-    if job.get('capture') or job.get('evidence', {}).get('before_image_bytes'):
-        raise ValueError('Illustrations cannot claim a website capture or image saving')
-    evidence = job.get('evidence', {})
-    allowed_kinds = {
-        'local_teaching_fixture_not_provider_test',
-        'local_structured_output_validation_fixture',
-        'local_freshness_gate_fixture',
-        'local_public_job_allowlist_fixture',
-    }
-    if evidence.get('kind') not in allowed_kinds:
-        raise ValueError('This illustrated template requires an allowlisted local teaching fixture')
-    if evidence.get('network_calls') != 0 or evidence.get('payment_attempts') != 0 or evidence.get('real_customer_data') is not False:
-        raise ValueError('Only offline, fictional teaching evidence is supported')
-    if evidence.get('kind') in ('local_structured_output_validation_fixture', 'local_freshness_gate_fixture', 'local_public_job_allowlist_fixture') and evidence.get('model_calls') != 0:
-        raise ValueError('The local illustration must remain model-free')
+    from ai_with_nick_guard import check_job
+    evidence = check_job(job)
+    if evidence is None:
+        raise ValueError('Expected a reviewed illustrated job')
+    if evidence['kind'] == 'local_public_job_allowlist_fixture':
+        trace = evidence['trace']
+        scenes = job['scenes']
+        if [s['kind'] for s in scenes] != ['action', 'comparison'] + ['action'] * 4:
+            raise ValueError('Expected the six reviewed field-check scenes')
+        if [b.get('trace_key') for b in scenes[1]['bars']] != ['raw_export_fields', 'allowlist_export_fields']:
+            raise ValueError('Unexpected field comparison')
+        if scenes[4]['cards'] != [
+                {'title': f"{trace['allowlist_export_fields']} fields", 'detail': 'PASS'},
+                {'title': f"{trace['candidate_fields']} fields", 'detail': 'BLOCKED'}]:
+            raise ValueError('The pass and block labels must match the verified example')
+        if ([c['title'] for c in scenes[2]['cards']] != trace['allowed_fields']
+                or [s['evidence_label'] for s in scenes[1:5]] != ['LOCAL SIMULATION'] * 4):
+            raise ValueError('Keep the demonstrated keys and local evidence labels')
     sources = evidence.get('sources', [])
     if not isinstance(sources, list) or not 1 <= len(sources) <= 4:
         raise ValueError('Primary sources are required')
@@ -103,6 +106,9 @@ def frame(job, t):
     image = BACKGROUND.copy()
     d = ImageDraw.Draw(image)
     index, scene, local, start = scene_at(job, t)
+    if job['evidence']['kind'] == 'local_public_job_allowlist_fixture':
+        _field_story(d, job, index, local, t)
+        return image
     shift = round(18 * math.exp(-local * 8))
     text(d, job['brand'], (90, 94), 30, GOLD)
     d.line((90, 165, 990, 165), fill=EDGE, width=2)
@@ -173,3 +179,98 @@ def frame(job, t):
     text(d, f"{index+1:02} / {len(job['scenes']):02}  ·  {job['case_label']}", (90,1800), 23, MUTED, 900, False)
     return image
 
+
+
+def _field_story(d, job, index, local, t):
+    """Keep the working example and its proof inside the central phone area."""
+    from render_evidence_reel import EDGE, GOLD, MUTED, WHITE, font, lines, text
+    scene = job['scenes'][index]
+    trace = job['evidence']['trace']
+    cards = scene.get('cards')
+    width = 860
+    left, right = 90, 950
+
+    def write(copy, x, y, size, color=WHITE, bold=True, limit=width, count=1):
+        wrapped = lines(d, copy, size, limit, bold)
+        if len(wrapped) > count or any(d.textlength(r, font=font(size, bold)) > limit for r in wrapped):
+            raise ValueError('Copy exceeds the field example layout')
+        text(d, copy, (x, y), size, color, limit, bold, 9)
+
+    def reveal(delay):
+        return 1 - (1 - min(1, max(0, (local-delay)/.42))) ** 3
+
+    def panel(y, height, accent=False):
+        d.rounded_rectangle((left, y, right, y+height), radius=28, fill='#1B232C',
+                            outline=GOLD if accent else EDGE, width=3)
+
+    write(job['brand'], left, 170, 34, GOLD)
+    write(f'{index+1:02} / 06', 805, 170, 32, MUTED)
+    d.line((left, 242, right, 242), fill=EDGE, width=4)
+    progress = t / sum(s['seconds'] for s in job['scenes'])
+    d.line((left, 242, left+round(width*progress), 242), fill=GOLD, width=5)
+    y = 383 if index == 0 else 335
+    # Keep the emphasis phrase together on small screens.
+    headline = lines(d, scene['headline'], 84, 735 if index in (0, 1) else width)
+    if index == 0 and scene['headline'].endswith(' too much.'):
+        headline = lines(d, scene['headline'][:-len(' too much.')], 84, width) + ['too much.']
+    if len(headline) > 3:
+        raise ValueError('Too many title lines')
+    for row, copy in enumerate(headline):
+        color = GOLD if row == len(headline)-1 and row else WHITE
+        write(copy, left, y+row*94+round(14*(1-reveal(0))), 84, color)
+    body_y = 720 if index == 0 else 485 + (len(headline)-1)*94
+    write(scene['body'], left, body_y, 53, WHITE, False, count=3)
+    write(scene['evidence_label'] + '   /   ' + job['case_label'], left, 1540, 30, GOLD)
+    if index == 0:
+        for i, (name, key) in enumerate(zip(cards, ('fields_received','allowlist_export_fields'))):
+            x = left + i*510
+            write(str(trace[key]), x+16, 937, 212, GOLD if i else WHITE)
+            write(name['title'].upper(), x+5, 1205, 38, MUTED)
+        end = 320 + round(176*reveal(.18))
+        d.line((320, 1070, end, 1070), fill=GOLD, width=10)
+        d.line((end-33,1037,end,1070,end-33,1103), fill=GOLD, width=10)
+    elif index == 1:
+        maximum = max(b['value'] for b in scene['bars'])
+        for i, bar in enumerate(scene['bars']):
+            y = 905 + 240*i
+            write(bar['label'], left, y, 48, WHITE, False)
+            write(str(bar['value']), 866, y-12, 60, GOLD if i else WHITE)
+            d.rounded_rectangle((left,y+88,right,y+162), radius=10, fill=EDGE)
+            length = round(width*bar['value']/maximum*reveal(.16+i*.38))
+            if length > 1:
+                d.rounded_rectangle((left,y+88,left+length,y+162), radius=min(10,length//2),
+                                    fill=GOLD if i else MUTED)
+        write(scene['unit'] + '   /   ' + scene['note'].upper(), left, 1380, 34, MUTED)
+    elif index == 2:
+        for i, card in enumerate(cards):
+            y = 877 + 265*i + round(38*(1-reveal(.2+i*.5)))
+            panel(y, 232, True)
+            write(card['title'], 130, y+28, 54, GOLD)
+            write(card['detail'], 130, y+119, 44, WHITE, False, 782)
+    elif index == 3:
+        for i, key in enumerate(trace['removed_fields']):
+            y = 917 + 150*i
+            f = reveal(.25+i*.62)
+            write(key, 187, y, 51, MUTED if f == 1 else WHITE)
+            if f:
+                for sign in (-1, 1):
+                    d.line((100, y+31-19*sign, 100+38*f, y+31+(38*f-19)*sign), fill=GOLD, width=6)
+        write(scene['note'], left, 1410, 42, GOLD, False)
+    elif index == 4:
+        for i, card in enumerate(cards):
+            if i and local < 1.65:
+                continue
+            y = 886 + 265*i + round(35*(1-reveal(1.65 if i else 0)))
+            panel(y, 238, bool(i))
+            label = '+ ' + trace['added_field'] if i else ' + '.join(trace['allowed_fields'])
+            write(label, 130, y+30, 46, WHITE, False, 780)
+            write(card['title'].upper(), 130, y+128, 37, MUTED)
+            if not i or local >= 2.55:
+                write(card['detail'], 563, y+102, 62, GOLD if i else WHITE, True, 360)
+    else:
+        panel(949, 368, True)
+        for i, card in enumerate(cards):
+            y = 987 + 146*i
+            write(card['title'].upper(), 130, y, 32, GOLD)
+            write(card['detail'], 130, y+45, 49, WHITE, False, 785)
+        d.line((130,1115,900,1115), fill=EDGE, width=3)
