@@ -5,6 +5,9 @@ on:
     paths:
       - 'jobs/**/*.json'
       - '!jobs/openmontage/**'
+      - 'scripts/ai_with_nick_guard.py'
+      - 'scripts/ai_with_nick_delivery.py'
+      - 'tests/test_ai_with_nick_*.py'
       - 'scripts/render_video.py'
       - 'scripts/render_evidence_reel.py'
       - 'scripts/illustrated_evidence.py'
@@ -21,6 +24,10 @@ on:
       - '.github/workflows/render-photo-intro.yml'
   pull_request:
     paths:
+      - 'jobs/faceless-*.json'
+      - 'scripts/ai_with_nick_guard.py'
+      - 'scripts/ai_with_nick_delivery.py'
+      - 'tests/test_ai_with_nick_*.py'
       - 'scripts/render_video.py'
       - 'scripts/render_evidence_reel.py'
       - 'scripts/illustrated_evidence.py'
@@ -57,6 +64,10 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check reviewed AI With Nick jobs and handoff boundaries
+        run: |
+          python3 scripts/ai_with_nick_guard.py --catalog
+          python3 -m unittest discover -s tests -p 'test_ai_with_nick_*.py' -v
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core python3-pil python3-numpy
       - run: /usr/bin/python3 -m unittest discover -s tests -p test_evidence_reel.py -v
       - run: /usr/bin/python3 -m unittest discover -s tests -p test_media_spend_policy.py -v
@@ -94,7 +105,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             JOB_PATH="$REQUESTED_JOB_PATH"
           else
             JOB_PATH=$(git diff --name-only "$GITHUB_SHA^1" "$GITHUB_SHA" \
@@ -109,8 +120,16 @@ jobs:
           fi
           test -f "$JOB_PATH"
           [[ "$JOB_PATH" =~ ^jobs/[a-zA-Z0-9_./-]+\.json$ ]]
-          MODE=$(python3 -c 'import json,pathlib,sys; p=pathlib.Path(sys.argv[1]).resolve(); p.relative_to(pathlib.Path("jobs").resolve()); m=json.load(open(p)).get("visual_mode", "proof"); assert m in ("proof", "evidence_reel_v1"); print(m)' "$JOB_PATH")
-          CAPTURE=$(python3 -c 'import json,sys; j=json.load(open(sys.argv[1])); print("false" if j.get("story_type")=="illustrated_workflow_v1" else "true")' "$JOB_PATH")
+          ROUTE=$(python3 scripts/ai_with_nick_guard.py --route "$JOB_PATH")
+          read -r MODE CAPTURE ILLUSTRATED <<< "$ROUTE"
+          if [ "$ILLUSTRATED" = true ] && [ "$GITHUB_EVENT_NAME" = push ]; then
+            if git log -1 --format=%B "$GITHUB_SHA" | grep -Fxq 'AI-With-Nick: checks-only'; then
+              echo "Reviewed AI With Nick maintenance change. No delivery requested."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "illustrated=$ILLUSTRATED" >> "$GITHUB_OUTPUT"
           echo "capture=$CAPTURE" >> "$GITHUB_OUTPUT"
           echo "path=$JOB_PATH" >> "$GITHUB_OUTPUT"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
@@ -137,8 +156,32 @@ jobs:
         if: steps.job.outputs.skip != 'true'
         run: /usr/bin/python3 scripts/render_video.py "${{ steps.job.outputs.path }}"
 
+      - name: Verify exact AI With Nick delivery
+        id: delivery
+        if: steps.job.outputs.illustrated == 'true'
+        env:
+          JOB_PATH: ${{ steps.job.outputs.path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILES=$(python3 scripts/ai_with_nick_delivery.py "$JOB_PATH")
+          {
+            echo "files<<END_FILES"
+            echo "$FILES"
+            echo "END_FILES"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload verified AI With Nick files
+        if: steps.job.outputs.illustrated == 'true' && steps.delivery.outcome == 'success'
+        uses: actions/upload-artifact@v6
+        with:
+          name: rendered-video-${{ github.run_id }}
+          path: ${{ steps.delivery.outputs.files }}
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload rendered video and QA manifest
-        if: steps.job.outputs.skip != 'true'
+        if: steps.job.outputs.skip != 'true' && steps.job.outputs.illustrated != 'true'
         uses: actions/upload-artifact@v6
         with:
           name: rendered-video-${{ github.run_id }}

@@ -1,5 +1,4 @@
 """Bounded, job-driven diagrams inside evidence_reel_v1. No network or APIs."""
-import json
 import math
 from urllib.parse import urlsplit
 
@@ -15,27 +14,12 @@ def checked_text(value, maximum, name):
 
 def validate(job):
     from render_evidence_reel import font, lines
-    if job.get('capture') or job.get('evidence', {}).get('before_image_bytes'):
-        raise ValueError('Illustrations cannot claim a website capture or image saving')
-    evidence = job.get('evidence', {})
-    allowed_kinds = {
-        'local_teaching_fixture_not_provider_test',
-        'local_structured_output_validation_fixture',
-        'local_freshness_gate_fixture',
-        'local_public_job_allowlist_fixture',
-    }
-    if evidence.get('kind') not in allowed_kinds:
-        raise ValueError('This illustrated template requires an allowlisted local teaching fixture')
-    if evidence.get('network_calls') != 0 or evidence.get('payment_attempts') != 0 or evidence.get('real_customer_data') is not False:
-        raise ValueError('Only offline, fictional teaching evidence is supported')
-    if evidence.get('kind') in ('local_structured_output_validation_fixture', 'local_freshness_gate_fixture', 'local_public_job_allowlist_fixture') and evidence.get('model_calls') != 0:
-        raise ValueError('The local illustration must remain model-free')
+    from ai_with_nick_guard import check_job
+    evidence = check_job(job)
+    if evidence is None:
+        raise ValueError('Expected a reviewed illustrated job')
     if evidence['kind'] == 'local_public_job_allowlist_fixture':
-        from public_job_allowlist_teaching_fixture import run
-        trace = run()
-        # A stored trace and a chart can agree with each other and both be wrong.
-        if json.dumps(trace, sort_keys=True) != json.dumps(evidence.get('trace'), sort_keys=True):
-            raise ValueError('Field counts and rejection tests must match the offline fixture')
+        trace = evidence['trace']
         scenes = job['scenes']
         if [s['kind'] for s in scenes] != ['action', 'comparison'] + ['action'] * 4:
             raise ValueError('Expected the six reviewed field-check scenes')
