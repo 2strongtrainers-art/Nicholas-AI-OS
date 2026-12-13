@@ -14,7 +14,7 @@ from render_evidence_reel import validate,frame
 from retry_teaching_fixture import run as teaching_fixture
 from structured_output_teaching_fixture import run as structured_output_fixture
 from freshness_gate_teaching_fixture import run as freshness_gate_fixture
-from public_job_allowlist_teaching_fixture import run as public_job_allowlist_fixture
+from public_job_allowlist_teaching_fixture import allowed_export, validate_export, run as public_job_allowlist_fixture
 
 class EvidenceReelTests(unittest.TestCase):
     def setUp(self):
@@ -181,6 +181,42 @@ class PublicJobAllowlistIllustrationTests(unittest.TestCase):
     def setUp(self):
         self.job=json.loads((ROOT/'jobs/faceless-public-job-allowlist-20261212.json').read_text())
 
+    def test_filter_wide_input_then_reject_bad_output(self):
+        expected = {'task': 'summarize', 'public_url': 'https://example.com/'}
+        self.assertEqual(allowed_export({**expected, 'other': 1}), expected)
+        validate_export(expected)
+        for extra in ['customer_email', 'api_token', 'other', 'Task']:
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                validate_export({**expected, extra: None})
+        for invalid in [None, list(expected), {}, {'task': 'summarize'}, {'public_url': ''}]:
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):
+                    validate_export(invalid)
+                with self.assertRaises(ValueError):
+                    allowed_export(invalid)
+
+    def test_field_story_rejects_mislabeled_proof(self):
+        for index, field, value in [(4, 'detail', 'PASS'), (2, 'title', 'email')]:
+            changed = copy.deepcopy(self.job)
+            changed['scenes'][index]['cards'][1][field] = value
+            with self.subTest(scene=index), self.assertRaises(ValueError):
+                validate(changed)
+
+    def test_render_rechecks_evidence_independently(self):
+        for key, value in [('extra_field_rejected', False), ('missing_field_rejected', False),
+                           ('candidate_fields', 2), ('raw_export_fields', 7)]:
+            changed=copy.deepcopy(self.job)
+            changed['evidence']['trace'][key]=value
+            if key=='raw_export_fields':
+                changed['scenes'][1]['bars'][0]['value']=value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate(changed)
+
+    def test_private_offline_only(self):
+        for flag in ['automatic_publish', 'allow_paid_media', 'capture']:
+            with self.subTest(flag=flag), self.assertRaises(ValueError):
+                validate({**self.job, flag: True})
+
     def test_trace_is_reproducible_and_allowlist_chart_is_exact(self):
         self.assertEqual(self.job['evidence']['trace'],public_job_allowlist_fixture())
         self.assertEqual(validate(self.job),34)
@@ -201,7 +237,7 @@ class PublicJobAllowlistIllustrationTests(unittest.TestCase):
             p=Path(td);job=p/'public-job-allowlist.json'
             job.write_text(json.dumps(self.job))
             subprocess.run([sys.executable,str(ROOT/'scripts/render_video.py'),str(job)],cwd=p,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-            manifest=json.loads((p/'output/AI_With_Nick_Public_Job_Allowlist_2026-12-12.manifest.json').read_text())
+            manifest=json.loads((p/'output/AI_With_Nick_Public_Job_Allowlist_2026-12-12_v2.manifest.json').read_text())
             self.assertEqual(manifest['qa'],'passed')
             self.assertFalse(manifest['capture']['performed'])
             self.assertFalse(manifest['render']['narration'])

@@ -157,7 +157,7 @@ def frame(job,t):
     text(d,job['case_label'],(88,1814),26,MUTED,910,False)
     return im
 
-def soundtrack(seconds,path):
+def soundtrack(seconds,path,cut_times=None):
     rate=48000;t=np.arange(int(seconds*rate))/rate
     sound=np.zeros_like(t);rng=np.random.default_rng(411)
     # Original four-chord ambient bed, with subdued plucked accents and edit taps.
@@ -169,7 +169,7 @@ def soundtrack(seconds,path):
         q=t-when;env=np.where(q>=0,np.exp(-np.maximum(q,0)*7),0)
         f=[440,523.251,587.33,659.255,392,523.251][idx%6]
         sound+=.026*env*np.sin(2*np.pi*f*q)
-    for when in [3.5,10,18,23,27.5]:
+    for when in (cut_times if cut_times is not None else [3.5,10,18,23,27.5]):
         q=t-when;env=np.exp(-np.maximum(q,0)*65)*(q>=0)
         sound+=.035*env*rng.normal(0,1,len(t))
     sound*=np.minimum(1,t/.5)*np.minimum(1,np.maximum(0,seconds-t)/1.3)
@@ -199,7 +199,10 @@ def render(job,job_path):
         for n in range(round(duration*FPS)):proc.stdin.write(frame(job,n/FPS).tobytes())
     finally:proc.stdin.close()
     if proc.wait()!=0:raise RuntimeError('Motion render failed')
-    soundtrack(duration,audio)
+    cuts = None
+    if illustrated and job['evidence']['kind'] == 'local_public_job_allowlist_fixture':
+        cuts = np.cumsum([s['seconds'] for s in job['scenes'][:-1]])
+    soundtrack(duration,audio,cuts)
     if illustrated:
         cmd(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',base,'-i',audio,'-map','0:v','-map','1:a','-af','loudnorm=I=-18:TP=-1.5:LRA=9','-t',str(duration),'-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',final])
     else:
