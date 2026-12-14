@@ -38,8 +38,8 @@ try {
   observedPage = page;
   page.on('requestfailed', request => deliveryDiagnostics.push({url:request.url(),failure:request.failure()?.errorText}));
   page.on('response', async response => {
-    if (!/\/(?:tv-sw\.js|tv-release\.json)(?:\?|$)/.test(response.url())) return;
-    const record={url:response.url(),status:response.status(),contentType:response.headers()['content-type']};
+    if (!/\/(?:tv-sw\.js|tv-release\.json|manifest\.json)(?:\?|$)/.test(response.url())) return;
+    const record={url:response.url(),status:response.status(),contentType:response.headers()['content-type'],retryAfter:response.headers()['retry-after'],requestId:response.headers()['x-wix-request-id']};
     if (!response.ok() || record.contentType?.includes('text/html')) {
       try {record.bodyPrefix=(await response.text()).slice(0,300)} catch {}
     }

@@ -14,7 +14,7 @@ try{
  const releaseText=await releaseResponse.text()
  let release
  try {release=JSON.parse(releaseText)} catch(error) {
-   console.error(JSON.stringify({status:'RELEASE_RESPONSE_DIAGNOSTICS',url:releaseResponse.url(),httpStatus:releaseResponse.status(),contentType:releaseResponse.headers()['content-type'],bodyPrefix:releaseText.slice(0,500),engine}))
+   console.error(JSON.stringify({status:'RELEASE_RESPONSE_DIAGNOSTICS',url:releaseResponse.url(),httpStatus:releaseResponse.status(),contentType:releaseResponse.headers()['content-type'],retryAfter:releaseResponse.headers()['retry-after'],requestId:releaseResponse.headers()['x-wix-request-id'],bodyPrefix:releaseText.slice(0,500),engine}))
    throw error
  }
  const artwork=release.bodyweightPosterIllustrations

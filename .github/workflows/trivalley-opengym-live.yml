@@ -17,11 +17,16 @@ on:
 permissions:
   contents: read
 
+# Respect the public host request budget; do not run fresh-browser suites concurrently.
+concurrency:
+  group: trivalley-opengym-live-acceptance
+  cancel-in-progress: false
+
 jobs:
   live-browser:
     name: Test the actual Wix-hosted app in mobile Chromium
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -73,12 +78,15 @@ jobs:
           TV_EXPECT_LIBRARY_V3: '1'
           TV_EXPECT_COMPACT_VERSE: '1'
           TV_EXPECT_V4: '1'
-        run: node "$RUNNER_TEMP/trivalley-live/smoke.mjs" unused "$RUNNER_TEMP/trivalley-live/live.png"
+        run: |
+          sleep 15
+          node "$RUNNER_TEMP/trivalley-live/smoke.mjs" unused "$RUNNER_TEMP/trivalley-live/live.png"
       - name: Test live guidance, summaries, backup confirmation and failed-save recovery
         env:
           TV_LIVE_URL: 'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/'
         run: |
           cp apps/trivalley-opengym/v5_smoke.mjs "$RUNNER_TEMP/trivalley-live/v5.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/v5.mjs" unused "$RUNNER_TEMP/trivalley-live/live-premium.png"
       - name: Run automated accessibility audit on actual Wix-hosted v5
         env:
@@ -86,54 +94,63 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/trivalley-live" --no-audit --no-fund axe-core@4.10.3
           cp apps/trivalley-opengym/a11y_smoke.mjs "$RUNNER_TEMP/trivalley-live/a11y.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/a11y.mjs" unused
       - name: Verify live interactive poster session and finish timestamps
         env:
           TV_LIVE_URL: 'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/'
         run: |
           cp apps/trivalley-opengym/poster_smoke.mjs "$RUNNER_TEMP/trivalley-live/poster.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/poster.mjs" unused "$RUNNER_TEMP/trivalley-live/live-poster.png"
       - name: Verify live ready-made programs and safe scheduling
         env:
           TV_LIVE_URL: 'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/'
         run: |
           cp apps/trivalley-opengym/programs_smoke.mjs "$RUNNER_TEMP/trivalley-live/programs.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/programs.mjs" unused "$RUNNER_TEMP/trivalley-live/live-programs.png"
       - name: Verify live coach covers, next-session memory and reachable controls
         env:
           TV_LIVE_URL: 'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/'
         run: |
           cp apps/trivalley-opengym/visuals_smoke.mjs "$RUNNER_TEMP/trivalley-live/visuals.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/visuals.mjs" unused "$RUNNER_TEMP/trivalley-live/live-visuals.png"
       - name: Verify sixteen revised exercise images, direct weight entry and offline exercise details
         env:
           TV_LIVE_URL: 'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/'
         run: |
           cp apps/trivalley-opengym/movements_smoke.mjs "$RUNNER_TEMP/trivalley-live/movements.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/movements.mjs" unused "$RUNNER_TEMP/trivalley-live/live-movements.png"
       - name: Verify live first-user audit fixes and optional donation link
         env:
           TV_LIVE_URL: 'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/'
         run: |
           cp apps/trivalley-opengym/audit_smoke.mjs "$RUNNER_TEMP/trivalley-live/audit.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/audit.mjs" unused "$RUNNER_TEMP/trivalley-live/live-audit.png"
       - name: Verify live reviewed setup and installation guidance
         env:
           TV_LIVE_URL: 'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/'
         run: |
           cp apps/trivalley-opengym/setup_smoke.mjs "$RUNNER_TEMP/trivalley-live/setup.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/setup.mjs" unused "$RUNNER_TEMP/trivalley-live/live-setup.png"
       - name: Verify live reserved navigation, timer clearance and one setup path
         env:
           TV_LIVE_URL: 'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/'
         run: |
           cp apps/trivalley-opengym/navigation_smoke.mjs "$RUNNER_TEMP/trivalley-live/navigation.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/navigation.mjs" unused "$RUNNER_TEMP/trivalley-live/live-navigation.png"
       - name: Open every live exercise detail and verify coaching coverage
         env:
           TV_LIVE_URL: 'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/'
         run: |
           cp apps/trivalley-opengym/catalogue_smoke.mjs "$RUNNER_TEMP/trivalley-live/catalogue.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-live/catalogue.mjs" unused "$RUNNER_TEMP/trivalley-live/live-catalogue.png"
       - name: Upload live mobile screenshot
         if: always()
@@ -158,14 +175,16 @@ jobs:
 
 
   client-value:
+    needs: live-browser
     name: Client value and mobile layout (${{ matrix.engine }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 16
     container:
       image: mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505537914870e01a67e0e6b00ae41da4775324e73dbe
       options: --ipc=host
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         engine: [chromium, webkit]
     steps:
@@ -195,20 +214,28 @@ jobs:
           mkdir -p "$RUNNER_TEMP/trivalley-client-value"
           npm install --prefix "$RUNNER_TEMP/trivalley-client-value" --no-audit --no-fund playwright-core@1.65.0 axe-core@4.10.3
           cp apps/trivalley-opengym/client_value_smoke.mjs "$RUNNER_TEMP/trivalley-client-value/test.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-client-value/test.mjs" "$GITHUB_WORKSPACE/client-dist" "$RUNNER_TEMP/trivalley-client-value/progress.png"
           cp apps/trivalley-opengym/workout_tools_smoke.mjs "$RUNNER_TEMP/trivalley-client-value/workout-tools.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-client-value/workout-tools.mjs" "$GITHUB_WORKSPACE/client-dist" "$RUNNER_TEMP/trivalley-client-value/workout-tools.png"
           cp apps/trivalley-opengym/calculators_smoke.mjs "$RUNNER_TEMP/trivalley-client-value/calculators.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-client-value/calculators.mjs" "$GITHUB_WORKSPACE/client-dist" "$RUNNER_TEMP/trivalley-client-value/calculators.png"
           cp apps/trivalley-opengym/learning_smoke.mjs "$RUNNER_TEMP/trivalley-client-value/learning.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-client-value/learning.mjs" "$GITHUB_WORKSPACE/client-dist" "$RUNNER_TEMP/trivalley-client-value/learning.png"
           cp apps/trivalley-opengym/illustrated_smoke.mjs "$RUNNER_TEMP/trivalley-client-value/illustrated.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-client-value/illustrated.mjs" "$GITHUB_WORKSPACE/client-dist" "$RUNNER_TEMP/trivalley-client-value/illustrated.png"
           cp apps/trivalley-opengym/catalogue_art_smoke.mjs "$RUNNER_TEMP/trivalley-client-value/catalogue-art.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-client-value/catalogue-art.mjs" "$GITHUB_WORKSPACE/client-dist" "$RUNNER_TEMP/trivalley-client-value/catalogue-art.png"
           cp apps/trivalley-opengym/first_use_smoke.mjs "$RUNNER_TEMP/trivalley-client-value/first-use.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-client-value/first-use.mjs" "$GITHUB_WORKSPACE/client-dist" "$RUNNER_TEMP/trivalley-client-value/first-use.png"
           cp apps/trivalley-opengym/core_art_smoke.mjs "$RUNNER_TEMP/trivalley-client-value/core-art.mjs"
+          sleep 15
           node "$RUNNER_TEMP/trivalley-client-value/core-art.mjs" "$GITHUB_WORKSPACE/client-dist"
       - uses: actions/upload-artifact@v4
         if: always()
