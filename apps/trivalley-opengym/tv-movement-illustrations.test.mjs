@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { MOVEMENT_ILLUSTRATIONS, MOVEMENT_REVIEW_STATUS, movementReferenceFor, movementFor } from './tv-movement-illustrations.mjs'
+import { OWNER_APPROVED_CATALOGUE_ART } from './tv-catalogue-art-owner-20261214.mjs'
 import { CATALOGUE_ART_CORE } from './tv-catalogue-art-core.mjs'
 import { CATALOGUE_ART_BATCH9 } from './tv-catalogue-art-batch9.mjs'
 import { CATALOGUE_ART_BATCH10 } from './tv-catalogue-art-batch10.mjs'
@@ -25,6 +26,32 @@ import { CATALOGUE_ART_BATCH27 } from './tv-catalogue-art-batch27.mjs'
 import { CATALOGUE_ART_BATCH28 } from './tv-catalogue-art-batch28.mjs'
 import { CATALOGUE_ART_BATCH29 } from './tv-catalogue-art-batch29.mjs'
 import { MUSCLE_SPLIT } from './tv-programs.mjs'
+test('Owner-approved cards retain canonical identity, reviewed copy, phase order and exact public metadata',()=>{
+ const text=fs.readFileSync(process.env.TV_CATALOGUE_PATH,'utf8')
+ const catalogue=new Map(JSON.parse(text.slice(text.indexOf('[')).trim().replace(/;$/,'')).map(ex=>[ex.id,ex]))
+ const records=Object.entries(OWNER_APPROVED_CATALOGUE_ART)
+ assert.equal(records.length,86)
+ assert.equal(new Set(records.map(([,a])=>a.url)).size,86)
+ assert.equal(new Set(records.map(([,a])=>a.sha256)).size,86)
+ assert.equal(movementFor('2315'),null)
+ for(const [id,a] of records){
+  assert.equal(a.id,id); assert.equal(a.name,catalogue.get(id).n); assert.equal(a.equipment,catalogue.get(id).eq)
+  assert.equal(movementFor(id),a); assert.equal(movementFor('custom-'+id),null)
+  assert.match(a.url,/^https:\/\/static\.wixstatic\.com\/media\/[A-Za-z0-9_~.-]+\.webp$/)
+  assert.match(a.sha256,/^[0-9a-f]{64}$/); assert(a.bytes>0&&a.bytes<2000000)
+  assert.deepEqual([a.width,a.height],[1024,688]); assert.equal(a.steps.length,3)
+  assert(a.steps.every(step=>typeof step==='string'&&step.length>15))
+  assert(a.phaseLabels.length>=2&&a.phaseLabels.length<=4)
+  assert.equal(a.leftLabel,a.phaseLabels[0]); assert.equal(a.rightLabel,a.phaseLabels.at(-1))
+  assert.equal(a.reviewedCopy,true)
+ }
+ assert.equal(OWNER_APPROVED_CATALOGUE_ART['0537'].phaseLabels.length,4)
+ assert.equal(OWNER_APPROVED_CATALOGUE_ART['0543'].displayName,'Kettlebell Pirate Ships')
+ assert.match(OWNER_APPROVED_CATALOGUE_ART['0519'].steps[0],/legs extended/)
+ assert.match(OWNER_APPROVED_CATALOGUE_ART['0546'].steps.join(' '),/floor/)
+ assert.match(OWNER_APPROVED_CATALOGUE_ART['0555'].steps.join(' '),/wall/i)
+ assert.match(OWNER_APPROVED_CATALOGUE_ART['0578'].steps.join(' '),/stand/i)
+})
 test('Batch 19 exact IDs match catalogue names and preserve prior image records',()=>{
  const text=fs.readFileSync(process.env.TV_CATALOGUE_PATH,'utf8')
  const catalogue=new Map(JSON.parse(text.slice(text.indexOf('[')).trim().replace(/;$/,'')).map(ex=>[ex.id,ex]))
@@ -47,7 +74,7 @@ test('Batch 19 exact IDs match catalogue names and preserve prior image records'
 })
 test('Every prescribed exercise maps to one distinct two-position asset; other exercises do not inherit a pose',()=>{
   const ids=MUSCLE_SPLIT.days.flatMap(day=>day.exercises.map(ex=>ex[0])).sort()
-  assert.ok(ids.every(id=>movementReferenceFor(id))); assert.equal(Object.keys(MOVEMENT_ILLUSTRATIONS).length,63+Object.keys(CATALOGUE_ART_CORE).length+Object.keys(CATALOGUE_ART_BATCH9).length+Object.keys(CATALOGUE_ART_BATCH10).length+Object.keys(CATALOGUE_ART_BATCH11).length+Object.keys(CATALOGUE_ART_BATCH12).length+Object.keys(CATALOGUE_ART_BATCH13).length+Object.keys(CATALOGUE_ART_BATCH14).length+Object.keys(CATALOGUE_ART_BATCH15).length+Object.keys(CATALOGUE_ART_BATCH16).length+Object.keys(CATALOGUE_ART_BATCH17).length+Object.keys(CATALOGUE_ART_BATCH18).length+Object.keys(CATALOGUE_ART_BATCH19).length+Object.keys(CATALOGUE_ART_BATCH20).length+Object.keys(CATALOGUE_ART_BATCH21).length+Object.keys(CATALOGUE_ART_BATCH22).length+Object.keys(CATALOGUE_ART_BATCH23).length+Object.keys(CATALOGUE_ART_BATCH24).length+Object.keys(CATALOGUE_ART_BATCH25).length+Object.keys(CATALOGUE_ART_BATCH26).length+Object.keys(CATALOGUE_ART_BATCH27).length+Object.keys(CATALOGUE_ART_BATCH28).length+Object.keys(CATALOGUE_ART_BATCH29).length)
+  assert.ok(ids.every(id=>movementReferenceFor(id))); assert.equal(Object.keys(MOVEMENT_ILLUSTRATIONS).length,63+Object.keys(CATALOGUE_ART_CORE).length+Object.keys(CATALOGUE_ART_BATCH9).length+Object.keys(CATALOGUE_ART_BATCH10).length+Object.keys(CATALOGUE_ART_BATCH11).length+Object.keys(CATALOGUE_ART_BATCH12).length+Object.keys(CATALOGUE_ART_BATCH13).length+Object.keys(CATALOGUE_ART_BATCH14).length+Object.keys(CATALOGUE_ART_BATCH15).length+Object.keys(CATALOGUE_ART_BATCH16).length+Object.keys(CATALOGUE_ART_BATCH17).length+Object.keys(CATALOGUE_ART_BATCH18).length+Object.keys(CATALOGUE_ART_BATCH19).length+Object.keys(CATALOGUE_ART_BATCH20).length+Object.keys(CATALOGUE_ART_BATCH21).length+Object.keys(CATALOGUE_ART_BATCH22).length+Object.keys(CATALOGUE_ART_BATCH23).length+Object.keys(CATALOGUE_ART_BATCH24).length+Object.keys(CATALOGUE_ART_BATCH25).length+Object.keys(CATALOGUE_ART_BATCH26).length+Object.keys(CATALOGUE_ART_BATCH27).length+Object.keys(CATALOGUE_ART_BATCH28).length+Object.keys(CATALOGUE_ART_BATCH29).length+Object.keys(OWNER_APPROVED_CATALOGUE_ART).length)
   assert.equal(new Set(ids.map(id=>movementReferenceFor(id).path)).size,16)
   assert.equal(movementReferenceFor({id:'unknown'}),null)
   assert.equal(movementReferenceFor({id:'custom-0313'}),null)
@@ -113,8 +140,8 @@ test('Start/Finish art is visible in preview, active posters and Focus without m
   const tools=fs.readFileSync(new URL('./upgrade_workout_tools.py',import.meta.url),'utf8')
   const css=fs.readFileSync(new URL('./movement-illustrations.css',import.meta.url),'utf8')
   assert.match(component,/poster = false/)
-  assert.match(component,/<strong>START<\/strong>/)
-  assert.match(component,/<strong>FINISH<\/strong>/)
+  assert.match(component,/\['START', 'FINISH'\]/)
+  assert.match(component,/<strong>\{phaseHeadings\[i\]\}<\/strong>/)
   assert.match(component,/if \(!asset\) return null/)
   assert.match(component,/AI-generated likeness illustration/)
   assert.match(phaseInstaller,/MovementIllustration ex=\{ex\} poster/)
@@ -142,7 +169,7 @@ test('Avatar abs batch uses ten real exact catalogue IDs without replacing the p
   urls.add(art.url);assert.equal(movementFor('custom-'+id),null)
  }
  assert.equal(urls.size,10)
- assert.equal(Object.keys(MOVEMENT_ILLUSTRATIONS).filter(id=>!expected.includes(id)&&!(id in CATALOGUE_ART_CORE)&&!(id in CATALOGUE_ART_BATCH9)&&!(id in CATALOGUE_ART_BATCH10)&&!(id in CATALOGUE_ART_BATCH11)&&!(id in CATALOGUE_ART_BATCH12)&&!(id in CATALOGUE_ART_BATCH13)&&!(id in CATALOGUE_ART_BATCH14)&&!(id in CATALOGUE_ART_BATCH15)&&!(id in CATALOGUE_ART_BATCH16)&&!(id in CATALOGUE_ART_BATCH17)&&!(id in CATALOGUE_ART_BATCH18)&&!(id in CATALOGUE_ART_BATCH19)&&!(id in CATALOGUE_ART_BATCH20)&&!(id in CATALOGUE_ART_BATCH21)&&!(id in CATALOGUE_ART_BATCH22)&&!(id in CATALOGUE_ART_BATCH23)&&!(id in CATALOGUE_ART_BATCH24)&&!(id in CATALOGUE_ART_BATCH25)&&!(id in CATALOGUE_ART_BATCH26)&&!(id in CATALOGUE_ART_BATCH27)&&!(id in CATALOGUE_ART_BATCH28)&&!(id in CATALOGUE_ART_BATCH29)).length,53)
+ assert.equal(Object.keys(MOVEMENT_ILLUSTRATIONS).filter(id=>!expected.includes(id)&&!(id in CATALOGUE_ART_CORE)&&!(id in CATALOGUE_ART_BATCH9)&&!(id in CATALOGUE_ART_BATCH10)&&!(id in CATALOGUE_ART_BATCH11)&&!(id in CATALOGUE_ART_BATCH12)&&!(id in CATALOGUE_ART_BATCH13)&&!(id in CATALOGUE_ART_BATCH14)&&!(id in CATALOGUE_ART_BATCH15)&&!(id in CATALOGUE_ART_BATCH16)&&!(id in CATALOGUE_ART_BATCH17)&&!(id in CATALOGUE_ART_BATCH18)&&!(id in CATALOGUE_ART_BATCH19)&&!(id in CATALOGUE_ART_BATCH20)&&!(id in CATALOGUE_ART_BATCH21)&&!(id in CATALOGUE_ART_BATCH22)&&!(id in CATALOGUE_ART_BATCH23)&&!(id in CATALOGUE_ART_BATCH24)&&!(id in CATALOGUE_ART_BATCH25)&&!(id in CATALOGUE_ART_BATCH26)&&!(id in CATALOGUE_ART_BATCH27)&&!(id in CATALOGUE_ART_BATCH28)&&!(id in CATALOGUE_ART_BATCH29)&&!(id in OWNER_APPROVED_CATALOGUE_ART)).length,53)
  assert.match(movementFor('0276').steps[1],/opposite leg/)
  assert.match(movementFor('0262').steps[1],/both feet remain grounded/)
  assert.match(movementFor('3639').steps[1],/shoulders stay on the mat/)

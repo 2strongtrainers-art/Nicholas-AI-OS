@@ -8943,67 +8943,122 @@
       "id": "0519",
       "name": "kettlebell alternating press on floor",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "109dbe95cd5a9ac12a4086c0d4bfca919647d5b6e6c2a2bc46d429900942aaeb",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0521",
       "name": "kettlebell alternating renegade row",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "742c2072153017d722d1fd09b49fcce55d764e9f5bcd2a750471c30f455c55fa",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0522",
       "name": "kettlebell alternating row",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "315d748a1060addeef76c36b7c6934bc2fe40901718beae5f88c20e93ee5d97a",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0523",
       "name": "kettlebell arnold press",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "6885f217c81a94c992abeac212d1b992745cccde456cc27ca7a89d273993ef86",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0524",
       "name": "kettlebell bent press",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "72f178bdb235b53be8346433f7096c28506a15afc1ab04b7beced74ecc16ddf8",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0525",
       "name": "kettlebell bottoms up clean from the hang position",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "14a1ddc23073e3fbf9e1a06cb09582e6d426a12066d397c98b1bb0b9b54fe4a6",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0526",
       "name": "kettlebell double alternating hang clean",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "e56675b77a3c84bdd625ce6363e93e960de647d357dc17f379e2702eca72cccc",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0527",
       "name": "kettlebell double jerk",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "cde476503dfd6df7378aec4433ec85e430f62d20313fb85680546be5c124b155",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0528",
       "name": "kettlebell double push press",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "21d65b4fdf97788cb1c9e0a560dff5f99aa5feefd13b0fe2b013c63c60da6ed5",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0529",
       "name": "kettlebell double snatch",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "7753f02cf517466afe9a1025bde605eeb53882f89ac1e3cbe61ca26882e32a47",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0530",
       "name": "kettlebell double windmill",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "45cb45679cc9b016a5198d1f148231fa6c4319a1ebc600898c6bec90bb2da89d",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0531",
@@ -9015,85 +9070,155 @@
       "id": "0532",
       "name": "kettlebell figure 8",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "f6d249df8fb7a3884cccead84a806f489a4e116638b16361ba3f428689e82ca8",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0533",
       "name": "kettlebell front squat",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "9b1baf3bcc06c7662ae606dd7403c15dd7cdfa32ff09a89201f8c49cd4e53c37",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0534",
       "name": "kettlebell goblet squat",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "ffedcdf20cde549259c25984a5f9c76eb8e4c50967ca57da095ea4bceffce0a4",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0535",
       "name": "kettlebell hang clean",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "b53c4489098fd61493da107fd4cd7f794b31f080404ecced938b4bf681a41f42",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0536",
       "name": "kettlebell lunge pass through",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "d162aa8a6f670516a99995b843f437d2b67bb0d2cd89c40d5b8f721e22ffce1f",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0537",
       "name": "kettlebell one arm clean and jerk",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "b09a8063306929b33d804460ea0858a1dbe96f0395a22ebe32acde5bb236ea5f",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1298",
       "name": "kettlebell one arm floor press",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "d6c275b86e2de68d75ec522232ee64039d68165a12447b483be0eae5e5921844",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0538",
       "name": "kettlebell one arm jerk",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "19aba044a3fb3489b438ddfb5926aa7c1b6182ae5df0a2dbe45968b6551c4b31",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0539",
       "name": "kettlebell one arm military press to the side",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "f74ba0c240787a27b767c32baff312500cdcbe03f8d583e804a31b4dec66aca5",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0540",
       "name": "kettlebell one arm push press",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "92896704983872aae6566e722279be1cb5efc2918350351689bfbf43ca43dfa9",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0541",
       "name": "kettlebell one arm row",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "9fd111d57b224c874508f9ee2dd317a894a8c2a76e592bc17294220a5f743ffc",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0542",
       "name": "kettlebell one arm snatch",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "57b9c09f9edab5840ccf333f613cbaea826c99cbdb69817821460838b4012f2b",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0543",
       "name": "kettlebell pirate supper legs",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "e6b7c54413e95eb7e993e7ab8c6b3e815e175448552d835adff03ccd9d1ea5f3",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0544",
       "name": "kettlebell pistol squat",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "6cbb4fb1435ae42bb5911c9979a5f15c06ca799f6116db2faaa4ccbe22343661",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0545",
@@ -9105,13 +9230,23 @@
       "id": "0546",
       "name": "kettlebell seated press",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "cf3f66d361ed683b4a1d24546331fa806800ecececba3369491b66c823cfa986",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1438",
       "name": "kettlebell seated two arm military press",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "9be39e9a027260aa2cbc50225f3cbcb47a7b652a60cc10c5e6f4cde9dd312412",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0547",
@@ -9123,19 +9258,34 @@
       "id": "0548",
       "name": "kettlebell sumo high pull",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "98a6471bf7c875f4ccfe6afbece9a6b638a222fce9513ebd774e97be641ec37a",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0549",
       "name": "kettlebell swing",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "142c204adf95f14f3e80c23db929313f0a02e6a28ad4fa60d1dcf52eefea048a",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0550",
       "name": "kettlebell thruster",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "4cb15ebffe85d3a06740e5be95db3552a08d291fbdd54a46899579affb6fc6e8",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0551",
@@ -9147,31 +9297,56 @@
       "id": "0552",
       "name": "kettlebell two arm clean",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "f1424e149d70d5d489c8fee1e2ea675d40d7aa8a1764ac83eb9e194d82f02984",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0553",
       "name": "kettlebell two arm military press",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "7752e505b6f725a8ce6bf40fbd8e7232d3a130454473e344d47999ad52b9a882",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1345",
       "name": "kettlebell two arm row",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "54e2c5c1ec8220895e545b37c65596d840365eab68f5e2fd150feac33a7363d4",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0554",
       "name": "kettlebell windmill",
       "equipment": "kettlebell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "79696f05ab63377c4ab1d48d436682ddd2aa003a6e659412d8016b1f87fd2c72",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0555",
       "name": "kick out sit",
       "equipment": "body weight",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "97766a47e61361fd7faf6e3285dec7627a58b826f8d6cdd8f943a718a9659c82",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0558",
@@ -9194,7 +9369,12 @@
       "id": "1420",
       "name": "kneeling jump squat",
       "equipment": "barbell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "72625ea417ed47b39fedef11d62d8f549b2c1f80d160fea34a02666d83d991db",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1346",
@@ -9232,25 +9412,45 @@
       "id": "3418",
       "name": "l-pull-up",
       "equipment": "body weight",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "23e751fc6edfec6ed8e9e4902bbc8ee0d623d4276e3bb285351e94cf48dd4d71",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "3419",
       "name": "l-sit on floor",
       "equipment": "body weight",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "c5854a5234c7cefdf18ee767b22a9bb4143c30b8b0495a2fc5c175e3d98b1a09",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0562",
       "name": "landmine 180",
       "equipment": "barbell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "4d64732ace9d1ed0b6b263027382aba7ced2e8c0f4c3596fe380db89994a984b",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "3237",
       "name": "landmine lateral raise",
       "equipment": "barbell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "99a5f543aa537d2447495c9349f5ad5b2eb687c605fc714af7827eff7d5fe2fe",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "3300",
@@ -9262,25 +9462,45 @@
       "id": "2271",
       "name": "left hook. boxing",
       "equipment": "body weight",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "f3d15fee6768dcf968c63254891dd4dbd2c6b8b6f87266d4a816b5e149f3e629",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0570",
       "name": "leg pull in flat bench",
       "equipment": "body weight",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "d4275d63a7ca529a6cef789d59ac81c3758a832d49c6413d256bd9d44194f2b2",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1576",
       "name": "leg up hamstring stretch",
       "equipment": "body weight",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "7d2b5982397dbfca3ed1777e23b24ae86177e050c7244204e847e17f742a8972",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "2287",
       "name": "lever alternate leg press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "f31a71d4fb2e3c74937ba02bab6d122335c4521e8ee97ed0834029a97f8e0892",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0571",
@@ -9298,7 +9518,12 @@
       "id": "0573",
       "name": "lever back extension",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "b2d614063da1d989f6051a1cf2e60b88d02d8d6fd9555df74e5063535a58a0de",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0574",
@@ -9310,67 +9535,122 @@
       "id": "3200",
       "name": "lever bent-over row with v-bar",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "2d84ee8cff23ec3b3b21870970195877d8712e223fc21d9893d95e59e9747a67",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0575",
       "name": "lever bicep curl",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "83ae894db640bfd0889a8b9978a70f38c4f4b6e956c23519707763cb0a673b0e",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "2289",
       "name": "lever calf press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "6394405a2248340c435d3738e96cd576868ba8cd42304c3a4510aa96f1a40056",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0577",
       "name": "lever chest press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "0a2559e0dae8d9779769c17c4bdcfbaf2e2b8c27b7669b43d31e01a3ce35c891",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0576",
       "name": "lever chest press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "c4f5fe0d06cd9dfd904a73f898574383bc8b5c298185dd3625f5f5b4478fdf14",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0578",
       "name": "lever deadlift",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "8b52e03a3ad0f346b019384a952650670acdf7f4e1ca0699a65dca5041d57a67",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1300",
       "name": "lever decline chest press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "0c5722381d5129eebcce5335f6d376c8b2dfca0285142037accea440d0a60734",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1253",
       "name": "lever donkey calf raise",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "e8602fea5c2d48ba2c1c7daffdeb5912fd3f4073b3574ad9b999b9ed481967dc",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0579",
       "name": "lever front pulldown",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "21af9c226fba1d68ce66b1de7db411bc1217a644f4d539c4176bb69efa9cca5c",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0580",
       "name": "lever gripless shrug",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "d1eead85dc221907867f1c8b33a9b1b2b679aabcbc7aa5561e5cd68b144dedc3",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1439",
       "name": "lever gripless shrug v. 2",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "6398c20b1f6e7092bb6d18e180d35604b8305e750ee635108a28fc533a87bcd9",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "2288",
@@ -9382,55 +9662,100 @@
       "id": "1615",
       "name": "lever hammer grip preacher curl",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "8bf9864be240bd90bbe1d7037671f0d300df9f6198e99c46c87bfb3ee2fd4602",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0581",
       "name": "lever high row",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "c6554a57f794aeeec0005830fa9a108d02771760c158ab01e7444cd6de66f191",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "2286",
       "name": "lever hip extension v. 2",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "de452f1c62d3f5da1b12954ca7de70a8113b51d090aa6cae3f9443fc13511358",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "2611",
       "name": "lever horizontal one leg press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "fa0a68f45d38d29b64353dfac4e62716c286fadba1273171bde3522e11decca1",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1299",
       "name": "lever incline chest press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "4a35b8b049d319d24311347bec93b015da381e57f49eb8a09933cd5cd6ef283d",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1479",
       "name": "lever incline chest press v. 2",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "c921c4bfbd55db0384125705d2668a82f50ee1633d7f83422f1e1f2eb56b90af",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0582",
       "name": "lever kneeling leg curl",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "75ca4222083caeb4853263813b6404f0462442bec77d554f92ca395a5ba04d8c",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0583",
       "name": "lever kneeling twist",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "462899c22f1ffe567bc7f0a134b6d17cfafd0a7d7d337d767e736e29150e51d7",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0584",
       "name": "lever lateral raise",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "a9639887930e999ad118e48b83c591dc58a514d5c883e64cd8e1149471051175",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0585",
@@ -9466,91 +9791,166 @@
       "id": "0587",
       "name": "lever military press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "d3934d79b2e73c5761317755fb13a36176a97b903c7be445d370a2939406515c",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0588",
       "name": "lever narrow grip seated row",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "b49bf9e1b1324b59438e17cd1c004926f3ada88cb9c731626311bfea53c8bf8c",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0589",
       "name": "lever one arm bent over row",
       "equipment": "barbell",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "4598008984f1344b276e61e2a942797006c1d8575fff6b2e9c616eb276fe80ee",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1356",
       "name": "lever one arm lateral high row",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "2c94437ae99a50ec754c266af6ee1b3024340cddf4b59cd62d47aff7cb301e55",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1347",
       "name": "lever one arm lateral wide pulldown",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "2000f717aa9fec090dbd7905d24fcf714c6cc6ef29808f795670930374f68343",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0590",
       "name": "lever one arm shoulder press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "418d9d00fe076f53b599ffd50525e2b62ac986b214328fa11a77da6e5599b4e0",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0591",
       "name": "lever overhand triceps dip",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "b2d4e0dae6ab816c1258b485f32e2d9f6719cb5db9d94d09805350ac0aa7fa1c",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0592",
       "name": "lever preacher curl",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "eb1b0212f59f3f6d65744ac7df74257071e0d84a1fc280a740184916c96b9516",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1614",
       "name": "lever preacher curl v. 2",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "9961e0c2c77a74bd56c6fd02716048d2a7f70e474d94f87810c3a2da9ee380db",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "2285",
       "name": "lever pullover",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "7eb515930b62ee7963e36daa76dcd0ff7ebcca650d7fed2a18f54cf1cc32bd8a",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "2736",
       "name": "lever reverse grip lateral pulldown",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "b410e5f77649f077c2716fb4dfec3ec86383f0b01adeefd54405c31c41a8d60a",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1616",
       "name": "lever reverse grip preacher curl",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "ae1898858c5a47692f32b73623527e14f13ab1681c9e5ee7325b3471a6e80422",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1348",
       "name": "lever reverse grip vertical row",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "be86953ad8054e573db354019d4cfcf958dc6fa1e07ab79751b80f423ab1bf78",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0593",
       "name": "lever reverse hyperextension",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "b24b44463832a39ea63ab493ec0bb27fe05039f49dcd58f3cf700576873a80c1",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1349",
       "name": "lever reverse t-bar row",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "d296fabd9641ebaf42e61e1c604f2d2ffc42132c16ab8d33a52603e886066dbd",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "2315",
@@ -9562,37 +9962,67 @@
       "id": "2335",
       "name": "lever seated calf press",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "1730862af2a66e6d001645f9bdeb760f4368ae8815bebae58f606d90d73aaa8c",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0594",
       "name": "lever seated calf raise",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "ffc40690f58f3d849c61198335803a848ffb9adcf088afc88a416ce6a0173ca4",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1452",
       "name": "lever seated crunch",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "ec99eb35fc85695fb11500788fda2a8a2f5519f0cdd0034138ac5889bb3c08a7",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0595",
       "name": "lever seated crunch (chest pad)",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "573ef402802e9724196b273c8cfef5b110e3d977f837abf2e9c20ddcfa3dd841",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "3760",
       "name": "lever seated crunch v. 2",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "1cd725201ffe0ea0a19be853541f358b40526c46a1f7d4642923d2cb97835ad1",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "1451",
       "name": "lever seated dip",
       "equipment": "leverage machine",
-      "status": "queued"
+      "status": "owner_approved_ready_for_release",
+      "batch": "owner-20261214",
+      "assetSha256": "57454896b58991201018906ad8138ff454b2f5f6f2d166b1e4605988f8677350",
+      "appVersion": "5.50.0",
+      "deployed": false,
+      "reviewScope": "Owner-approved generated illustration; operator visual source and copy review; qualified human movement assessment unverified"
     },
     {
       "id": "0596",
@@ -13724,5 +14154,105 @@
       "technicalQA": "24 catalogue-binding tests passed; archive/hash/static gallery checks passed; browser rendering and physical iPhone unverified",
       "nextStep": "Resolve1416rotation clarity,1748grip/bar visibility and2186lowered path; obtain owner likeness and qualified exact-variant acceptance before publication."
     }
-  ]
+  ],
+  "releaseCandidate": {
+    "id": "owner-20261214",
+    "status": "READY_FOR_HOSTED_ACCEPTANCE",
+    "exactIds": [
+      "0519",
+      "0521",
+      "0522",
+      "0523",
+      "0524",
+      "0525",
+      "0526",
+      "0527",
+      "0528",
+      "0529",
+      "0530",
+      "0532",
+      "0533",
+      "0534",
+      "0535",
+      "0536",
+      "0537",
+      "1298",
+      "0538",
+      "0539",
+      "0540",
+      "0541",
+      "0542",
+      "0543",
+      "0544",
+      "0546",
+      "1438",
+      "0548",
+      "0549",
+      "0550",
+      "0552",
+      "0553",
+      "1345",
+      "0554",
+      "0555",
+      "1420",
+      "3418",
+      "3419",
+      "0562",
+      "3237",
+      "2271",
+      "0570",
+      "1576",
+      "2287",
+      "0573",
+      "3200",
+      "0575",
+      "2289",
+      "0577",
+      "0576",
+      "0578",
+      "1300",
+      "1253",
+      "0579",
+      "0580",
+      "1439",
+      "1615",
+      "0581",
+      "2286",
+      "2611",
+      "1299",
+      "1479",
+      "0582",
+      "0583",
+      "0584",
+      "0587",
+      "0588",
+      "0589",
+      "1356",
+      "1347",
+      "0590",
+      "0591",
+      "0592",
+      "1614",
+      "2285",
+      "2736",
+      "1616",
+      "1348",
+      "0593",
+      "1349",
+      "2335",
+      "0594",
+      "1452",
+      "0595",
+      "3760",
+      "1451"
+    ],
+    "acceptedCount": 86,
+    "priorLiveCount": 788,
+    "targetLiveCount": 874,
+    "appVersion": "5.50.0",
+    "ownerPublicationAuthorized": true,
+    "cdnByteHashesVerified": true,
+    "existingPrivateBatchesPreserved": true,
+    "sourceReferencesAndPromptsPublished": false
+  }
 }

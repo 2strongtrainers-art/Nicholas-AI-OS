@@ -31,4 +31,5 @@ shutil.copyfile(assets/'RecordedDemo.jsx',front/'src/components/RecordedDemo.jsx
 edit('src/components/WorkoutPoster.jsx', "import CoachNotes from './CoachNotes.jsx'", "import CoachNotes from './CoachNotes.jsx'\nimport RecordedDemo from './RecordedDemo.jsx'")
 edit('src/components/WorkoutPoster.jsx', '    <MovementIllustration ex={ex} poster />', '    <RecordedDemo ex={ex} />\n    <MovementIllustration ex={ex} poster />')
 edit('src/components/CoachNotes.jsx', "import { coachNotesFor }", "import RecordedDemo from './RecordedDemo.jsx'\nimport { coachNotesFor }")
-edit('src/components/CoachNotes.jsx','    <p className="tv-eyebrow">MY COACHING NOTES</p>','    <p className="tv-eyebrow">MY COACHING NOTES</p>\n    <RecordedDemo ex={ex} />')
+notes_heading = "    <p className=\"tv-eyebrow\">{notes ? 'MY COACHING NOTES' : 'SETUP & MOVEMENT'}</p>"
+edit('src/components/CoachNotes.jsx',notes_heading,notes_heading+'\n    <RecordedDemo ex={ex} />')

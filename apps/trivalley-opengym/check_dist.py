@@ -329,6 +329,21 @@ for ident, asset in batch29_art.items():
         raise SystemExit('Invalid Batch 29 artwork metadata for ' + ident)
 catalogue_art.update(batch29_art)
 
+owner_art = json.loads(subprocess.run(
+    ['node', '--input-type=module', '-e', "import {OWNER_APPROVED_CATALOGUE_ART as x} from './apps/trivalley-opengym/tv-catalogue-art-owner-20261214.mjs'; console.log(JSON.stringify(x))"],
+    check=True, capture_output=True, text=True).stdout)
+if len(owner_art) != 86 or set(owner_art) & (set(catalogue_art) | {a['id'] for a in movement_manifest['assets']}):
+    raise SystemExit('Owner release must add 86 reviewed distinct exercise IDs')
+for ident, asset in owner_art.items():
+    if (asset['id'] != ident or not re.fullmatch(r'[0-9]{4}', ident)
+            or not re.fullmatch(r'https://static\.wixstatic\.com/media/[A-Za-z0-9_~.-]+\.webp', asset['url'])
+            or not re.fullmatch(r'[0-9a-f]{64}', asset['sha256'])
+            or asset['width'] != 1024 or asset['height'] != 688 or not 0 < asset['bytes'] < 2000000
+            or not 2 <= len(asset['phaseLabels']) <= 4 or len(asset['steps']) != 3
+            or asset.get('reviewedCopy') is not True):
+        raise SystemExit('Invalid approved owner artwork or movement copy for ' + ident)
+catalogue_art.update(owner_art)
+
 illustrated_count = len(movement_manifest['assets']) + len(catalogue_art)
 (dist / 'tv-catalogue-art-batch2.json').write_text(json.dumps({'batch':'20261121-reviewed-core-200','assets':list(catalogue_art.values())}, indent=2))
 source_sha = os.environ.get("GITHUB_SHA", "")
@@ -336,7 +351,7 @@ if source_sha and not re.fullmatch(r"[0-9a-f]{40}", source_sha):
     raise SystemExit("Invalid source commit identifier")
 release = {
     "product": "TriValley FIT",
-    "version": "5.49.1",
+    "version": "5.50.0",
     "sourceCommit": source_sha or "local-unversioned",
     "upstreamCommit": "678bf5bf10446e8997a77d43e89c9b2721d8d0fc",
     "mainScript": entry_js[0],
@@ -350,9 +365,11 @@ release = {
     "backend": "disabled",
     "features": ["422 additional exact-ID catalogue illustrations including 200 reviewed core references with on-demand offline caching", "corrected one-arm barbell geometry and distinct rear-delt raise/row references", "corrected standing cable crunch mechanics and varied natural facial expressions", "four owner-authorized illustrated short-session presets with blended TRX and dumbbell likeness styles and separate side logging","five original Learn guides, user-label protein portions and three bodyweight workout posters with eight reviewed generated Nick likeness references", "first-workout guide, question-led calculators with practical interpretation and recommended Main 16 default", "explicit main-16 equipment substitutions with performed-set and fresh-load safeguards", "per-equipment lifting weight conventions and next-step guidance", "user-reviewed feedback drafts without attached workout records", "13 original local calculators with formula sources and four labelled external resources", "main sixteen exercise collection and first-person setup/do/avoid/scale coaching notes", "complete catalogue integrity audit and corrected degree labels", "polished program and session briefs", "seven-day activity card with separate partial-workout and recorded rep-improvement counts", "one reviewed training-day setup, returning-user guidance and reserved navigation/timer space", "client-focused header, Settings-only healthy storage details and compact guided setup", "reviewed program setup, explicit calendar changes and iPhone installation/backup help", "first-user audit fixes: unit lock, dialog focus, partial sessions, timer recovery, typo suggestions", "optional one-time Stripe support link", "direct all-exercise lifting-weight and rep entry", "logging before optional illustrations", "body-weight shortcuts", "compact technique cues", "native session guidance", "record-based progress", "truthful local save status", "explicit backup confirmation", "Onyx and Gold appearance", "interactive workout posters", "session start and finish timestamps", "poster set logging and timed holds", "local session notes", "ready-made Back/Biceps Chest/Triceps Legs program", "per-exercise rest timers", "explicit working-load selection", "program previews during active sessions", "explicit empty freestyle recovery", "owner-approved program covers", "history-based Continue my program", "program actions before long previews", "sixteen revised exercise illustrations with owner-approved likeness direction", "corrected neutral hammer-curl instructions"],
     "programCovers": cover_manifest['assets'],
-    "illustrationReview": {"display": "enabled", "reviewed": illustrated_count, "pending": 0, "likenessDirection": "owner-approved avatar face alongside Nick Style 3; prior deployed art preserved", "scope": "operator visual review; generated illustrations, not recorded demonstrations; qualified movement and physical iPhone review unverified"},
+    "illustrationReview": {"display": "enabled", "reviewed": illustrated_count, "pending": 0, "likenessDirection": "owner-approved generated likeness direction; prior deployed art preserved", "scope": "operator visual review; generated illustrations, not recorded demonstrations; qualified movement and physical iPhone review unverified"},
     "movementIllustrations": movement_manifest['assets'] + list(catalogue_art.values()),
     "catalogueIllustrated": illustrated_count,
+    "ownerApprovedCardIds": list(owner_art),
+    "reviewedMovementCopyIds": list(owner_art),
     "structuredCoachingIds": [a['id'] for a in movement_manifest['assets']] + [ident for ident, asset in catalogue_art.items() if asset.get('coaching')],
     "catalogueQueued": 1324 - illustrated_count,
     "portraitSha256": hashlib.sha256((dist / "assets/tv-coach-portrait.webp").read_bytes()).hexdigest(),

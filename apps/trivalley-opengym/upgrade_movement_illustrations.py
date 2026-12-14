@@ -34,12 +34,14 @@ shutil.copyfile(assets/'tv-catalogue-art-batch26.mjs',front/'src/lib/tv-catalogu
 shutil.copyfile(assets/'tv-catalogue-art-batch27.mjs',front/'src/lib/tv-catalogue-art-batch27.mjs')
 shutil.copyfile(assets/'tv-catalogue-art-batch28.mjs',front/'src/lib/tv-catalogue-art-batch28.mjs')
 shutil.copyfile(assets/'tv-catalogue-art-batch29.mjs',front/'src/lib/tv-catalogue-art-batch29.mjs')
+shutil.copyfile(assets/'tv-catalogue-art-owner-20261214.mjs',front/'src/lib/tv-catalogue-art-owner-20261214.mjs')
 shutil.copyfile(assets/'MovementIllustration.jsx',front/'src/components/MovementIllustration.jsx')
 shutil.copyfile(assets/'tv-movement-illustrations.mjs',front/'src/lib/tv-movement-illustrations.js')
 shutil.copyfile(assets/'movement-illustrations.css',front/'src/movement-illustrations.css')
 edit('src/main.jsx',"import './program-visuals.css'","import './program-visuals.css'\nimport './movement-illustrations.css'")
 edit('src/lib/exercises.js',"import { EXDB }", "import { movementReferenceFor } from './tv-movement-illustrations.js'\nimport { EXDB }")
-edit('src/lib/exercises.js','export const EXIDX = {}','// Reviewed English cues for this exact sixteen-exercise image set.\nEXDB.forEach(ex => { const art = movementReferenceFor(ex); if (art) ex.st = [...art.steps] })\nexport const EXIDX = {}')
+edit('src/lib/exercises.js','export const EXIDX = {}','// Reviewed English cues for each exact-ID illustration; upstream source data remains unchanged on disk.\nEXDB.forEach(ex => { const art = movementReferenceFor(ex); if (art) { ex.st = [...art.steps]; if (art.reviewedCopy) ex.tvReviewedCopy = true } })\nexport const EXIDX = {}')
+edit('src/lib/i18n.js', 'export const instrFor = ex => (instr && instr[ex.id]) || ex.st || []', "import { OWNER_APPROVED_CATALOGUE_ART } from './tv-catalogue-art-owner-20261214.mjs'\n// Keep this exact variant's reviewed cues until matching translations are reviewed.\nexport const instrFor = ex => OWNER_APPROVED_CATALOGUE_ART[ex?.id]?.steps || (instr && instr[ex.id]) || ex.st || []")
 edit('src/components/Media.jsx',"import Icon from './Icon.jsx'","import Icon from './Icon.jsx'\nimport MovementIllustration from './MovementIllustration.jsx'\nimport { movementFor, movementReferenceFor } from '../lib/tv-movement-illustrations.js'")
 edit('src/components/Media.jsx','  return (\n    <div id={id}', '''  if (movementReferenceFor(ex)) return <div id={id} className={'exmedia tv-exercise-media tv-movement-media' + (mini ? ' mini' : '')}>
     {mini ? <div className="tv-mini-row"><strong>{ex.n}</strong><button type="button" className="tv-cue-toggle" onClick={toggle}>Show cues</button></div>
