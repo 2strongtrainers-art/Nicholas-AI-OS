@@ -1,6 +1,6 @@
 name: TriValley openGym — live Wix browser acceptance
-# Batch29 preserves763 prior catalogue and eight bodyweight references: v5.49.0 /788catalogue illustrated.
-# Prior0397 wrist-curl target correction preserved;25new exact-ID pairs added.
+# Owner-approved 86-card release preserves all 788 previous catalogue images and eight poster references.
+# v5.50.0 has 874 illustrated exercises with reviewed movement copy and two-to-four-phase cards.
 # Exercise detail clicks scroll to a verified reachable target before physical input.
 on:
   push:
@@ -8,6 +8,7 @@ on:
       - feat/trivalley-opengym-free-20261116
       - feat/trivalley-opengym-art-b14-20261122
       - feat/trivalley-opengym-art-b15-20261122
+      - release/trivalley-higgsfield-cards-20261214
     paths:
       - '.github/workflows/trivalley-opengym-live.yml'
   workflow_dispatch:
@@ -38,13 +39,13 @@ jobs:
           for(let attempt=0;attempt<18;attempt++){
             const response=await fetch(receipt,{cache:'no-store',signal:AbortSignal.timeout(15000)});
             const release=response.ok?await response.json():{};
-            if(release.version==='5.49.0'&&release.sourceCommit==='63d0dda066375157b83842982ad429dd6d9f4244'){ready=true;break;}
+            if(release.version==='5.50.0'&&release.sourceCommit==='33a1c780429e3b66a15db29f35bb1f0c34195f64'){ready=true;break;}
             console.log('Release receipt has not reached the expected source; awaiting propagation.');
             await new Promise(r=>setTimeout(r,5000));
           }
           if(!ready)throw Error('Published release remains stale; do not promote acceptance.');
           NODE
-      - name: Verify exact published TriValley v5.49.0 source and compiled asset
+      - name: Verify exact published TriValley v5.50.0 source and compiled asset
         run: |
           curl --fail --location --silent --show-error --max-time 25 \
             'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/tv-release.json' \
@@ -52,9 +53,12 @@ jobs:
           node - "$RUNNER_TEMP/trivalley-live/tv-release.json" <<'NODE'
           const fs = require('node:fs');
           const release = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-          if (release.version !== '5.49.0' ||
-              release.sourceCommit !== '63d0dda066375157b83842982ad429dd6d9f4244' ||
-              !/^assets\/index-[A-Za-z0-9_-]+\.js$/.test(release.mainScript) ||
+          if (release.version !== '5.50.0' ||
+              release.sourceCommit !== '33a1c780429e3b66a15db29f35bb1f0c34195f64' ||
+              release.mainScript !== 'assets/index-DYY8FTx6.js' ||
+              release.mainScriptSha256 !== '960b245a90fd348a292f15403b35888f6d7b450f15ccb9a1fc3ad340ea94673d' ||
+              release.catalogueIllustrated !== 874 || release.catalogueQueued !== 450 ||
+              release.ownerApprovedCardIds.length !== 86 ||
               release.storage !== 'browser-local; no client cloud sync') {
             throw new Error('Hosted release identity mismatch: ' + JSON.stringify(release));
           }
@@ -176,7 +180,7 @@ jobs:
           for(let attempt=0;attempt<18;attempt++){
             const response=await fetch(receipt,{cache:'no-store',signal:AbortSignal.timeout(15000)});
             const release=response.ok?await response.json():{};
-            if(release.version==='5.49.0'&&release.sourceCommit==='63d0dda066375157b83842982ad429dd6d9f4244'){ready=true;break;}
+            if(release.version==='5.50.0'&&release.sourceCommit==='33a1c780429e3b66a15db29f35bb1f0c34195f64'){ready=true;break;}
             console.log('Release receipt has not reached the expected source; awaiting propagation.');
             await new Promise(r=>setTimeout(r,5000));
           }
