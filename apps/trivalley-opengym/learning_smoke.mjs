@@ -10,7 +10,13 @@ if(!url){const types={'.html':'text/html','.js':'text/javascript','.css':'text/c
 try{
  browser=await(engine==='webkit'?webkit:chromium).launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}: {})})
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message))
- const release=await(await context.request.get(url+'tv-release.json')).json()
+ const releaseResponse=await context.request.get(url+'tv-release.json')
+ const releaseText=await releaseResponse.text()
+ let release
+ try {release=JSON.parse(releaseText)} catch(error) {
+   console.error(JSON.stringify({status:'RELEASE_RESPONSE_DIAGNOSTICS',url:releaseResponse.url(),httpStatus:releaseResponse.status(),contentType:releaseResponse.headers()['content-type'],bodyPrefix:releaseText.slice(0,500),engine}))
+   throw error
+ }
  const artwork=release.bodyweightPosterIllustrations
  assert(artwork?.length===8&&new Set(artwork.map(a=>a.url)).size===8,'Eight distinct bodyweight likeness references missing from release')
  for(const a of artwork){const r=await context.request.get(a.url,{timeout:25000});assert(r.ok(),'Poster media request failed '+a.id);const raw=await r.body();assert(createHash('sha256').update(raw).digest('hex')===a.sha256,'Poster media digest differs '+a.id)}

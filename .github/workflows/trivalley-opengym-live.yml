@@ -2,6 +2,7 @@ name: TriValley openGym — live Wix browser acceptance
 # Owner-approved 86-card release preserves all 788 previous catalogue images and eight poster references.
 # v5.50.0 has 874 illustrated exercises with reviewed movement copy and two-to-four-phase cards.
 # Exercise detail clicks scroll to a verified reachable target before physical input.
+# Hosted response diagnostics retain every existing assertion and offline acceptance gate.
 on:
   push:
     branches:

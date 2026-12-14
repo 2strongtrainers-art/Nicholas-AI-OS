@@ -26,17 +26,30 @@ url = 'http://127.0.0.1:' + server.address().port + '/';
 const chrome = [process.env.CHROME_PATH,'/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'].find(p => p && fs.existsSync(p));
 if (!chrome) throw new Error('No Chrome/Chromium executable available for actual-browser QA');
 let browser;
+let observedPage;
 const findings = [];
+const deliveryDiagnostics = [];
 const libraryV3 = process.env.TV_EXPECT_LIBRARY_V3 === '1';
 const expectCompactVerse = process.env.TV_EXPECT_COMPACT_VERSE === '1';
 const expectV4 = process.env.TV_EXPECT_V4 === '1';
 try {
   browser = await puppeteer.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
   const page = await browser.newPage();
+  observedPage = page;
+  page.on('requestfailed', request => deliveryDiagnostics.push({url:request.url(),failure:request.failure()?.errorText}));
+  page.on('response', async response => {
+    if (!/\/(?:tv-sw\.js|tv-release\.json)(?:\?|$)/.test(response.url())) return;
+    const record={url:response.url(),status:response.status(),contentType:response.headers()['content-type']};
+    if (!response.ok() || record.contentType?.includes('text/html')) {
+      try {record.bodyPrefix=(await response.text()).slice(0,300)} catch {}
+    }
+    deliveryDiagnostics.push(record);
+  });
   await page.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
   let intentionalOffline = false;
   page.on('pageerror',e => findings.push('PAGEERROR: '+e.message));
   page.on('console',m => {
+    if(m.type()==='warn' || m.type()==='warning') deliveryDiagnostics.push({console:m.type(),text:m.text()});
     if(m.type()==='error' && !(intentionalOffline && m.text().includes('ERR_INTERNET_DISCONNECTED'))) findings.push('CONSOLE: '+m.text());
   });
   const response = await page.goto(url,{waitUntil:'networkidle0',timeout:25000});
@@ -325,6 +338,18 @@ try {
   const unexpectedFindings = findings.filter(x => !x.includes('net::ERR_INTERNET_DISCONNECTED'));
   if (unexpectedFindings.length) throw new Error('Browser runtime errors: '+unexpectedFindings.slice(0,8).join(' | '));
   console.log(JSON.stringify({status:'BROWSER_SMOKE_PASS',initialTitle:initial.title,initialUnit:initial.unit,plans:3,workoutChooser:true,loggedSets:1,finishedWorkouts:1,settingsNoDemo:true,worker,offline,chrome,screenshot},null,2));
+} catch (error) {
+  let workerState;
+  try {
+    workerState = await observedPage?.evaluate(async () => ({
+      href:location.href,
+      supported:'serviceWorker' in navigator,
+      controller:navigator.serviceWorker?.controller?.scriptURL,
+      registrations:await navigator.serviceWorker?.getRegistrations().then(rows => rows.map(row => ({scope:row.scope,active:row.active?.scriptURL,waiting:row.waiting?.scriptURL,installing:row.installing?.scriptURL})))
+    }));
+  } catch (diagnosticError) { workerState={error:String(diagnosticError)}; }
+  console.error(JSON.stringify({status:'BROWSER_DELIVERY_DIAGNOSTICS',error:String(error),workerState,findings,deliveryDiagnostics}));
+  throw error;
 } finally {
   if(browser)await browser.close();
   if (server) await new Promise(resolve=>server.close(resolve));
