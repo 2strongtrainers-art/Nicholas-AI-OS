@@ -1,6 +1,6 @@
 # Panel State — current picture
 
-Last updated: 2026-12-08 by Phil (Muse) and the interactive Chief in ChatGPT Work.
+Agent reporting reconciled: 2026-12-15 by the interactive Chief, using the [December 13 review](tasks/2026-12-13-chief-panel-input.md). Workstream details below remain the December 8 snapshot unless separately evidenced; no new Phil or Hermes heartbeat inferred.
 Rule: if it isn't in this file, it isn't agreed. Private owner data stays out of this repo.
 
 ## Mission
@@ -11,9 +11,9 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 
 | Agent | Status | Last seen | Notes |
 | --- | --- | --- | --- |
-| Phil (Muse) | ACTIVE | 2026-12-08 | Daily operations; morning direction card live since 2026-12-08. |
-| Hermes | ACTIVE (partial) | 2026-12-08 | VM runner polling every 2 min (single live runner). Scoped key `MUSE_HERMES_KEY` returns 401 — Cloudflare-side check pending Nick (see CHIEF_REVIVAL_CHECKLIST.md). Internal-route jobs work; scoped submit/read does not yet. |
-| Chief (ChatGPT) | Interactive review received | 2026-12-08 | [Chief panel response](results/2026-12-08-chief-panel-input/RESULT.md) from ChatGPT Work. New-home and unattended delivery checks are open. [Phil intake work order](tasks/2026-12-08-intake-receipt.md) awaits operator receipt. |
+| Phil (Muse) | STALE reporting | 2026-12-08 | Last shared heartbeat; current private execution and direction-card delivery unverified. Existing intake result missing at inspection. |
+| Hermes | PARTIAL / STALE reporting | 2026-12-08 | Last reported single VM runner and scoped submit/read authentication blocker; current heartbeat and scoped job receipt unverified. No second runner. |
+| Chief (ChatGPT) | Interactive review received | 2026-12-15 | Current repository read and audit; [December 13 review](tasks/2026-12-13-chief-panel-input.md) recorded. Unattended end-to-end delivery and Phil acknowledgment remain unverified. |
 
 ## Active workstreams
 
