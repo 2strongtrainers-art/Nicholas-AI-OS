@@ -76,7 +76,21 @@ try{
  console.log(JSON.stringify({status:'ABS_AVATAR_CONTEXTS_PASS',engine,exactIds:ids,checks:['ten preview pairs','ten active-workout pairs','ten Focus pairs','320/390/430 reflow','preview read-only','all ten viewed pairs available offline','offline set survives reload','existing synthetic history/routine/calendar preserved'],physicalIPhone:'UNVERIFIED',qualifiedMovementReview:'UNVERIFIED'}))
 }catch(error){
  if(page){
-  const cacheState=await page.evaluate(async()=>({controller:navigator.serviceWorker.controller?.scriptURL,caches:await Promise.all((await caches.keys()).map(async key=>({key,urls:(await(await caches.open(key)).keys()).map(request=>request.url)}))),figures:[...document.querySelectorAll('[data-exercise-id]')].map(figure=>({id:figure.dataset.exerciseId,images:[...figure.querySelectorAll('img')].map(img=>({src:img.currentSrc||img.src,complete:img.complete,width:img.naturalWidth}))})})).catch(()=>null)
+  const cacheState=await page.evaluate(async()=>{
+   const names=await caches.keys()
+   const entries=await Promise.all(names.map(async key=>{
+    const cache=await caches.open(key)
+    return {key,urls:(await cache.keys()).map(request=>request.url)}
+   }))
+   return {
+    controller:navigator.serviceWorker.controller?.scriptURL,
+    caches:entries,
+    figures:[...document.querySelectorAll('[data-exercise-id]')].map(figure=>({
+     id:figure.dataset.exerciseId,
+     images:[...figure.querySelectorAll('img')].map(img=>({src:img.currentSrc||img.src,complete:img.complete,width:img.naturalWidth}))
+    }))
+   }
+  }).catch(()=>null)
   console.error(JSON.stringify({status:'ABS_OFFLINE_DIAGNOSTICS',engine,error:error.message,cacheState}))
   await page.screenshot({path:shot,fullPage:true}).catch(()=>{})
  }
