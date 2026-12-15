@@ -412,7 +412,7 @@ for ident, a in bodyweight_art.items():
 art_urls += sorted(a['url'] for a in bodyweight_art.values())
 extras += art_urls
 catalogue_urls = sorted(set(a['url'] for a in catalogue_art.values()))
-fingerprint = hashlib.sha256(("bounded-core-install-v1|" + "|".join(assets) + bundle[:500] + hashlib.sha256((dist / "tv-release.json").read_bytes()).hexdigest() + "|".join(hashlib.sha256((dist / path).read_bytes()).hexdigest() for path in icon_files)).encode()).hexdigest()[:12]
+fingerprint = hashlib.sha256(("bounded-core-install-v2|" + "|".join(assets) + bundle[:500] + hashlib.sha256((dist / "tv-release.json").read_bytes()).hexdigest() + "|".join(hashlib.sha256((dist / path).read_bytes()).hexdigest() for path in icon_files)).encode()).hexdigest()[:12]
 worker = """
 const CACHE = 'trivalley-open-gym-v2-%s';
 const MEDIA_CACHE = CACHE + '-catalogue-art';
@@ -460,7 +460,7 @@ self.addEventListener('fetch', event => {
     if (cached) return cached;
     try {
       const response = await fetch(event.request);
-      if (response.ok || (catalogueMedia && response.type === 'opaque')) {
+      if (response.ok || (ART_URLS.includes(event.request.url) && response.type === 'opaque')) {
         await cache.put(event.request, response.clone());
         if (catalogueMedia) {
           const keys = await cache.keys();
