@@ -57,3 +57,32 @@ Any panel agent silent for more than **72 hours** is flagged **STALE** in PANEL_
 - Phil writes to this repo only via branch + PR; merging needs Nick's word.
 - Hermes never writes code or state; it researches.
 - Cost policy in `AGENTS.md` applies to every panel action (`ALLOW_PAID_AI=false`, `ALLOW_OUTBOUND_SEND=false` unless Nick changes them).
+
+## Read-only reporting audit (December 15 upgrade)
+
+Before reviewing the panel, run `python3 scripts/panel_health.py` on the
+current main checkout, or inspect the same canonical files if no shell is
+available. A dated review is not a runtime heartbeat. The audit reports
+freshness of the canonical table separately from live runtime, and identifies
+explicit same-ID result paths that are missing or need review. Date-only
+reports near the 72-hour boundary remain uncertain; missing or ambiguous
+records remain unknown. The audit is deliberately limited to tasks with an
+explicit `Task ID` and exact result path; legacy tasks require manual review.
+A passing audit means only that the audit ran, not that the agents are healthy.
+
+**Receiver protocol:** use the existing task, issue and result path; no duplicate
+dispatch. The assigned operator returns the exact task ID, observed UTC time,
+source revision, tested scope, outcome (including precise blocker if applicable),
+evidence reference, cost and side-effect status. The receiving agent checks the
+actual output and records an independently observed acknowledgment referencing
+the same task and result revision. A result file alone never establishes delivery;
+absence of a result file means execution is unverified, not necessarily offline.
+Keep full execution and correlation details in the authorized private systems.
+Do not write a receipt on behalf of another agent.
+
+Apply first to the existing `intake-receipt-20261208` task and the December 13
+panel input. For Hermes, verify the existing single VM runner and a scoped,
+read-only submit/result/readback with one correlation ID, or record the precise
+blocked stage. No new credentials, second runner, paid calls, live customer
+cutover or new schedule. Preserve existing owner gates. The Chief and Phil
+should reconcile their canonical state through the existing branch/PR route.
