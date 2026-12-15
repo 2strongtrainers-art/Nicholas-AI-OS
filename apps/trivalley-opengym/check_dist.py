@@ -332,8 +332,8 @@ catalogue_art.update(batch29_art)
 owner_art = json.loads(subprocess.run(
     ['node', '--input-type=module', '-e', "import {OWNER_APPROVED_CATALOGUE_ART as x} from './apps/trivalley-opengym/tv-catalogue-art-owner-20261214.mjs'; console.log(JSON.stringify(x))"],
     check=True, capture_output=True, text=True).stdout)
-if len(owner_art) != 86 or set(owner_art) & (set(catalogue_art) | {a['id'] for a in movement_manifest['assets']}):
-    raise SystemExit('Owner release must add 86 reviewed distinct exercise IDs')
+if len(owner_art) != 411 or set(owner_art) & (set(catalogue_art) | {a['id'] for a in movement_manifest['assets']}):
+    raise SystemExit('Owner release must add 411 reviewed distinct exercise IDs')
 for ident, asset in owner_art.items():
     if (asset['id'] != ident or not re.fullmatch(r'[0-9]{4}', ident)
             or not re.fullmatch(r'https://static\.wixstatic\.com/media/[A-Za-z0-9_~.-]+\.webp', asset['url'])
@@ -345,13 +345,13 @@ for ident, asset in owner_art.items():
 catalogue_art.update(owner_art)
 
 illustrated_count = len(movement_manifest['assets']) + len(catalogue_art)
-(dist / 'tv-catalogue-art-batch2.json').write_text(json.dumps({'batch':'20261121-reviewed-core-200','assets':list(catalogue_art.values())}, indent=2))
+(dist / 'tv-catalogue-art-batch2.json').write_text(json.dumps({'batch':'20261121-reviewed-core-200','assets':list(catalogue_art.values())}, separators=(',', ':')))
 source_sha = os.environ.get("GITHUB_SHA", "")
 if source_sha and not re.fullmatch(r"[0-9a-f]{40}", source_sha):
     raise SystemExit("Invalid source commit identifier")
 release = {
     "product": "TriValley FIT",
-    "version": "5.50.0",
+    "version": "5.51.0",
     "sourceCommit": source_sha or "local-unversioned",
     "upstreamCommit": "678bf5bf10446e8997a77d43e89c9b2721d8d0fc",
     "mainScript": entry_js[0],
@@ -380,12 +380,12 @@ release["features"][0] = f"{illustrated_count} exact-ID catalogue illustrations 
 release["features"].insert(1, "opt-in one-set quick logging, user-reviewed coaching check-in drafts and read-only saved-backup integrity checks")
 if release["portraitSha256"] != "ef1b3e6367cf189731f9d26abb4dd73971391717a1e0e370614ba114b50c03b8":
     raise SystemExit("Approved coach portrait checksum mismatch")
-(dist / "tv-release.json").write_text(json.dumps(release, indent=2) + "\n")
+(dist / "tv-release.json").write_text(json.dumps(release, separators=(',', ':')) + "\n")
 bodyweight_release = json.loads(subprocess.run(
     ['node', '--input-type=module', '-e', "import {BODYWEIGHT_POSTER_ART as x} from './apps/trivalley-opengym/tv-bodyweight-art.mjs'; console.log(JSON.stringify(x))"],
     check=True, capture_output=True, text=True).stdout)
 release['bodyweightPosterIllustrations'] = [dict(id=ident, **a) for ident,a in bodyweight_release.items()]
-(dist / 'tv-release.json').write_text(json.dumps(release, indent=2) + '\n')
+(dist / 'tv-release.json').write_text(json.dumps(release, separators=(',', ':')) + '\n')
 core = ["./", "./index.html", "./tv-release.json", "./manifest.json", "./icon-192.png",
         "./icon-512.png", "./trivalley-exercise.svg", "./trivalley-triquetra.png", "./assets/tv-coach-portrait.webp",
         "./" + entry_js[0], "./" + entry_css[0]]
@@ -412,7 +412,7 @@ for ident, a in bodyweight_art.items():
 art_urls += sorted(a['url'] for a in bodyweight_art.values())
 extras += art_urls
 catalogue_urls = sorted(set(a['url'] for a in catalogue_art.values()))
-fingerprint = hashlib.sha256(("|".join(assets) + bundle[:500] + "|".join(hashlib.sha256((dist / path).read_bytes()).hexdigest() for path in icon_files)).encode()).hexdigest()[:12]
+fingerprint = hashlib.sha256(("bounded-core-install-v1|" + "|".join(assets) + bundle[:500] + hashlib.sha256((dist / "tv-release.json").read_bytes()).hexdigest() + "|".join(hashlib.sha256((dist / path).read_bytes()).hexdigest() for path in icon_files)).encode()).hexdigest()[:12]
 worker = """
 const CACHE = 'trivalley-open-gym-v2-%s';
 const MEDIA_CACHE = CACHE + '-catalogue-art';
@@ -424,8 +424,14 @@ const CATALOGUE_URLS = %s;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(CORE);
-    await Promise.allSettled(EXTRAS.map(file => cache.add(file)));
+    // The public host can throttle a fresh browser's simultaneous asset requests.
+    // Every required asset still must cache successfully before installation succeeds.
+    for (let offset = 0; offset < CORE.length; offset += 2) {
+      await cache.addAll(CORE.slice(offset, offset + 2));
+      if (offset + 2 < CORE.length) await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    // Optional files remain in the same on-demand fetch cache below. Eagerly
+    // fetching all languages and poster images here would create another burst.
     await self.skipWaiting();
   })());
 });
