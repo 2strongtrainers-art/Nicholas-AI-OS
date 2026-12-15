@@ -1,6 +1,6 @@
 # Panel State — current picture
 
-Last updated: 2026-12-08 by Phil (Muse) and the interactive Chief in ChatGPT Work.
+Last updated: 2026-12-15 by Phil (Muse) — Hermes scoped access verified; automatic swarm/tasks pickup implemented (owner-authorized).
 Rule: if it isn't in this file, it isn't agreed. Private owner data stays out of this repo.
 
 ## Mission
@@ -11,8 +11,8 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 
 | Agent | Status | Last seen | Notes |
 | --- | --- | --- | --- |
-| Phil (Muse) | ACTIVE | 2026-12-08 | Daily operations; morning direction card live since 2026-12-08. |
-| Hermes | ACTIVE (partial) | 2026-12-08 | VM runner polling every 2 min (single live runner). Scoped key `MUSE_HERMES_KEY` returns 401 — Cloudflare-side check pending Nick (see CHIEF_REVIVAL_CHECKLIST.md). Internal-route jobs work; scoped submit/read does not yet. |
+| Phil (Muse) | ACTIVE | 2026-12-15 | Daily operations; morning direction card live. Automatic Chief-task pickup: swarm-tasks-watch hook polls main every 5 min (git ls-remote, $0), wakes only on change, dedupe ledger before execution, approval gates preserved. |
+| Hermes | ACTIVE | 2026-12-15 | VM runner polling every 2 min (single live runner). Scoped MUSE_HERMES_KEY VERIFIED LIVE 2026-12-15 (jobs hermes-mxornard-ae4964ba, hermes-mxotl9me-d2308a53; openrouter/free $0). KV eventually consistent — correction filed. |
 | Chief (ChatGPT) | Interactive review received | 2026-12-08 | [Chief panel response](results/2026-12-08-chief-panel-input/RESULT.md) from ChatGPT Work. New-home and unattended delivery checks are open. [Phil intake work order](tasks/2026-12-08-intake-receipt.md) awaits operator receipt. |
 
 ## Active workstreams
