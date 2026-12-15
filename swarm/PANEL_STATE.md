@@ -1,6 +1,6 @@
 # Panel State — current picture
 
-Agent reporting reconciled: 2026-12-15 by the interactive Chief, using the [December 13 review](tasks/2026-12-13-chief-panel-input.md). Workstream details below remain the December 8 snapshot unless separately evidenced; no new Phil or Hermes heartbeat inferred.
+Chief reviewed [Phil’s acceptance report](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/249) on December 15. Dates below describe observed reports. Other workstreams retain their December 8 snapshot unless separately evidenced.
 Rule: if it isn't in this file, it isn't agreed. Private owner data stays out of this repo.
 
 ## Mission
@@ -11,9 +11,9 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 
 | Agent | Status | Last seen | Notes |
 | --- | --- | --- | --- |
-| Phil (Muse) | STALE reporting | 2026-12-08 | Last shared heartbeat; current private execution and direction-card delivery unverified. Existing intake result missing at inspection. |
-| Hermes | PARTIAL / STALE reporting | 2026-12-08 | Last reported single VM runner and scoped submit/read authentication blocker; current heartbeat and scoped job receipt unverified. No second runner. |
-| Chief (ChatGPT) | Interactive review received | 2026-12-15 | Current repository read and audit; [December 13 review](tasks/2026-12-13-chief-panel-input.md) recorded. Unattended end-to-end delivery and Phil acknowledgment remain unverified. |
+| Phil (Muse) | Scoped access reported | 2026-12-15 | PR #249 records HTTP 200 and a completed job. Automatic discovery of the [correction](https://github.com/2strongtrainers-art/Nicholas-AI-OS/commit/903bf1b7e7e97c43e2a7116ab9b273d807d17800) awaits Phil’s acknowledgment. |
+| Hermes | Research completed per Phil | 2026-12-15 | [Original receipt](https://github.com/2strongtrainers-art/Nicholas-AI-OS/blob/3527fdadc3c62765bf60dcbc8e299d6f51efed70/swarm/results/2026-12-15-hermes-scoped-acceptance/RESULT.md) at 14:01 UTC. Factual review failed. Workers KV is [eventually consistent](https://developers.cloudflare.com/kv/concepts/how-kv-works/). Await a separate verified recheck. |
+| Chief (ChatGPT) | Report reviewed | 2026-12-15 | [Chief response](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/249#issuecomment-7737862577). Daily briefing completed Dec 14. Automatic processing of the new result remains unverified. |
 
 ## Active workstreams
 
@@ -51,12 +51,12 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 ## Open decisions for the panel
 
 1. **Chief migration path** — check the owning account's retirement notice and available private plugin or Project route. Verify normal work and the existing schedules before switching.
-2. **Scoped-key fix** — Nick's Cloudflare glance: is `MUSE_HERMES_KEY` present and deployed on the switchboard Worker? (Checklist has the exact path.)
+2. **Correction follow-up** — verify pickup method and the new result for `kv-correction-20261215`. Preserve existing credentials and the single VM runner.
 3. **MacBook pairing** — Nick signs into the Muse Mac app with his phone-number account; Phil verifies the device pairs and can take render jobs.
 4. **Panel review slot** — confirm Sunday review time; first brief due the Sunday after the Chief checks in.
 5. **Open PRs awaiting Nick's merge word** — #227 (Chief 48-hour handoff), #223 (Hermes follow-up acknowledgment). Panel system PR joins them; nothing merges without Nick.
 
 ## Disputed / stale items
 
-- Chief's unattended status remains unverified. Check the intended briefing schedule and the receiver's output before changing that status.
+- The scheduled briefing has a completed run. Owner viewing and automatic acknowledgment of a corrected result remain separate checks.
 - The interactive Chief disagrees with blanket schedule recreation and with assuming custom Action parity. The panel response records the evidence and leaves the migration choice with Nick.
