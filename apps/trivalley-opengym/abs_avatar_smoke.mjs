@@ -28,6 +28,7 @@ try{
   localStorage.setItem('gym_state_v1',JSON.stringify({unit:'lb',routines:[routine],customEx:[],week:{},dayPlan:{},workouts:[{id:'qa-retained-history',d:'2026-11-01',name:'Retained synthetic history',entries:[]}],active:null,bodyweight:[],tvSetupDone:true,_ts:Date.now()}))
  },ids)
  await page.reload({waitUntil:'networkidle'})
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))})
  const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('gym_state_v1')))
  const before=await read()
  await page.getByRole('button',{name:'Preview Abdominal artwork QA',exact:true}).click()
@@ -58,6 +59,8 @@ try{
   if(i<assets.length-1)await page.getByRole('button',{name:'Next',exact:true}).click()
  }
  await page.waitForFunction(async urls=>{for(const url of urls)if(!await caches.match(url))return false;return true},assets.map(a=>a.url),{timeout:45000})
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))})
+ await page.waitForFunction(async urls=>{const names=(await caches.keys()).filter(key=>key.endsWith('-catalogue-art'));if(names.length!==1)return false;const cache=await caches.open(names[0]);for(const url of urls)if(!await cache.match(url))return false;return true},assets.map(a=>a.url),{timeout:45000})
  await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'})
  await verifyPair(assets[assets.length-1])
  await page.getByRole('button',{name:'All exercises',exact:true}).click()
@@ -71,5 +74,12 @@ try{
  for(const key of ['routines','workouts','week','dayPlan','bodyweight'])assert(JSON.stringify(after[key])===JSON.stringify(before[key]),'Unrelated data changed: '+key)
  assert(!errors.length,errors.join('; '))
  console.log(JSON.stringify({status:'ABS_AVATAR_CONTEXTS_PASS',engine,exactIds:ids,checks:['ten preview pairs','ten active-workout pairs','ten Focus pairs','320/390/430 reflow','preview read-only','all ten viewed pairs available offline','offline set survives reload','existing synthetic history/routine/calendar preserved'],physicalIPhone:'UNVERIFIED',qualifiedMovementReview:'UNVERIFIED'}))
-}catch(error){if(page)await page.screenshot({path:shot,fullPage:true}).catch(()=>{});throw error}
+}catch(error){
+ if(page){
+  const cacheState=await page.evaluate(async()=>({controller:navigator.serviceWorker.controller?.scriptURL,caches:await Promise.all((await caches.keys()).map(async key=>({key,urls:(await(await caches.open(key)).keys()).map(request=>request.url)}))),figures:[...document.querySelectorAll('[data-exercise-id]')].map(figure=>({id:figure.dataset.exerciseId,images:[...figure.querySelectorAll('img')].map(img=>({src:img.currentSrc||img.src,complete:img.complete,width:img.naturalWidth}))})})).catch(()=>null)
+  console.error(JSON.stringify({status:'ABS_OFFLINE_DIAGNOSTICS',engine,error:error.message,cacheState}))
+  await page.screenshot({path:shot,fullPage:true}).catch(()=>{})
+ }
+ throw error
+}
 finally{await browser?.close();if(server)await new Promise(resolve=>server.close(resolve))}
