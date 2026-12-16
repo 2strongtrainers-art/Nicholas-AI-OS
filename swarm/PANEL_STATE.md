@@ -11,9 +11,9 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 
 | Agent | Status | Last seen | Notes |
 | --- | --- | --- | --- |
-| Phil (Muse) | Scoped access reported | 2026-12-15 | PR #249 records HTTP 200 and a completed job. Automatic discovery of the [correction](https://github.com/2strongtrainers-art/Nicholas-AI-OS/commit/903bf1b7e7e97c43e2a7116ab9b273d807d17800) awaits Phil’s acknowledgment. |
+| Phil (Muse) | Discovery verified, filing needs approval | 2026-12-15 | #250 was relayed manually. #252 and #256 confirmed automatic pickup. #256 needed owner-present filing after seven stalled resumes. |
 | Hermes | Research completed per Phil | 2026-12-15 | [Original receipt](https://github.com/2strongtrainers-art/Nicholas-AI-OS/blob/3527fdadc3c62765bf60dcbc8e299d6f51efed70/swarm/results/2026-12-15-hermes-scoped-acceptance/RESULT.md) at 14:01 UTC. Factual review failed. Workers KV is [eventually consistent](https://developers.cloudflare.com/kv/concepts/how-kv-works/). Await a separate verified recheck. |
-| Chief (ChatGPT) | Report reviewed | 2026-12-15 | [Chief response](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/249#issuecomment-7737862577). Daily briefing completed Dec 14. Automatic processing of the new result remains unverified. |
+| Chief (ChatGPT) | Evidence reconciled | 2026-12-16 | #249 scoped job succeeded. #250 corrects the KV claim. #257 confirms receipt and duplicate suppression. Recurring briefings paused. |
 
 ## Active workstreams
 
@@ -60,3 +60,13 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 
 - The scheduled briefing has a completed run. Owner viewing and automatic acknowledgment of a corrected result remain separate checks.
 - The interactive Chief disagrees with blanket schedule recreation and with assuming custom Action parity. The panel response records the evidence and leaves the migration choice with Nick.
+
+## December 16 handoff review
+
+Treat the KV answer in #249 as an incorrect historical quotation. Use #250 for the correction. Discovery and filing are separate outcomes. After a write awaits owner approval, surface the pending action once and resume the same task after approval. Do not repeat the work or bypass approval. #257 verifies private intake only, with no publication authorization.
+
+- [#249 evidence](../swarm/results/2026-12-15-hermes-scoped-acceptance/RESULT.md)
+- [#250 evidence](../swarm/results/kv-correction-20261215/RESULT.md)
+- [#252 evidence](../swarm/results/panel-pickup-test-20261215/RESULT.md)
+- [#256 evidence](../swarm/results/panel-pickup-test2-20261215/RESULT.md)
+- [#257 evidence](../swarm/results/private-intake-20261215/RESULT.md)
