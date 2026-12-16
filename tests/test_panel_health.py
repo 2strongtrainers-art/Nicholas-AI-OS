@@ -67,6 +67,16 @@ class PanelHealthTests(unittest.TestCase):
         self.write("swarm/tasks/legacy.md", "Old task with no explicit ID.")
         self.assertEqual(len(audit(self.root, NOW)["handoffs"]), 1)
 
+    def test_plain_path_must_be_exact(self):
+        ident = "intake-receipt-20261208"
+        rel = f"swarm/results/{ident}/RESULT.md"
+        self.write(rel, ident)
+        for path, expected in [(rel, "RESULT_PRESENT_REVIEW_REQUIRED"),
+                               (rel + ".bak", "EXACT_RESULT_PATH_UNSPECIFIED"),
+                               ("other/" + rel, "EXACT_RESULT_PATH_UNSPECIFIED")]:
+            self.write("swarm/tasks/intake.md", f"Task ID `{ident}`. File {path} via branch.")
+            self.assertEqual(audit(self.root, NOW)["handoffs"][0]["status"], expected)
+
     def test_missing_seat_unknown(self):
         self.write("swarm/PANEL_STATE.md", "## Agent status\n")
         self.assertTrue(all(a["report_freshness"] == "UNKNOWN" for a in audit(self.root, NOW)["agents"]))

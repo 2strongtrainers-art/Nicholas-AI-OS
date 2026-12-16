@@ -62,7 +62,7 @@ def audit(root, now):
             raise ValueError("duplicate explicit task ID")
         seen.add(ident)
         rel = f"swarm/results/{ident}/RESULT.md"
-        if f"`{rel}`" not in spec:
+        if not re.search(r"(?:^|[\s`(])" + re.escape(rel) + r"(?=$|[\s`),;]|\.(?:\s|$))", spec):
             status = "EXACT_RESULT_PATH_UNSPECIFIED"
         else:
             result = root / rel

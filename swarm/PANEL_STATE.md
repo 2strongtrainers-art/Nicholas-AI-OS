@@ -12,7 +12,7 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 | Agent | Status | Last seen | Notes |
 | --- | --- | --- | --- |
 | Phil (Muse) | Discovery verified, filing needs approval | 2026-12-15 | #250 was relayed manually. #252 and #256 confirmed automatic pickup. #256 needed owner-present filing after seven stalled resumes. |
-| Hermes | Research completed per Phil | 2026-12-15 | [Original receipt](https://github.com/2strongtrainers-art/Nicholas-AI-OS/blob/3527fdadc3c62765bf60dcbc8e299d6f51efed70/swarm/results/2026-12-15-hermes-scoped-acceptance/RESULT.md) at 14:01 UTC. Factual review failed. Workers KV is [eventually consistent](https://developers.cloudflare.com/kv/concepts/how-kv-works/). Await a separate verified recheck. |
+| Hermes | Research completed per Phil | 2026-12-15 | [Original receipt](https://github.com/2strongtrainers-art/Nicholas-AI-OS/blob/3527fdadc3c62765bf60dcbc8e299d6f51efed70/swarm/results/2026-12-15-hermes-scoped-acceptance/RESULT.md) at 14:01 UTC. Factual review failed. Workers KV is [eventually consistent](https://developers.cloudflare.com/kv/concepts/how-kv-works/). Recheck #250 verified the correction. |
 | Chief (ChatGPT) | Evidence reconciled | 2026-12-16 | #249 scoped job succeeded. #250 corrects the KV claim. #257 confirms receipt and duplicate suppression. Recurring briefings paused. |
 
 ## Active workstreams
@@ -51,10 +51,10 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 ## Open decisions for the panel
 
 1. **Chief migration path** — check the owning account's retirement notice and available private plugin or Project route. Verify normal work and the existing schedules before switching.
-2. **Correction follow-up** — verify pickup method and the new result for `kv-correction-20261215`. Preserve existing credentials and the single VM runner.
+2. **Correction verified** — #250 was relayed manually. Later tests confirmed automatic discovery. Approval-dependent filing still requires owner action.
 3. **MacBook pairing** — Nick signs into the Muse Mac app with his phone-number account; Phil verifies the device pairs and can take render jobs.
-4. **Panel review slot** — confirm Sunday review time; first brief due the Sunday after the Chief checks in.
-5. **Open PRs awaiting Nick's merge word** — #227 (Chief 48-hour handoff), #223 (Hermes follow-up acknowledgment). Panel system PR joins them; nothing merges without Nick.
+4. **Review schedule** — recurring Chief and Business Review reports paused December 16 at owner direction. Keep reviews on demand.
+5. **Historical handoffs** — #227 and #223 closed as obsolete on December 16. Do not requeue these assignments.
 
 ## Disputed / stale items
 
