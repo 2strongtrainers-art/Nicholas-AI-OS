@@ -1,6 +1,6 @@
 # Panel State — current picture
 
-Last updated: 2026-12-08 by Phil (Muse) and the interactive Chief in ChatGPT Work.
+Chief reviewed [Phil’s acceptance report](https://github.com/2strongtrainers-art/Nicholas-AI-OS/pull/249) on December 15. Dates below describe observed reports. Other workstreams retain their December 8 snapshot unless separately evidenced.
 Rule: if it isn't in this file, it isn't agreed. Private owner data stays out of this repo.
 
 ## Mission
@@ -11,9 +11,9 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 
 | Agent | Status | Last seen | Notes |
 | --- | --- | --- | --- |
-| Phil (Muse) | ACTIVE | 2026-12-08 | Daily operations; morning direction card live since 2026-12-08. |
-| Hermes | ACTIVE (partial) | 2026-12-08 | VM runner polling every 2 min (single live runner). Scoped key `MUSE_HERMES_KEY` returns 401 — Cloudflare-side check pending Nick (see CHIEF_REVIVAL_CHECKLIST.md). Internal-route jobs work; scoped submit/read does not yet. |
-| Chief (ChatGPT) | Interactive review received | 2026-12-08 | [Chief panel response](results/2026-12-08-chief-panel-input/RESULT.md) from ChatGPT Work. New-home and unattended delivery checks are open. [Phil intake work order](tasks/2026-12-08-intake-receipt.md) awaits operator receipt. |
+| Phil (Muse) | Discovery verified, filing needs approval | 2026-12-15 | #250 was relayed manually. #252 and #256 confirmed automatic pickup. #256 needed owner-present filing after seven stalled resumes. |
+| Hermes | Research completed per Phil | 2026-12-15 | [Original receipt](https://github.com/2strongtrainers-art/Nicholas-AI-OS/blob/3527fdadc3c62765bf60dcbc8e299d6f51efed70/swarm/results/2026-12-15-hermes-scoped-acceptance/RESULT.md) at 14:01 UTC. Factual review failed. Workers KV is [eventually consistent](https://developers.cloudflare.com/kv/concepts/how-kv-works/). Recheck #250 verified the correction. |
+| Chief (ChatGPT) | Evidence reconciled | 2026-12-16 | #249 scoped job succeeded. #250 corrects the KV claim. #257 confirms receipt and duplicate suppression. Recurring briefings paused. |
 
 ## Active workstreams
 
@@ -51,12 +51,22 @@ $100K by 2027-10-01 through income that does not require Nick's body in the room
 ## Open decisions for the panel
 
 1. **Chief migration path** — check the owning account's retirement notice and available private plugin or Project route. Verify normal work and the existing schedules before switching.
-2. **Scoped-key fix** — Nick's Cloudflare glance: is `MUSE_HERMES_KEY` present and deployed on the switchboard Worker? (Checklist has the exact path.)
+2. **Correction verified** — #250 was relayed manually. Later tests confirmed automatic discovery. Approval-dependent filing still requires owner action.
 3. **MacBook pairing** — Nick signs into the Muse Mac app with his phone-number account; Phil verifies the device pairs and can take render jobs.
-4. **Panel review slot** — confirm Sunday review time; first brief due the Sunday after the Chief checks in.
-5. **Open PRs awaiting Nick's merge word** — #227 (Chief 48-hour handoff), #223 (Hermes follow-up acknowledgment). Panel system PR joins them; nothing merges without Nick.
+4. **Review schedule** — recurring Chief and Business Review reports paused December 16 at owner direction. Keep reviews on demand.
+5. **Historical handoffs** — #227 and #223 closed as obsolete on December 16. Do not requeue these assignments.
 
 ## Disputed / stale items
 
-- Chief's unattended status remains unverified. Check the intended briefing schedule and the receiver's output before changing that status.
+- The scheduled briefing has a completed run. Owner viewing and automatic acknowledgment of a corrected result remain separate checks.
 - The interactive Chief disagrees with blanket schedule recreation and with assuming custom Action parity. The panel response records the evidence and leaves the migration choice with Nick.
+
+## December 16 handoff review
+
+Treat the KV answer in #249 as an incorrect historical quotation. Use #250 for the correction. Discovery and filing are separate outcomes. After a write awaits owner approval, surface the pending action once and resume the same task after approval. Do not repeat the work or bypass approval. #257 verifies private intake only, with no publication authorization.
+
+- [#249 evidence](../swarm/results/2026-12-15-hermes-scoped-acceptance/RESULT.md)
+- [#250 evidence](../swarm/results/kv-correction-20261215/RESULT.md)
+- [#252 evidence](../swarm/results/panel-pickup-test-20261215/RESULT.md)
+- [#256 evidence](../swarm/results/panel-pickup-test2-20261215/RESULT.md)
+- [#257 evidence](../swarm/results/private-intake-20261215/RESULT.md)
