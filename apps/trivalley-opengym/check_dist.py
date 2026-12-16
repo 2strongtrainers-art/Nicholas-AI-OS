@@ -450,6 +450,8 @@ self.addEventListener('fetch', event => {
     if (event.request.mode === 'navigate') {
       try {
         const response = await fetch(event.request);
+        // Some browsers return a synthetic network error instead of rejecting.
+        if (response.type === 'error') throw new Error('Offline navigation');
         if (response.ok) await cache.put('./index.html', response.clone());
         return response;
       } catch {

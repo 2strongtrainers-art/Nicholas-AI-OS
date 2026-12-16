@@ -8,7 +8,7 @@ const template = source.split('worker = """')[1].split('""" %')[0]
 const required = ['./', './index.html', './bundle.js', './manifest.json', './cover.webp']
 const optional = ['./optional-language.js', 'https://media.example.test/poster.webp']
 
-function fixture(failedAsset) {
+function fixture(failedAsset, navigation) {
   const values = ['fixture', JSON.stringify(required), JSON.stringify(optional), JSON.stringify([optional[1]]), '[]']
   let value = 0
   const worker = template.replace(/%s/g, () => values[value++])
@@ -34,6 +34,7 @@ function fixture(failedAsset) {
     caches: { async open() { return cache } },
     fetch: async request => {
       networkFetches++
+      if (request.mode === 'navigate') return navigation()
       if (request.url === optional[1]) return {ok:false,type:'opaque',clone() {return this}}
       return new Response('downloaded optional asset', {status: 200})
     },
@@ -46,6 +47,11 @@ function fixture(failedAsset) {
   vm.runInNewContext(worker, context)
   return {
     async install() { listeners.install({waitUntil(promise) { installPromise = promise }}); await installPromise },
+    async navigate() {
+      const request = {method:'GET',url:'https://app.example.test/',mode:'navigate'}
+      listeners.fetch({request,respondWith(promise) {fetchPromise = promise}})
+      return fetchPromise
+    },
     async fetchOptional() {
       const request = {method:'GET',url:'https://app.example.test/optional-language.js',mode:'cors'}
       listeners.fetch({request,respondWith(promise) {fetchPromise = promise}})
@@ -104,4 +110,18 @@ test('unlisted cross-origin images stay outside the service-worker cache', async
   assert.equal(result.response, undefined)
   assert.equal(result.cached, false)
   assert.equal(result.networkFetches, 0)
+})
+
+test('offline reload restores the installed shell for both network error paths', async () => {
+  for (const request of [() => { throw new TypeError('offline') }, () => Response.error()]) {
+    const app = fixture(undefined, request)
+    await app.install()
+    assert.equal(await (await app.navigate()).text(), 'cached')
+  }
+})
+
+test('online navigation retains the server response and does not hide a 404', async () => {
+  const app = fixture(undefined, () => new Response('missing', {status:404}))
+  await app.install()
+  assert.equal((await app.navigate()).status, 404)
 })

@@ -115,9 +115,12 @@ test('Press captions and close-grip row instructions match the revised image seq
   assert.equal(movementFor('custom-0313'),null)
 })
 
-test('Latest batch binds six reviewed catalogue IDs to valid disjoint image regions and exact equipment',()=>{
+test('Archived verified batch binds six reviewed catalogue IDs to valid disjoint image regions and exact equipment',()=>{
  const progress=JSON.parse(fs.readFileSync(new URL('./artwork-progress.json',import.meta.url)))
  const ids=['0404','1379','0401','0381','0410','0375']
+ const receipt=progress.previousBatches.find(batch=>batch.id==='nick-catalogue-20261120-04')
+ assert.equal(receipt?.status,'DEPLOYED_LIVE_BROWSER_VERIFIED')
+ assert.deepEqual(receipt.exactIds,ids)
  assert.equal(ids.length,6);assert.equal(new Set(ids).size,6)
  const regions=new Set()
  for(const id of ids){
