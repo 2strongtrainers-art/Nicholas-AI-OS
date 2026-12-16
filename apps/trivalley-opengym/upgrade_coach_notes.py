@@ -18,6 +18,7 @@ edit('src/components/Media.jsx', "import Icon from './Icon.jsx'", "import Icon f
 edit('src/components/Media.jsx', '{instructions && <ol className="tv-steps">{movementReferenceFor(ex).steps.map((step,i) => <li key={i}>{step}</li>)}</ol>}', '{instructions && <CoachNotes ex={ex} />}')
 edit('src/sheets.jsx', "import { useEffect, useRef, useState", "import { coachNotesFor } from './lib/tv-coach-notes.js'\nimport CoachNotes from './components/CoachNotes.jsx'\nimport { useEffect, useRef, useState")
 edit('src/sheets.jsx', "    {instrFor(ex).length > 0 &&<>", "    {coachNotesFor(ex) && <CoachNotes ex={ex} />}\n    {!coachNotesFor(ex) && instrFor(ex).length > 0 &&<>")
+edit('src/sheets.jsx', '!INSTR_LANGS.includes(getLang())', '(ex.tvReviewedCopy || !INSTR_LANGS.includes(getLang()))')
 edit('src/components/WorkoutPoster.jsx', "import MovementIllustration from './MovementIllustration.jsx'", "import MovementIllustration from './MovementIllustration.jsx'\nimport CoachNotes from './CoachNotes.jsx'\nimport { coachNotesFor } from '../lib/tv-coach-notes.js'")
 edit('src/components/WorkoutPoster.jsx', '{steps.length ? <ol>{steps.map((step, i) => <li key={i}>{step}</li>)}</ol> :', '{coachNotesFor(ex) ? <CoachNotes ex={ex} /> : steps.length ? <ol>{steps.map((step, i) => <li key={i}>{step}</li>)}</ol> :')
 edit('src/views/Library.jsx', "import {useEffect, useRef, useState}", "import { ESSENTIAL_IDS } from '../lib/tv-coach-notes.js'\nimport {useEffect, useRef, useState}")
@@ -28,7 +29,7 @@ edit('src/views/Library.jsx', '    <div className="tv-library-search">', '''    
       <summary>Start with my 16 core movements</summary>
       <p>I’ve grouped the 16 movements from the 3-Day Muscle Split so you can learn one at a time. Each has an illustration and my setup, movement and easier-option notes.</p>
       <button type="button" className="btn" onClick={() => changeMode('essentials')}>Show the main 16 movements</button>
-      <p className="small muted">The full catalogue contains 1,324 written exercise references. Only these 16 have generated likeness illustrations; they are not recorded demonstrations.</p>
+      <p className="small muted">The full catalogue contains 1,324 exercise references. Generated likeness illustrations show selected movement positions, with written guidance available for every entry.</p>
     </details>
     <div className="tv-library-search">''')
 edit('src/sheets.jsx', '    {!isCardio(ex) && <OneRM ex={ex} />}','')

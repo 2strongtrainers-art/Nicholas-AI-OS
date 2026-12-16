@@ -49,12 +49,14 @@ if (!base) {
 try {
   const release = await (await fetch(base+'tv-release.json')).json()
   const staged = release.movementIllustrations.filter(asset => asset.review?.movement?.startsWith('operator-reviewed against the exact catalogue demonstration') && !batch9Ids.has(asset.id) && !batch10Ids.has(asset.id) && !batch11Ids.has(asset.id) && !batch12Ids.has(asset.id) && !batch13Ids.has(asset.id) && !batch14Ids.has(asset.id) && !batch15Ids.has(asset.id) && !batch16Ids.has(asset.id) && !batch17Ids.has(asset.id) && !batch18Ids.has(asset.id) && !batch19Ids.has(asset.id) && !batch20Ids.has(asset.id) && !batch21Ids.has(asset.id) && !batch22Ids.has(asset.id) && !batch23Ids.has(asset.id) && !batch24Ids.has(asset.id) && !batch25Ids.has(asset.id) && !batch26Ids.has(asset.id) && !batch27Ids.has(asset.id) && !batch28Ids.has(asset.id) && !batch29Ids.has(asset.id))
+  const ownerCards = release.movementIllustrations.filter(asset => asset.releaseBatch === 'owner-20261214')
+  assert.equal(ownerCards.length,411)
   const held = []
   assert.equal(staged.length,200)
   const ids = new Set(release.movementIllustrations.map(x => x.id))
-  assert.equal(ids.size, 63 + staged.length + batch9Ids.size + batch10Ids.size + batch11Ids.size + batch12Ids.size + batch13Ids.size + batch14Ids.size + batch15Ids.size + batch16Ids.size + batch17Ids.size + batch18Ids.size + batch19Ids.size + batch20Ids.size + batch21Ids.size + batch22Ids.size + batch23Ids.size + batch24Ids.size + batch25Ids.size + batch26Ids.size + batch27Ids.size + batch28Ids.size + batch29Ids.size)
+  assert.equal(ids.size, 63 + staged.length + batch9Ids.size + batch10Ids.size + batch11Ids.size + batch12Ids.size + batch13Ids.size + batch14Ids.size + batch15Ids.size + batch16Ids.size + batch17Ids.size + batch18Ids.size + batch19Ids.size + batch20Ids.size + batch21Ids.size + batch22Ids.size + batch23Ids.size + batch24Ids.size + batch25Ids.size + batch26Ids.size + batch27Ids.size + batch28Ids.size + batch29Ids.size + ownerCards.length)
   assert(repairedIds.every(id => ids.has(id)), 'A repaired card is missing from the release')
-  const assets = [...staged, ...[...batch12Ids, ...batch13Ids, ...batch14Ids, ...batch15Ids, ...batch16Ids, ...batch17Ids, ...batch18Ids, ...batch19Ids, ...batch20Ids,...batch21Ids, ...batch22Ids, ...batch23Ids, ...batch24Ids, ...batch25Ids, ...batch26Ids, ...batch27Ids, ...batch28Ids, ...batch29Ids].map(id => release.movementIllustrations.find(a => a.id === id))]
+  const assets = [...ownerCards, ...staged, ...[...batch12Ids, ...batch13Ids, ...batch14Ids, ...batch15Ids, ...batch16Ids, ...batch17Ids, ...batch18Ids, ...batch19Ids, ...batch20Ids,...batch21Ids, ...batch22Ids, ...batch23Ids, ...batch24Ids, ...batch25Ids, ...batch26Ids, ...batch27Ids, ...batch28Ids, ...batch29Ids].map(id => release.movementIllustrations.find(a => a.id === id))]
   assert(assets.every(Boolean), 'A Batch 12 through 21 card is missing from the release')
   const src = asset => asset.url || './'+asset.path
   const absolute = asset => new URL(src(asset),base).href
@@ -110,7 +112,9 @@ try {
     await img.scrollIntoViewIfNeeded()
     await img.evaluate(e => e.decode())
     assert.equal(new URL(await img.getAttribute('src'),base).href,absolute(asset))
-    assert.deepEqual(await figure.locator('.tv-movement-phases strong').allTextContents(),['START','FINISH'])
+    const phases = asset.phaseLabels || [asset.leftLabel,asset.rightLabel]
+    const headings = phases.length === 2 ? ['START','FINISH'] : phases.length === 3 ? ['START','MIDDLE','FINISH'] : phases.map((_,i) => 'STEP '+(i+1))
+    assert.deepEqual(await figure.locator('.tv-movement-phases strong').allTextContents(),headings)
     assert.deepEqual(
       await img.evaluate(e=>[e.naturalWidth,e.naturalHeight]),
       [asset.width,asset.height],

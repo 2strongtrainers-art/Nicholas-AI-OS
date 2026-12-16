@@ -329,14 +329,29 @@ for ident, asset in batch29_art.items():
         raise SystemExit('Invalid Batch 29 artwork metadata for ' + ident)
 catalogue_art.update(batch29_art)
 
+owner_art = json.loads(subprocess.run(
+    ['node', '--input-type=module', '-e', "import {OWNER_APPROVED_CATALOGUE_ART as x} from './apps/trivalley-opengym/tv-catalogue-art-owner-20261214.mjs'; console.log(JSON.stringify(x))"],
+    check=True, capture_output=True, text=True).stdout)
+if len(owner_art) != 411 or set(owner_art) & (set(catalogue_art) | {a['id'] for a in movement_manifest['assets']}):
+    raise SystemExit('Owner release must add 411 reviewed distinct exercise IDs')
+for ident, asset in owner_art.items():
+    if (asset['id'] != ident or not re.fullmatch(r'[0-9]{4}', ident)
+            or not re.fullmatch(r'https://static\.wixstatic\.com/media/[A-Za-z0-9_~.-]+\.webp', asset['url'])
+            or not re.fullmatch(r'[0-9a-f]{64}', asset['sha256'])
+            or asset['width'] != 1024 or asset['height'] != 688 or not 0 < asset['bytes'] < 2000000
+            or not 2 <= len(asset['phaseLabels']) <= 4 or len(asset['steps']) != 3
+            or asset.get('reviewedCopy') is not True):
+        raise SystemExit('Invalid approved owner artwork or movement copy for ' + ident)
+catalogue_art.update(owner_art)
+
 illustrated_count = len(movement_manifest['assets']) + len(catalogue_art)
-(dist / 'tv-catalogue-art-batch2.json').write_text(json.dumps({'batch':'20261121-reviewed-core-200','assets':list(catalogue_art.values())}, indent=2))
+(dist / 'tv-catalogue-art-batch2.json').write_text(json.dumps({'batch':'20261121-reviewed-core-200','assets':list(catalogue_art.values())}, separators=(',', ':')))
 source_sha = os.environ.get("GITHUB_SHA", "")
 if source_sha and not re.fullmatch(r"[0-9a-f]{40}", source_sha):
     raise SystemExit("Invalid source commit identifier")
 release = {
     "product": "TriValley FIT",
-    "version": "5.49.1",
+    "version": "5.51.0",
     "sourceCommit": source_sha or "local-unversioned",
     "upstreamCommit": "678bf5bf10446e8997a77d43e89c9b2721d8d0fc",
     "mainScript": entry_js[0],
@@ -350,9 +365,11 @@ release = {
     "backend": "disabled",
     "features": ["422 additional exact-ID catalogue illustrations including 200 reviewed core references with on-demand offline caching", "corrected one-arm barbell geometry and distinct rear-delt raise/row references", "corrected standing cable crunch mechanics and varied natural facial expressions", "four owner-authorized illustrated short-session presets with blended TRX and dumbbell likeness styles and separate side logging","five original Learn guides, user-label protein portions and three bodyweight workout posters with eight reviewed generated Nick likeness references", "first-workout guide, question-led calculators with practical interpretation and recommended Main 16 default", "explicit main-16 equipment substitutions with performed-set and fresh-load safeguards", "per-equipment lifting weight conventions and next-step guidance", "user-reviewed feedback drafts without attached workout records", "13 original local calculators with formula sources and four labelled external resources", "main sixteen exercise collection and first-person setup/do/avoid/scale coaching notes", "complete catalogue integrity audit and corrected degree labels", "polished program and session briefs", "seven-day activity card with separate partial-workout and recorded rep-improvement counts", "one reviewed training-day setup, returning-user guidance and reserved navigation/timer space", "client-focused header, Settings-only healthy storage details and compact guided setup", "reviewed program setup, explicit calendar changes and iPhone installation/backup help", "first-user audit fixes: unit lock, dialog focus, partial sessions, timer recovery, typo suggestions", "optional one-time Stripe support link", "direct all-exercise lifting-weight and rep entry", "logging before optional illustrations", "body-weight shortcuts", "compact technique cues", "native session guidance", "record-based progress", "truthful local save status", "explicit backup confirmation", "Onyx and Gold appearance", "interactive workout posters", "session start and finish timestamps", "poster set logging and timed holds", "local session notes", "ready-made Back/Biceps Chest/Triceps Legs program", "per-exercise rest timers", "explicit working-load selection", "program previews during active sessions", "explicit empty freestyle recovery", "owner-approved program covers", "history-based Continue my program", "program actions before long previews", "sixteen revised exercise illustrations with owner-approved likeness direction", "corrected neutral hammer-curl instructions"],
     "programCovers": cover_manifest['assets'],
-    "illustrationReview": {"display": "enabled", "reviewed": illustrated_count, "pending": 0, "likenessDirection": "owner-approved avatar face alongside Nick Style 3; prior deployed art preserved", "scope": "operator visual review; generated illustrations, not recorded demonstrations; qualified movement and physical iPhone review unverified"},
+    "illustrationReview": {"display": "enabled", "reviewed": illustrated_count, "pending": 0, "likenessDirection": "owner-approved generated likeness direction; prior deployed art preserved", "scope": "operator visual review; generated illustrations, not recorded demonstrations; qualified movement and physical iPhone review unverified"},
     "movementIllustrations": movement_manifest['assets'] + list(catalogue_art.values()),
     "catalogueIllustrated": illustrated_count,
+    "ownerApprovedCardIds": list(owner_art),
+    "reviewedMovementCopyIds": list(owner_art),
     "structuredCoachingIds": [a['id'] for a in movement_manifest['assets']] + [ident for ident, asset in catalogue_art.items() if asset.get('coaching')],
     "catalogueQueued": 1324 - illustrated_count,
     "portraitSha256": hashlib.sha256((dist / "assets/tv-coach-portrait.webp").read_bytes()).hexdigest(),
@@ -363,12 +380,12 @@ release["features"][0] = f"{illustrated_count} exact-ID catalogue illustrations 
 release["features"].insert(1, "opt-in one-set quick logging, user-reviewed coaching check-in drafts and read-only saved-backup integrity checks")
 if release["portraitSha256"] != "ef1b3e6367cf189731f9d26abb4dd73971391717a1e0e370614ba114b50c03b8":
     raise SystemExit("Approved coach portrait checksum mismatch")
-(dist / "tv-release.json").write_text(json.dumps(release, indent=2) + "\n")
+(dist / "tv-release.json").write_text(json.dumps(release, separators=(',', ':')) + "\n")
 bodyweight_release = json.loads(subprocess.run(
     ['node', '--input-type=module', '-e', "import {BODYWEIGHT_POSTER_ART as x} from './apps/trivalley-opengym/tv-bodyweight-art.mjs'; console.log(JSON.stringify(x))"],
     check=True, capture_output=True, text=True).stdout)
 release['bodyweightPosterIllustrations'] = [dict(id=ident, **a) for ident,a in bodyweight_release.items()]
-(dist / 'tv-release.json').write_text(json.dumps(release, indent=2) + '\n')
+(dist / 'tv-release.json').write_text(json.dumps(release, separators=(',', ':')) + '\n')
 core = ["./", "./index.html", "./tv-release.json", "./manifest.json", "./icon-192.png",
         "./icon-512.png", "./trivalley-exercise.svg", "./trivalley-triquetra.png", "./assets/tv-coach-portrait.webp",
         "./" + entry_js[0], "./" + entry_css[0]]
@@ -395,7 +412,7 @@ for ident, a in bodyweight_art.items():
 art_urls += sorted(a['url'] for a in bodyweight_art.values())
 extras += art_urls
 catalogue_urls = sorted(set(a['url'] for a in catalogue_art.values()))
-fingerprint = hashlib.sha256(("|".join(assets) + bundle[:500] + "|".join(hashlib.sha256((dist / path).read_bytes()).hexdigest() for path in icon_files)).encode()).hexdigest()[:12]
+fingerprint = hashlib.sha256(("bounded-core-install-v2|" + "|".join(assets) + bundle[:500] + hashlib.sha256((dist / "tv-release.json").read_bytes()).hexdigest() + "|".join(hashlib.sha256((dist / path).read_bytes()).hexdigest() for path in icon_files)).encode()).hexdigest()[:12]
 worker = """
 const CACHE = 'trivalley-open-gym-v2-%s';
 const MEDIA_CACHE = CACHE + '-catalogue-art';
@@ -407,8 +424,14 @@ const CATALOGUE_URLS = %s;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(CORE);
-    await Promise.allSettled(EXTRAS.map(file => cache.add(file)));
+    // The public host can throttle a fresh browser's simultaneous asset requests.
+    // Every required asset still must cache successfully before installation succeeds.
+    for (let offset = 0; offset < CORE.length; offset += 2) {
+      await cache.addAll(CORE.slice(offset, offset + 2));
+      if (offset + 2 < CORE.length) await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    // Optional files remain in the same on-demand fetch cache below. Eagerly
+    // fetching all languages and poster images here would create another burst.
     await self.skipWaiting();
   })());
 });
@@ -427,6 +450,8 @@ self.addEventListener('fetch', event => {
     if (event.request.mode === 'navigate') {
       try {
         const response = await fetch(event.request);
+        // Some browsers return a synthetic network error instead of rejecting.
+        if (response.type === 'error') throw new Error('Offline navigation');
         if (response.ok) await cache.put('./index.html', response.clone());
         return response;
       } catch {
@@ -437,7 +462,7 @@ self.addEventListener('fetch', event => {
     if (cached) return cached;
     try {
       const response = await fetch(event.request);
-      if (response.ok || (catalogueMedia && response.type === 'opaque')) {
+      if (response.ok || (ART_URLS.includes(event.request.url) && response.type === 'opaque')) {
         await cache.put(event.request, response.clone());
         if (catalogueMedia) {
           const keys = await cache.keys();

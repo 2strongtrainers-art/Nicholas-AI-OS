@@ -8,6 +8,10 @@ export default function MovementIllustration({ ex, collapsible = false, poster =
   const [failed, setFailed] = useState(null)
   const asset = movementFor(ex)
   if (!asset) return null
+  const phases = asset.phaseLabels || [asset.leftLabel, asset.rightLabel]
+  const phaseHeadings = phases.length === 2 ? ['START', 'FINISH']
+    : phases.length === 3 ? ['START', 'MIDDLE', 'FINISH']
+    : phases.map((_, i) => 'STEP ' + (i + 1))
   const src = asset.url || './' + asset.path
   const crop = asset.cropHeight
   const imgStyle = crop ? {
@@ -19,7 +23,7 @@ export default function MovementIllustration({ ex, collapsible = false, poster =
   const figure = <figure className={'tv-movement-figure' + (poster ? ' tv-movement-poster' : '')}
       data-testid="tv-movement-figure" data-exercise-id={asset.id}>
     {poster && <div className="tv-movement-poster-heading">
-      <strong>START & FINISH POSITIONS</strong>
+      <strong>{phases.length === 2 ? 'START & FINISH POSITIONS' : 'MOVEMENT SEQUENCE'}</strong>
       <span>Train with Nick · visual reference</span>
     </div>}
     {failed === src ? <p role="status">Illustration unavailable. Use the written technique cues below.</p>
@@ -27,14 +31,14 @@ export default function MovementIllustration({ ex, collapsible = false, poster =
           style={{position: 'relative', overflow: 'hidden', aspectRatio: asset.width / crop}}>
           {image}
         </div> : image}
-    <div className="tv-movement-phases" role="group" aria-label={'Start and finish positions for ' + asset.name}>
-      <span><strong>START</strong>{asset.leftLabel}</span>
-      <span><strong>FINISH</strong>{asset.rightLabel}</span>
+    <div className="tv-movement-phases" role="group" aria-label={'Movement positions for ' + asset.name}
+        style={{gridTemplateColumns: `repeat(${phases.length === 4 ? 2 : phases.length}, minmax(0, 1fr))`}}>
+      {phases.map((label, i) => <span key={i}><strong>{phaseHeadings[i]}</strong>{label.toUpperCase() === phaseHeadings[i] ? null : label}</span>)}
     </div>
     <figcaption>
       <span className="tv-movement-brand">TRIVALLEY.FIT · COACHED BY NICK KAPLAN</span>
       {!poster && <span className="tv-coach-cue"><strong>Technique cue</strong>{asset.steps[asset.steps.length - 1]}</span>}
-      <span>AI-generated likeness illustration · two positions, not a video. Return with control.</span>
+      <span>AI-generated likeness illustration · {phases.length === 2 ? 'two' : phases.length} positions, not a video. Return with control.</span>
       {failed !== src && !crop && !poster && <a href={src} target="_blank" rel="noopener noreferrer">
         View larger illustration<span className="sr-only"> for {asset.name} (opens a new tab)</span>
       </a>}

@@ -10,16 +10,23 @@ if(!url){const types={'.html':'text/html','.js':'text/javascript','.css':'text/c
 try{
  browser=await(engine==='webkit'?webkit:chromium).launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}: {})})
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message))
- const release=await(await context.request.get(url+'tv-release.json')).json()
+ const releaseResponse=await context.request.get(url+'tv-release.json')
+ const releaseText=await releaseResponse.text()
+ let release
+ try {release=JSON.parse(releaseText)} catch(error) {
+   console.error(JSON.stringify({status:'RELEASE_RESPONSE_DIAGNOSTICS',url:releaseResponse.url(),httpStatus:releaseResponse.status(),contentType:releaseResponse.headers()['content-type'],retryAfter:releaseResponse.headers()['retry-after'],requestId:releaseResponse.headers()['x-wix-request-id'],bodyPrefix:releaseText.slice(0,500),engine}))
+   throw error
+ }
  const artwork=release.bodyweightPosterIllustrations
  assert(artwork?.length===8&&new Set(artwork.map(a=>a.url)).size===8,'Eight distinct bodyweight likeness references missing from release')
  for(const a of artwork){const r=await context.request.get(a.url,{timeout:25000});assert(r.ok(),'Poster media request failed '+a.id);const raw=await r.body();assert(createHash('sha256').update(raw).digest('hex')===a.sha256,'Poster media digest differs '+a.id)}
- const checkNickImages=async()=>{assert(await page.getByTestId('tv-nick-art').count()===3,'Expected three exact Nick movement references');assert(await page.getByTestId('tv-poster-sketch').count()===0,'Superseded stick figures still rendered');assert(await page.getByTestId('tv-nick-art').locator('img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()}));return imgs.every(img=>img.complete&&img.naturalWidth===1200&&img.naturalHeight===800)}),'Poster images failed to decode')}
+ const checkNickImages=async()=>{assert(await page.getByTestId('tv-nick-art').count()===3,'Expected three exact Nick movement references');assert(await page.getByTestId('tv-poster-sketch').count()===0,'Superseded stick figures still rendered');assert(await page.getByTestId('tv-nick-art').locator('img').count()===3,'Expected three decoded Nick images, not fallback figures');assert(await page.getByTestId('tv-nick-art').locator('img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()}));return imgs.length===3&&imgs.every(img=>img.complete&&img.naturalWidth===1200&&img.naturalHeight===800)}),'Poster images failed to decode')}
  const go=async route=>{await page.goto(url+'#'+route,{waitUntil:'networkidle'});await page.locator('h1').first().waitFor()}
  const storage=()=>page.evaluate(()=>localStorage.getItem('gym_state_v1'))
  const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('gym_state_v1')))
  const a11y=async()=>{await page.addScriptTag({path:new URL('node_modules/axe-core/axe.min.js',import.meta.url).pathname});const findings=await page.evaluate(async()=>{const r=await axe.run('[data-testid="tv-learning"], [data-testid="tv-quick-posters"], [data-testid="tv-quick-poster-detail"]',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});return r.violations.map(x=>({id:x.id,impact:x.impact,nodes:x.nodes.length}))});assert(!findings.length,'New resource accessibility findings '+JSON.stringify(findings))}
  await go('/home');await page.evaluate(()=>localStorage.setItem('tv_daily_verse_enabled_v1','false'));await page.reload({waitUntil:'networkidle'})
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))})
  await page.getByRole('button',{name:'Library',exact:true}).click();await page.getByTestId('tv-resource-links').waitFor();const before=await storage()
  await page.getByTestId('tv-resource-links').getByRole('button').first().click();await page.getByTestId('tv-lesson-0').waitFor();await a11y()
  for(let i=0;i<5;i++){
