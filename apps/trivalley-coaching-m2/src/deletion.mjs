@@ -26,6 +26,9 @@ export function eraseClientState(store,actor,requestId,now=()=>new Date().toISOS
       resources.push(value.id);store.assignments.delete(key);counts.assignments++;
     }
   }
+  for(const [key,value] of store.habitEntries||[]){
+    if(value.orgId===orgId&&value.clientId===clientId)store.habitEntries.delete(key);
+  }
   for(const [key,value] of store.deletionRequests){
     if(value.orgId===orgId&&value.clientId===clientId)store.deletionRequests.delete(key);
   }

@@ -7,6 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.wixapis.com https://kszzvzysxwetwapbhzgy.supabase.co; form-action 'none'">
 <title>TriValley.fit | Private Training Companion</title>
+<link rel="stylesheet" href="/coach-heatmap.css">
 <style>
 :root{color-scheme:dark;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f2f4f7;background:radial-gradient(ellipse at 75% 0%,#24334a,#0b1423 54%,#060b13)}
@@ -77,13 +78,29 @@ a{color:#e8cea0;text-decoration-color:#9b7d51}footer{border-top:1px solid #34415
 </div><div class="row" style="margin-top:19px"><button id="refresh" class="secondary">Refresh</button><button id="logout" class="secondary">End this session</button></div>
 </section>
 <section class="card"><h2>My assigned programs</h2><div id="assignments" role="region" aria-live="polite"></div></section>
-<section class="card"><h2>Log a coached workout</h2>
+<section class="card mh-panel" id="heatmapPanel">
+<div class="mh-kicker">Training exposure · rolling 7 days</div>
+<div class="mh-head">
+<div><h2 class="mh-headline" data-hm-headline>Your training starts here.</h2><div class="mh-note" data-hm-completed>Choose a program below</div></div>
+<div class="mh-ring" data-hm-ring aria-label="Daily score not available"><div><b data-hm-score>—</b><small>/ 100</small></div></div></div>
+<p class="mh-note" data-hm-score-note>Set habit goals and enter today's actuals to calculate.</p>
+<div id="muscleBoard"></div>
+<p id="heatmapStatus" class="mh-note" role="status">Checking private training history. Heat is not a measure of recovery or medical readiness.</p>
+<h3>Today's selected workout</h3>
 <p id="syncLabel" class="small">Checking workout sync permissions...</p>
 <label for="assignmentSelect">Assigned program</label><select id="assignmentSelect"></select>
 <label for="duration">Total workout duration, minutes</label><input type="number" inputmode="numeric" id="duration" min="1" max="360" value="45">
+<div class="row" style="margin:12px 0">
+<button id="completeAllSets" type="button" class="mh-action" disabled>Mark all sets</button>
+<button id="newSession" type="button" class="mh-action" hidden>Start another session</button></div>
 <div id="setsForm"></div>
-<div class="row"><button id="saveWorkout" class="primary" disabled>Save workout to offline queue</button><button id="syncWorkouts" class="secondary" disabled>Sync saved workouts</button></div>
+<div class="row"><button id="saveWorkout" class="primary mh-action" disabled>Save completed sets</button><button id="syncWorkouts" class="secondary mh-action" disabled>Sync saved workouts</button></div>
 <p id="queueStatus" class="small" role="status" aria-live="polite">No queued workouts.</p>
+<hr class="divider"><h3>Daily habits</h3><p class="mh-note">Enter your actuals and personal goals. No numbers are assumed.</p>
+<div class="mh-habits" id="habitInputs"></div>
+<div class="mh-optional"><input type="checkbox" id="habitConsent"><label for="habitConsent">Optional: save these daily water, protein, sleep and step totals with my private coaching records. They are included in my export and owner-encrypted backup, but are not shown in the coach heatmap. I may request deletion.</label></div>
+<button id="saveHabits" type="button" class="mh-action" disabled>Save daily habits</button><p class="mh-note" id="habitStatus" role="status">Unsaved entries only affect your score preview.</p>
+<p class="mh-note" id="scoreFormula"></p>
 </section>
 <section class="card"><h2>Weekly coach check-in</h2>
 <p>Tell Nick what changed between sessions so your plan can be adjusted quickly.</p>

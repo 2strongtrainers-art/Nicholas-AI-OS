@@ -2,6 +2,7 @@
 // Validates transaction and restart behavior; NOT a production deployment,
 // encryption layer, multi-node service, or replacement for private cloud storage.
 // NODE_ENV=test gate prevents accidental real-client usage.
+import {normalizeConfig,EMPTY_CONFIG} from './heatmap.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {chmodSync, existsSync, mkdirSync} from 'node:fs';
@@ -20,6 +21,7 @@ function serialize(store) {
   const out = {};
   for (const name of FIELDS) out[name] = [...store[name].entries()];
   out.exerciseCatalog=[...store.exerciseCatalog.values()];
+  out.heatmapConfig=store.heatmapConfig;out.habitEntries=[...store.habitEntries.entries()];
   out.audit=structuredClone(store.audit);
   return JSON.stringify(out);
 }
@@ -35,6 +37,8 @@ function deserialize(payload) {
     !Array.isArray(doc.audit)||doc.audit.length>100000)
     throw new Error('Invalid staging database catalog or audit');
   store.exerciseCatalog=new Set(doc.exerciseCatalog);
+  store.heatmapConfig=normalizeConfig(doc.heatmapConfig??EMPTY_CONFIG());
+  store.habitEntries=new Map(doc.habitEntries??[]);
   store.audit=structuredClone(doc.audit);
   return store;
 }

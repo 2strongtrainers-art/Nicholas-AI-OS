@@ -1,3 +1,4 @@
+import {normalizeConfig,EMPTY_CONFIG,HABITS} from "./heatmap.mjs";
 // Validates an owner-decrypted off-provider backup *before* testing restoration.
 // No unverified backup may be promoted to a production source of truth.
 const isObj = v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -28,6 +29,24 @@ export function validateCoachingBackup(backup,{siteId,orgId,maxItems=20000}={}){
        typeof a.enabled!=="boolean")invalid("INVALID_BACKUP_ALIAS");
   }
   const payload=backup.payload,lookups={};
+  try{normalizeConfig(payload.heatmapConfig??EMPTY_CONFIG())}catch{invalid("INVALID_BACKUP_HEATMAP")}
+  const habits=payload.habitEntries??[];
+  if(!Array.isArray(habits)||habits.length>maxItems)invalid("INVALID_BACKUP_HABITS");
+  const clientMembers=new Set(backup.memberships.filter(m=>m.role==="client").map(m=>m.wix_member_id));
+  const habitKeys=new Set(),maxima={water:1000,protein:1000,sleep:24,steps:200000};
+  for(const entry of habits){
+    if(!Array.isArray(entry)||entry.length!==2||habitKeys.has(entry[0]))invalid("INVALID_BACKUP_HABITS");
+    const [key,r]=entry;
+    if(!isObj(r)||r.orgId!==orgId||!clientMembers.has(r.clientId)||Object.keys(r).some(k=>!["orgId","clientId","date","values","consent","updatedAt"].includes(k))||key!==orgId+':'+r.clientId+':'+r.date||
+      typeof r.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!Number.isFinite(Date.parse(r.date+"T00:00:00Z"))||typeof r.updatedAt!=="string"||!Number.isFinite(Date.parse(r.updatedAt))||r.consent!=="OPTIONAL_HABITS_V1"||!isObj(r.values))
+      invalid("INVALID_BACKUP_HABITS");
+    for(const [id,v] of Object.entries(r.values)){
+      if(!HABITS.some(h=>h.id===id)||!isObj(v)||Object.keys(v).some(k=>!['actual','goal'].includes(k))||
+        typeof v.actual!=="number"||!Number.isFinite(v.actual)||v.actual<0||v.actual>maxima[id]||
+        typeof v.goal!=="number"||!Number.isFinite(v.goal)||v.goal<=0||v.goal>maxima[id])invalid("INVALID_BACKUP_HABITS");
+    }
+    habitKeys.add(key);
+  }
   for(const name of MAPS){
     const rows=payload[name];
     if(!Array.isArray(rows)||rows.length>maxItems)invalid("INVALID_BACKUP_ENTRIES");

@@ -1,3 +1,4 @@
+import {createMuscleBoard,combineHeat,renderHabitInputs,updateDaily,HABITS,SCORE_FORMULA,mapping,alternatives,dayKey} from "./coach-heatmap.mjs";
 import {createWixMemberLogin,hasWixCallbackResult,installWixCallbackObserver} from "./coach-login-wix.mjs";
 import {createOfflineWorkoutQueue} from "./coach-offline-queue.mjs";
 import {validateOfflineQueue,mergeOfflineQueues} from "./coach-offline-backup.mjs";
@@ -17,6 +18,91 @@ const KNOWN={
 const el=id=>document.getElementById(id);
 const login=createWixMemberLogin({clientId:CLIENT_ID,redirectUri:CALLBACK});
 let accessToken=null,memberId=null,queue=null,assigned=[],pilot=null;
+let heatServer=null,queuedWorkouts=[],habitValues={},habitDirty=false,heatStale=false,drafts=new Map(),saving=false,heatGeneration=0;
+const board=createMuscleBoard(el("muscleBoard"));
+el("scoreFormula").textContent=SCORE_FORMULA;
+function stateFor(item){
+  if(!item)return null;
+  const id=item.assignment.id;
+  if(!drafts.has(id))drafts.set(id,{sessionId:crypto.randomUUID(),rows:new Map(),saved:false});
+  return drafts.get(id);
+}
+const exLabel=id=>KNOWN[id]||mapping(id,heatServer?.config)?.name||"Exercise "+id;
+const rowKey=(id,index)=>id+":"+index;
+function rowState(state,ex,index){
+  const key=rowKey(ex.exerciseId,index);
+  if(!state.rows.has(key))state.rows.set(key,{exerciseId:ex.exerciseId,plannedExerciseId:ex.exerciseId,setIndex:index,reps:ex.reps,weight:0,done:false});
+  return state.rows.get(key);
+}
+function draftSets(state){
+  if(!state||state.saved)return [];
+  return [...state.rows.values()].filter(r=>r.done&&Number.isInteger(r.reps)&&r.reps>0&&r.reps<=120&&Number.isFinite(r.weight)&&r.weight>=0&&r.weight<=1500)
+    .map(r=>({exerciseId:r.exerciseId,setIndex:r.setIndex,reps:r.reps,weight:r.weight,unit:"lb",rir:null,...(r.exerciseId!==r.plannedExerciseId?{plannedExerciseId:r.plannedExerciseId}:{})}));
+}
+function draftFor(item,state){
+  return item&&state?{sessionId:state.sessionId,assignmentId:item.assignment.id,performedAt:new Date().toISOString(),sets:draftSets(state)}:null;
+}
+function repaintHeatmap(){
+  const item=selected(),state=stateFor(item),draft=draftFor(item,state);
+  const now=new Date(),combined=combineHeat({server:heatServer,queued:queuedWorkouts,draft,now});
+  board.update(combined.heat);
+  const plan=item?.program?.exercises||[],total=plan.reduce((n,e)=>n+e.sets,0);
+  const completed=new Set(),seen=new Set();
+  for(const w of [...(heatServer?.recent??[]),...queuedWorkouts.filter(x=>x.status==="pending").map(x=>x.payload),...(draft?[draft]:[])]){
+    if(seen.has(w.sessionId)||!item||w.assignmentId!==item.assignment.id||dayKey(new Date(w.performedAt))!==dayKey(now))continue;
+    seen.add(w.sessionId);
+    for(const set of w.sets){const planned=set.plannedExerciseId||set.exerciseId;
+      if(set.reps>0&&plan.some(e=>e.exerciseId===planned&&set.setIndex<=e.sets))completed.add(rowKey(planned,set.setIndex));
+    }
+  }
+  if(state?.saved)for(const r of state.rows.values()){if(r.done&&r.reps>0)completed.add(rowKey(r.plannedExerciseId,r.setIndex));}
+  const nextEx=plan.find(e=>Array.from({length:e.sets},(_,i)=>i+1).some(i=>!completed.has(rowKey(e.exerciseId,i))));
+  const next=nextEx?mapping(nextEx.exerciseId,heatServer?.config)?.primary?.[0]:null;
+  const freshDay=heatServer?.heat?.asOf===dayKey(now);
+  updateDaily(el("heatmapPanel"),{done:completed.size,total,next,habits:freshDay?habitValues:{},loggedToday:completed.size>0});
+  const enabled=Boolean(item&&pilot?.syncEnabled&&!state?.saved&&!saving);
+  el("saveWorkout").disabled=!enabled||!draft?.sets.length;
+  el("completeAllSets").disabled=!enabled;
+  el("newSession").hidden=!state?.saved;el("newSession").disabled=saving;
+  for(const control of el("setsForm").querySelectorAll("[data-swap-planned]")){control.disabled=!enabled||control.dataset.noAlternatives==="true"||[...state.rows.values()].some(r=>r.plannedExerciseId===control.dataset.swapPlanned&&r.done);}
+  el("saveHabits").disabled=!pilot?.syncEnabled||!heatServer||!freshDay||!el("habitConsent").checked;
+  const heat=combined.heat;
+  el("heatmapStatus").textContent=heat
+    ? heat.completedSets+" logged working sets in the last 7 days · "+heat.unmappedSets+" unmapped · "+heat.excludedSets+" excluded. "+(heatStale?"Last server history, refresh unavailable. ":"")+(draft?.sets.length?"Includes unsaved marked sets. ":"")+"Heat reflects training exposure, not recovery."
+    :"Heatmap unavailable; your existing workout logging is still available when syncing is enabled.";
+}
+function editHabit(id,field,value){
+  habitDirty=true;habitValues[id]??={actual:null,goal:null};habitValues[id][field]=value;
+  el("habitStatus").textContent="Unsaved changes affect your score preview only.";
+  repaintHeatmap();
+}
+async function loadHeat(){
+  const generation=++heatGeneration;
+  let data=null;try{data=await request("/v1/me/heatmap");}catch{}
+  if(generation!==heatGeneration||!accessToken)return;
+  heatStale=!(data?.heat&&data?.config);if(!heatStale)heatServer=data;
+  if(!habitDirty)habitValues=heatServer?.habits||{};
+  renderHabitInputs(el("habitInputs"),habitValues,editHabit,Boolean(pilot?.syncEnabled&&heatServer));
+  repaintHeatmap();
+}
+el("habitConsent").addEventListener("change",repaintHeatmap);
+el("saveHabits").addEventListener("click",async()=>{
+  if(!pilot?.syncEnabled||!heatServer||!el("habitConsent").checked)return;
+  const values={};
+  for(const {id} of HABITS){const v=habitValues[id];if(v==null||(v.actual==null&&v.goal==null))continue;
+    if(v.actual==null||v.goal==null||v.goal<=0){el("habitStatus").textContent="Enter both a logged value and a positive goal, or leave both blank.";return;}values[id]={actual:v.actual,goal:v.goal};}
+  el("saveHabits").disabled=true;
+  try{
+    const result=await request("/v1/me/habits",{method:"POST",body:{date:dayKey(new Date()),values,consent:"OPTIONAL_HABITS_V1"}});
+    habitDirty=false;habitValues=result.values||{};el("habitStatus").textContent="Today's optional habits saved privately. Score updated.";
+    renderHabitInputs(el("habitInputs"),habitValues,editHabit,true);
+  }catch{el("habitStatus").textContent="Habits not saved. Nothing was assumed; your values are still here for retry."}
+  finally{repaintHeatmap()}
+});
+el("completeAllSets").addEventListener("click",()=>{const item=selected(),state=stateFor(item);if(!state||state.saved||!pilot?.syncEnabled)return;
+  for(const row of state.rows.values())if(row.reps>0)row.done=true;buildForm();});
+el("newSession").addEventListener("click",()=>{const item=selected();if(item&&!saving){drafts.delete(item.assignment.id);buildForm();}});
+
 function say(message,level=""){
   const s=el("status");s.textContent=message;s.className="status"+(level?" "+level:"");
 }
@@ -96,6 +182,7 @@ function createQueue(member){
 async function updateQueue(){
   if(!queue)return;
   const list=await queue.snapshot();
+  queuedWorkouts=list;repaintHeatmap();
   const conflicts=list.filter(x=>x.status==="conflict").length;
   const blocked=list.filter(x=>x.status==="needs_review").length;
   const pending=list.filter(x=>x.status==="pending").length;
@@ -112,35 +199,58 @@ function selected(){
   return assigned.find(x=>x.assignment.id===el("assignmentSelect").value)||null;
 }
 function buildForm(){
-  const item=selected();
-  const root=el("setsForm");root.replaceChildren();
-  if(!item)return;
-  const program=item.program;
+  const item=selected(),root=el("setsForm");root.replaceChildren();
+  if(!item){repaintHeatmap();return;}
+  const state=stateFor(item),program=item.program;
   for(const ex of program.exercises){
     const holder=make("div",undefined,"exercise");
-    const heading=make("strong",KNOWN[ex.exerciseId]||"Exercise "+ex.exerciseId);
-    const desc=make("div",ex.sets+" prescribed working sets · "+ex.reps+" target reps · "+ex.restSeconds+"s rest");
-    desc.className="small";holder.append(heading,desc);
+    const first=rowState(state,ex,1);
+    const heading=make("strong",exLabel(first.exerciseId));
+    const desc=make("div",ex.sets+" prescribed working sets · "+ex.reps+" target reps · "+ex.restSeconds+"s rest","small");
+    holder.append(heading,desc);
+    if(heatServer?.allowedExerciseIds&&!state.saved){
+      const options=alternatives(ex.exerciseId,heatServer.allowedExerciseIds,heatServer.config);
+      const swap=make("details",undefined,"mh-swap"),summary=make("summary","Machine taken?");swap.append(summary);
+      const select=make("select");select.setAttribute("aria-label","Alternative for "+exLabel(ex.exerciseId));
+      for(const m of [{id:ex.exerciseId,name:exLabel(ex.exerciseId),primary:[]},...options]){
+        const opt=make("option",m.name+(m.primary.length?" · "+m.primary.join(", "):" (assigned)"));opt.value=m.id;select.append(opt);
+      }
+      select.value=first.exerciseId;
+      const apply=make("button","Use selected exercise","mh-action");apply.type="button";
+      const sync=Boolean(pilot?.syncEnabled&&!state.saved&&!Array.from(state.rows.values()).some(x=>x.plannedExerciseId===ex.exerciseId&&x.done));
+      apply.disabled=!sync||!options.length;select.disabled=apply.disabled;
+      for(const control of [select,apply]){control.dataset.swapPlanned=ex.exerciseId;control.dataset.noAlternatives=String(!options.length);}
+      apply.addEventListener("click",()=>{if(state.saved||[...state.rows.values()].some(x=>x.plannedExerciseId===ex.exerciseId&&x.done))return;
+        for(let i=1;i<=ex.sets;i++){const r=rowState(state,ex,i);r.exerciseId=select.value;r.weight=0;}
+        buildForm();
+      });
+      swap.append(select,apply,make("p",options.length?"Same primary-muscle matches from your coach’s approved catalogue. Adjust load after changing machines. Undo marked sets before swapping.":"No approved same-muscle alternative. Ask your coach.","mh-note"));holder.append(swap);
+    }
     for(let index=1;index<=ex.sets;index++){
-      const line=make("div",undefined,"setline");
-      line.dataset.exerciseId=ex.exerciseId;line.dataset.setIndex=String(index);
-      line.append(make("div","Set "+index,"setindex"));
-      for(const [kind,label,value] of [["reps","Reps",String(ex.reps)],["weight","Weight (lb)","0"]]){
-        const wrap=make("div");
-        const name=make("label",label);
-        const input=make("input");
-        input.type="number";input.required=true;input.inputMode="decimal";input.value=value;
+      const row=rowState(state,ex,index);
+      const line=make("div",undefined,"setline mh-setrow");
+      line.dataset.exerciseId=row.exerciseId;line.dataset.setIndex=String(index);
+      const pill=make("button",row.reps+" reps","mh-pill");pill.type="button";
+      const label=()=>{pill.textContent=(row.done?"✓ ":"")+(Number.isFinite(row.reps)?row.reps:"—")+" reps";pill.setAttribute("aria-pressed",String(row.done));pill.setAttribute("aria-label",exLabel(row.exerciseId)+" set "+index+", "+row.reps+" reps"+(row.done?", completed; tap to undo":", mark completed"));};
+      label();pill.disabled=!pilot?.syncEnabled||state.saved;
+      pill.addEventListener("click",()=>{if(!pilot?.syncEnabled||state.saved||row.reps<=0)return;row.done=!row.done;label();repaintHeatmap();});
+      line.append(pill);
+      for(const [kind,name] of [["reps","Reps"],["weight","Weight (lb)"]]){
+        const wrap=make("div"),lab=make("label",name),input=make("input");
+        input.type="number";input.required=true;input.inputMode="decimal";input.value=String(row[kind]);input.disabled=state.saved;
         input.min="0";input.max=kind==="reps"?"120":"1500";input.step=kind==="reps"?"1":"0.5";
-        input.className="input-"+kind;input.setAttribute("aria-label",(KNOWN[ex.exerciseId]||ex.exerciseId)+" set "+index+" "+label);
-        wrap.append(name,input);line.append(wrap);
+        input.className="input-"+kind;input.setAttribute("aria-label",exLabel(row.exerciseId)+" set "+index+" "+name);
+        input.addEventListener("input",()=>{row[kind]=input.value===""?NaN:Number(input.value);if(!Number.isFinite(row.reps)||row.reps<=0)row.done=false;pill.disabled=!pilot?.syncEnabled||state.saved||!Number.isInteger(row.reps)||row.reps<=0||row.reps>120;label();repaintHeatmap();});
+        lab.append(input);wrap.append(lab);line.append(wrap);
       }
       holder.append(line);
     }
     root.append(holder);
   }
+  repaintHeatmap();
 }
 function renderAssignments(){
-  const list=el("assignments"),select=el("assignmentSelect");list.replaceChildren();select.replaceChildren();
+  const list=el("assignments"),select=el("assignmentSelect"),prior=select.value;list.replaceChildren();select.replaceChildren();
   if(!assigned.length){
     list.append(make("p","No training programs have been assigned yet. Your coach will assign a published program when enrollment is ready."));
   }
@@ -152,6 +262,7 @@ function renderAssignments(){
     list.append(box);
     const opt=make("option",p.title);opt.value=item.assignment.id;select.append(opt);
   }
+  if(assigned.some(x=>x.assignment.id===prior))select.value=prior;
   buildForm();
 }
 async function refresh(){
@@ -159,6 +270,7 @@ async function refresh(){
   if(user.member?.role!=="client")throw new Error("NOT_A_CLIENT");
   if(typeof user.member.id!=="string")throw new Error("MISSING_CLIENT_ID");
   if(memberId!==user.member.id){
+    heatServer=null;queuedWorkouts=[];habitValues={};habitDirty=false;heatStale=false;drafts.clear();el("habitConsent").checked=false;
     memberId=user.member.id;queue=createQueue(memberId);
   }
   const [plans,progress,status]=await Promise.all([
@@ -174,6 +286,7 @@ async function refresh(){
   el("saveWorkout").disabled=!sync||!assigned.length;
   el("syncWorkouts").disabled=!sync;
   el("submitCheckin").disabled=!sync||!assigned.length;
+  await loadHeat();
   renderAssignments();
   await updateQueue();
   el("offlineExport").disabled=false;
@@ -221,7 +334,7 @@ el("refresh").addEventListener("click",async()=>{
   try{await refresh()}catch{say("Cannot access training records. Session or assignment may have changed.","error")}
 });
 el("logout").addEventListener("click",()=>{
-  accessToken=null;memberId=null;queue=null;assigned=[];
+  accessToken=null;memberId=null;queue=null;assigned=[];heatGeneration++;heatServer=null;queuedWorkouts=[];habitValues={};habitDirty=false;heatStale=false;drafts.clear();el("habitConsent").checked=false;el("setsForm").replaceChildren();el("habitInputs").replaceChildren();board.update(null);
   el("offlineExport").disabled=true;
   el("offlineImport").disabled=true;
   login.cancel();el("training").hidden=true;el("enroll").hidden=true;
@@ -229,42 +342,36 @@ el("logout").addEventListener("click",()=>{
   say("Browser session ended. Pending local workouts, if any, remain on this device.");
 });
 el("saveWorkout").addEventListener("click",async()=>{
-  if(!queue||!pilot?.syncEnabled){say("Sync isn't yet enabled for client data.","error");return}
-  const item=selected();if(!item)return;
+  if(!queue||!pilot?.syncEnabled||saving){say("Sync isn't yet enabled for client data.","error");return}
+  const item=selected(),state=stateFor(item);if(!item||!state||state.saved)return;
+  saving=true;repaintHeatmap();
   try{
     const durationMinutes=Number(el("duration").value);
-    if(!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>360)
-      throw new Error("INVALID_DURATION");
-    const sets=[];
-    for(const row of el("setsForm").querySelectorAll(".setline")){
-      const reps=Number(row.querySelector(".input-reps").value);
-      const weight=Number(row.querySelector(".input-weight").value);
-      if(!Number.isInteger(reps)||reps<0||reps>120||
-        !Number.isFinite(weight)||weight<0||weight>1500)
-        throw new Error("INVALID_SET");
-      sets.push({exerciseId:row.dataset.exerciseId,
-        setIndex:Number(row.dataset.setIndex),reps,weight,unit:"lb",rir:null});
-    }
-    if(!sets.length||sets.length>250)throw new Error("INVALID_SET_COUNT");
-    const workout={sessionId:crypto.randomUUID(),assignmentId:item.assignment.id,
-      performedAt:new Date().toISOString(),durationMinutes,sets};
+    if(!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>360)throw new Error("INVALID_DURATION");
+    const sets=draftSets(state);
+    if(!sets.length||sets.length>250||[...state.rows.values()].filter(r=>r.done).length!==sets.length)throw new Error("INVALID_SET");
+    const workout={sessionId:state.sessionId,assignmentId:item.assignment.id,performedAt:new Date().toISOString(),durationMinutes,sets};
     await queue.enqueue(workout);
+    state.saved=true;buildForm();
     await updateQueue();
-    say("Workout safely saved on this device. Sync when connected.","success");
+    say("Completed sets safely saved on this device. Sync when connected.","success");
     if(navigator.onLine)await syncNow();
-  }catch{say("Could not save workout. Check all set values and device storage.","error")}
+  }catch{say("Could not save workout. Check marked set values and device storage.","error")}
+  finally{saving=false;repaintHeatmap()}
 });
 async function syncNow(){
   if(offlineImportBusy||!queue||!accessToken||!pilot?.syncEnabled)return;
   const report=await queue.flush({max:20});
-  await updateQueue();
   if(report.acknowledged>0){
     say(report.acknowledged+" workout(s) synchronized and acknowledged by the private server.","success");
     const progress=await request("/v1/me/progress");
     el("workoutCount").textContent=String(progress.progress?.totalWorkouts||0);
+    // Refresh authoritative history before the pending set preview is removed.
+    await loadHeat();
   }else if(report.blocked||report.conflicts){
     say("Some local sessions require coach review. Do not delete local data.","error");
   }else if(report.transient) say("Network unavailable. Your workout stays saved on this device.");
+  await updateQueue();
 }
 el("syncWorkouts").addEventListener("click",async()=>{
   try{await syncNow()}catch{say("Sync could not complete. Your queued sessions were not deleted.","error")}

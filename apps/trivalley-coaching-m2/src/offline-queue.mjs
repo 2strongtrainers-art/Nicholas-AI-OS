@@ -75,8 +75,8 @@ export function createOfflineWorkoutQueue({read,write,send,createId=secureUuid,m
           acknowledged+=1;
         } else if(code===409) {
           item.status='conflict';item.reason='IDEMPOTENCY_CONFLICT';conflicts+=1;
-        } else if([401,403,404].includes(code)) {
-          item.status='needs_review';item.reason='AUTH_OR_ASSIGNMENT_CHANGED';blocked+=1;break;
+        } else if([401,403,404,422].includes(code)) {
+          item.status='needs_review';item.reason=code===422?'VALIDATION_CHANGED':'AUTH_OR_ASSIGNMENT_CHANGED';blocked+=1;break;
         } else {
           transient+=1;break;
         }
