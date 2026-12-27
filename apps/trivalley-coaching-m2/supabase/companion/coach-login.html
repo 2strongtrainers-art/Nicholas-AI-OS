@@ -7,6 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.wixapis.com https://kszzvzysxwetwapbhzgy.supabase.co; form-action 'none'">
 <title>TriValley.fit — Private Coaching Pilot</title>
+<link rel="stylesheet" href="/coach-heatmap.css">
 <style>
 :root{color-scheme:dark;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 10%,#253448 0%,#0b1423 48%,#060b13 100%);color:#f1f4f6}
@@ -102,6 +103,21 @@ footer{border-top:1px solid #344153;padding-top:20px;margin-top:34px}
 </div>
 <div class="buttonrow"><button id="refreshAttention" class="secondary" type="button">Refresh Needs Attention</button></div>
 <div id="attentionList" class="program-list" role="region" aria-live="polite"><p class="small">Sign in to review coaching activity.</p></div>
+</div>
+<div class="mh-panel" style="margin-top:24px" aria-labelledby="heatmapSettingsTitle">
+<div class="mh-kicker">Owner controls</div>
+<h2 id="heatmapSettingsTitle">Muscle heatmap settings</h2>
+<p class="mh-note">Change the weekly weighted-set target per muscle and correct catalogue mappings. These are training exposure targets, not medical recommendations.</p>
+<button id="loadHeatmapSettings" type="button" class="mh-action">Load owner settings</button>
+<div id="heatmapEditor" hidden class="mh-coach-editor">
+<h3>Weekly targets</h3><div id="heatmapTargets" class="mh-checkgrid"></div>
+<button id="saveHeatmapTargets" type="button" class="mh-action">Save targets</button>
+<h3>Exercise mapping</h3><label for="heatmapExerciseSearch">Find exercise by name or exact ID</label>
+<input type="search" id="heatmapExerciseSearch" placeholder="e.g. leg press or 0739">
+<select id="heatmapExercise" aria-label="Choose exercise"><option value="">Select an exercise</option></select>
+<p id="heatmapMappingStatus" class="mh-note"></p>
+<div id="heatmapMappingFields"></div><button type="button" id="saveHeatmapMapping" class="mh-action" disabled>Save mapping</button>
+</div><p id="heatmapSettingsStatus" class="mh-note" role="status">Only the verified owner can edit.</p>
 </div>
 <div class="program-library" aria-labelledby="programTitle">
 <h2 id="programTitle">Private program library</h2>

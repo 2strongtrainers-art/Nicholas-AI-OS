@@ -1,3 +1,4 @@
+import {requireCoachingOwner} from './owner-permissions.mjs';
 import {CoachingError} from './domain.mjs';
 
 const MAX_BODY_BYTES=48*1024;
@@ -63,6 +64,9 @@ export function coachingHttpHandler({service,verifyIdentity,allowedOrigins=[]}) 
       const body=isGet?null:await parseBody(req);
       if(pathname==='/v1/me'&&isGet) return respond(res,200,{member:service.publicMember(serviceActor)},headers);
       if(pathname==='/v1/me/assignments'&&isGet)return respond(res,200,{items:service.activeAssignments(serviceActor)},headers);
+      if(pathname==='/v1/me/heatmap'&&isGet)return respond(res,200,service.heatmapFor(serviceActor,serviceActor.sub),headers);
+      if(pathname==='/v1/me/habits'&&!isGet)return respond(res,201,service.saveHabits(serviceActor,body),headers);
+      if(pathname==='/v1/coach/heatmap-settings'){requireCoachingOwner(serviceActor);return respond(res,isGet?200:201,isGet?service.getHeatmapSettings(serviceActor):service.saveHeatmapSettings(serviceActor,body),headers);}
       if(pathname==='/v1/me/progress'&&isGet)return respond(res,200,{progress:service.clientProgress(serviceActor,serviceActor.sub)},headers);
       if(pathname==='/v1/me/export'&&isGet)return respond(res,200,{data:service.clientExport(serviceActor)},headers);
       if(pathname==='/v1/me/deletion-requests'&&isGet)return respond(res,200,{requests:service.ownDeletionRequests(serviceActor)},headers);
@@ -80,6 +84,8 @@ export function coachingHttpHandler({service,verifyIdentity,allowedOrigins=[]}) 
       if(match&&!isGet)return respond(res,200,service.reviewCheckin(serviceActor,singleSegment(match[1]),body),headers);
       match=pathname.match(/^\/v1\/coach\/assignments\/([^/]+)\/revoke$/);
       if(match&&!isGet)return respond(res,200,{assignment:service.revokeAssignment(serviceActor,singleSegment(match[1]))},headers);
+      match=pathname.match(/^\/v1\/coach\/clients\/([^/]+)\/heatmap$/);
+      if(match&&isGet){service.requireCoach(serviceActor);return respond(res,200,service.heatmapFor(serviceActor,singleSegment(match[1])),headers);}
       match=pathname.match(/^\/v1\/coach\/clients\/([^/]+)\/progress$/);
       if(match&&isGet)return respond(res,200,{progress:service.clientProgress(serviceActor,singleSegment(match[1]))},headers);
       match=pathname.match(/^\/v1\/coach\/clients\/([^/]+)\/checkins$/);

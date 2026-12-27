@@ -51,6 +51,8 @@ jobs:
           cp apps/trivalley-coaching-m2/prototype/demo.css "$RUNNER_TEMP/m2-preview-public/m2-preview/demo.css"
           cp apps/trivalley-coaching-m2/prototype/demo.mjs "$RUNNER_TEMP/m2-preview-public/m2-preview/demo.mjs"
           cp apps/trivalley-coaching-m2/src/domain.mjs "$RUNNER_TEMP/m2-preview-public/m2-preview/domain.mjs"
+          cp apps/trivalley-coaching-m2/src/heatmap.mjs "$RUNNER_TEMP/m2-preview-public/m2-preview/heatmap.mjs"
+          cp apps/trivalley-coaching-m2/src/heatmap-catalog.mjs "$RUNNER_TEMP/m2-preview-public/m2-preview/heatmap-catalog.mjs"
           cp apps/trivalley-coaching-m2/src/offline-queue.mjs "$RUNNER_TEMP/m2-preview-public/m2-preview/offline-queue.mjs"
           curl --fail --location --silent --show-error --retry 2 --max-time 25 \
             'https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/trivalley-triquetra.png' \
@@ -65,7 +67,7 @@ jobs:
           logo=(root/'triquetra.png').read_bytes()
           assert logo.startswith(b'\x89PNG\r\n\x1a\n') and len(logo)<150000
           assert struct.unpack('>II',logo[16:24])==(72,72)
-          assert len(list(root.iterdir()))==6, "Unexpected prototype contents"
+          assert len(list(root.iterdir()))==8, "Unexpected prototype contents"
           print("M2_PREVIEW_CONTENTS_PASS")
           PY
       - name: Test coach/client preview in isolated mobile Chromium browser
@@ -75,6 +77,20 @@ jobs:
           cp apps/trivalley-coaching-m2/test/preview-browser.mjs "$RUNNER_TEMP/m2-preview-driver/preview-browser.mjs"
           node "$RUNNER_TEMP/m2-preview-driver/preview-browser.mjs" \
             "$RUNNER_TEMP/m2-preview-public" "$RUNNER_TEMP/m2-preview-driver/m2-coaching-preview.png"
+      - name: Test additive muscle heatmap in isolated client and coach portals
+        env:
+          NODE_ENV: test
+        run: |
+          export PUPPETEER_DIR="$RUNNER_TEMP/m2-preview-driver"
+          node apps/trivalley-coaching-m2/test/heatmap-browser.mjs "$RUNNER_TEMP/heatmap-preview"
+      - name: Upload synthetic muscle heatmap proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivalley-muscle-heatmap-synthetic-proof
+          path: ${{ runner.temp }}/heatmap-preview/
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Upload synthetic preview screenshot
         if: always()
         uses: actions/upload-artifact@v4

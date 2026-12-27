@@ -1,3 +1,4 @@
+import {MUSCLES,MUSCLE_CATALOG,EMPTY_CONFIG,normalizeConfig,mapping,alternatives,computeHeat,dayKey,HABITS} from "./heatmap.mjs";
 const generateId = () => {
   if(!globalThis.crypto?.randomUUID)throw new Error('Secure UUID generation unavailable');
   return globalThis.crypto.randomUUID();
@@ -62,6 +63,8 @@ export class InMemoryCoachingStore {
     this.workouts = new Map();
     this.checkins = new Map();
     this.deletionRequests = new Map();
+    this.heatmapConfig = EMPTY_CONFIG();
+    this.habitEntries = new Map();
     this.audit = [];
   }
   // Synthetic fixture setup only. No public API allows profile or role provisioning.
@@ -246,15 +249,18 @@ export class CoachingService {
     const maxSets=new Map(program.exercises.map(ex=>[ex.exerciseId,ex.sets+2]));
     const indexUsed=new Set();
     const sets=input.sets.map(set=>{
-      fields(set,['exerciseId','setIndex','reps','weight','unit','rir']);
+      fields(set,['exerciseId','plannedExerciseId','setIndex','reps','weight','unit','rir']);
       const exerciseId=text(set.exerciseId,100,'Exercise ID');
-      if(!allowed.has(exerciseId))error(422,'VALIDATION','Exercise is not assigned');
-      const setIndex=integer(set.setIndex,1,maxSets.get(exerciseId),'Set index');
-      const uniqueKey=exerciseId+':'+setIndex;
+      const plannedId=set.plannedExerciseId==null?exerciseId:text(set.plannedExerciseId,100,'Planned exercise ID');
+      if(!allowed.has(plannedId))error(422,'VALIDATION','Exercise is not assigned');
+      if(plannedId!==exerciseId&&!alternatives(plannedId,[...this.store.exerciseCatalog],this.store.heatmapConfig).some(x=>x.id===exerciseId))
+        error(422,'INVALID_SUBSTITUTION','Choose an approved same-muscle alternative');
+      const setIndex=integer(set.setIndex,1,maxSets.get(plannedId),'Set index');
+      const uniqueKey=plannedId+':'+setIndex;
       if(indexUsed.has(uniqueKey))error(422,'DUPLICATE_SET','Duplicate performed set index');
       indexUsed.add(uniqueKey);
       return {
-        exerciseId,setIndex,
+        exerciseId,setIndex,...(plannedId!==exerciseId?{plannedExerciseId:plannedId}:{}),
         reps:integer(set.reps,0,120,'Reps'),
         weight:number(set.weight,0,1500,'Weight'),
         unit:['kg','lb'].includes(set.unit)?set.unit:error(422,'VALIDATION','Invalid weight unit'),
@@ -314,6 +320,72 @@ export class CoachingService {
       completedWorkoutDates:workouts.map(w=>w.performedAt.slice(0,10)).sort(),
       checkinsSubmitted:checkins.length,checkinsAwaitingReview:checkins.filter(x=>x.reviewStatus==='pending').length
     };
+  }
+  heatmapFor(actor,clientId) {
+    const {a}=this.member(actor);
+    if(a.role==='coach')this.authorizedCoachClient(actor,clientId);
+    else if(a.role!=='client'||clientId!==a.sub)error(404,'NOT_FOUND','Client not found');
+    const now=new Date(this.now()), date=dayKey(now);
+    const workouts=[...this.store.workouts.values()].map(v=>v.record).filter(w=>w.orgId===a.orgId&&w.clientId===clientId&&(a.role==='client'||w.coachId===a.sub));
+    const config=normalizeConfig(this.store.heatmapConfig);
+    const heat=computeHeat(workouts,{now,config});
+    if(a.role==='coach')return {heat};
+    const todayOrdinal=Date.parse(date+'T00:00:00Z')/86400000;
+    // Only the signed-in client's minimal recent set data is returned for merging
+    // the local pending queue; older last-trained dates stay in the aggregate.
+    const recent=workouts.filter(w=>{
+      const t=new Date(w.performedAt);
+      if(!Number.isFinite(t.getTime())||t>now)return false;
+      const age=todayOrdinal-Date.parse(dayKey(t)+'T00:00:00Z')/86400000;
+      return age>=0&&age<7;
+    }).map(({sessionId,assignmentId,performedAt,sets})=>({sessionId,assignmentId,performedAt,
+      sets:sets.map(({exerciseId,plannedExerciseId,setIndex,reps})=>({exerciseId,setIndex,reps,...(plannedExerciseId?{plannedExerciseId}:{})}))}));
+    const habits=this.store.habitEntries.get(a.orgId+':'+a.sub+':'+date);
+    return {heat,config,allowedExerciseIds:[...this.store.exerciseCatalog],recent,habits:habits?clone(habits.values):null};
+  }
+  getHeatmapSettings(actor) {
+    this.requireCoach(actor);
+    return {config:normalizeConfig(this.store.heatmapConfig)};
+  }
+  saveHeatmapSettings(actor,input) {
+    const {a}=this.requireCoach(actor);
+    fields(input,['targets','exerciseId','primary','secondary']);
+    const config=normalizeConfig(this.store.heatmapConfig);
+    if(input.targets!==undefined){
+      if(!plain(input.targets))error(422,'VALIDATION','Invalid targets');
+      for(const [name,value] of Object.entries(input.targets)){
+        if(!MUSCLES.includes(name)||!Number.isInteger(value)||value<1||value>100)error(422,'VALIDATION','Invalid target');
+        config.targets[name]=value;
+      }
+    }
+    if(input.exerciseId!==undefined){
+      if(typeof input.exerciseId!=="string"||!own(MUSCLE_CATALOG,input.exerciseId))error(422,'VALIDATION','Unknown catalogue exercise');
+      config.overrides[input.exerciseId]={primary:input.primary,secondary:input.secondary};
+    }else if(input.primary!==undefined||input.secondary!==undefined)error(422,'VALIDATION','Exercise ID required');
+    try{this.store.heatmapConfig=normalizeConfig(config)}catch{error(422,'VALIDATION','Invalid heatmap mapping or target')}
+    this.audit(a,'HEATMAP_SETTINGS_UPDATED',input.exerciseId||'weekly-targets');
+    return {config:clone(this.store.heatmapConfig)};
+  }
+  saveHabits(actor,input) {
+    const {a}=this.requireClient(actor);
+    fields(input,['date','values','consent']);
+    if(input.consent!=='OPTIONAL_HABITS_V1')error(422,'HABIT_CONSENT_REQUIRED','Explicit optional habit consent required');
+    const date=dayKey(new Date(this.now()));
+    if(input.date!==date)error(422,'VALIDATION','Habit logging is for today Pacific time');
+    fields(input.values,HABITS.map(h=>h.id));
+    const maxima={water:1000,protein:1000,sleep:24,steps:200000};
+    const values={};
+    for(const {id} of HABITS){
+      const v=input.values[id];if(v===undefined||v===null)continue;
+      fields(v,['actual','goal']);
+      values[id]={actual:number(v.actual,0,maxima[id],id),goal:number(v.goal,id==='sleep'?.1:1,maxima[id],id)};
+    }
+    const key=a.orgId+':'+a.sub+':'+date;
+    const record={orgId:a.orgId,clientId:a.sub,date,values,consent:'OPTIONAL_HABITS_V1',updatedAt:this.now()};
+    if(!this.store.habitEntries.has(key)&&this.store.habitEntries.size>=20000)error(413,"HABIT_STORAGE_LIMIT","Habit storage limit reached");
+    this.store.habitEntries.set(key,record);
+    this.audit(a,'HABITS_UPDATED',date);
+    return {date,values:clone(values)};
   }
   reviewCheckin(actor,checkinId,input) {
     const {a}=this.requireCoach(actor);
@@ -380,7 +452,8 @@ export class CoachingService {
         .filter(x=>x.orgId===a.orgId&&x.clientId===a.sub)
         .map(assignment=>({assignment:clone(assignment),program:clone(this.programForAssignment(assignment))})),
       workouts:[...this.store.workouts.values()].map(x=>x.record).filter(x=>x.clientId===a.sub&&x.orgId===a.orgId).map(clone),
-      checkins:[...this.store.checkins.values()].map(x=>x.record).filter(x=>x.clientId===a.sub&&x.orgId===a.orgId).map(clone)
+      checkins:[...this.store.checkins.values()].map(x=>x.record).filter(x=>x.clientId===a.sub&&x.orgId===a.orgId).map(clone),
+      habits:[...this.store.habitEntries.values()].filter(x=>x.clientId===a.sub&&x.orgId===a.orgId).map(clone)
     };
   }
 }

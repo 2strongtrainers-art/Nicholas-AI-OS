@@ -2,7 +2,7 @@
 // are stored in the portable encrypted envelope. Encrypted file parsing is done
 // separately with WebCrypto after interactive user authentication.
 const VALID_STATUS=new Set(["pending","conflict","needs_review"]);
-const VALID_REASON=new Set(["IDEMPOTENCY_CONFLICT","AUTH_OR_ASSIGNMENT_CHANGED"]);
+const VALID_REASON=new Set(["IDEMPOTENCY_CONFLICT","AUTH_OR_ASSIGNMENT_CHANGED","VALIDATION_CHANGED"]);
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const permittedPayload=new Set(["sessionId","assignmentId","performedAt","durationMinutes","sets"]);
 const permittedEvent=new Set(["eventId","payload","status","attempts","reason"]);
@@ -26,15 +26,16 @@ function validEvent(event) {
   const pairs=new Set();
   for(const set of data.sets){
     if(!set||typeof set!=="object"||Array.isArray(set)||
-       Object.keys(set).some(k=>!["exerciseId","setIndex","reps","weight","unit","rir"].includes(k))||
+       Object.keys(set).some(k=>!["exerciseId","plannedExerciseId","setIndex","reps","weight","unit","rir"].includes(k))||
        typeof set.exerciseId!=="string"||set.exerciseId.length<1||set.exerciseId.length>100||
+       (set.plannedExerciseId!==undefined&&(typeof set.plannedExerciseId!=="string"||set.plannedExerciseId.length<1||set.plannedExerciseId.length>100))||
        !Number.isInteger(set.setIndex)||set.setIndex<1||set.setIndex>14||
        !Number.isInteger(set.reps)||set.reps<0||set.reps>120||
        typeof set.weight!=="number"||!Number.isFinite(set.weight)||set.weight<0||set.weight>1500||
        !["lb","kg"].includes(set.unit)||
        !(set.rir==null||(Number.isInteger(set.rir)&&set.rir>=0&&set.rir<=10)))
        bad("INVALID_QUEUE_SET");
-    const id=set.exerciseId+":"+set.setIndex;
+    const id=(set.plannedExerciseId||set.exerciseId)+":"+set.setIndex;
     if(pairs.has(id))bad("DUPLICATE_QUEUE_SET");
     pairs.add(id);
   }

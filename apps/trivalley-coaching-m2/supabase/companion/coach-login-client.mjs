@@ -1,3 +1,5 @@
+import {createMuscleBoard,mapping} from "./coach-heatmap.mjs";
+import {MUSCLES,MUSCLE_CATALOG,DEFAULT_TARGET} from "./heatmap.mjs";
 import {createWixMemberLogin,installWixCallbackObserver} from "./coach-login-wix.mjs";
 const OAUTH_CLIENT="d61ad4ca-bfe1-4792-b1d6-099567dd79d0";
 const CALLBACK="https://headless-lukuteamnwo-1strongtrainer-140e.wix-site-host.com/coach-login.html";
@@ -520,6 +522,7 @@ function concernFrom(comment){
   return match?match[1]:null;
 }
 async function refreshAttention(){
+  const session=token;
   const root=el("attentionList");
   root.replaceChildren(textNode("p","Reviewing private client activity...","small"));
   const roster=await apiGet("/v1/coach/clients");
@@ -533,9 +536,10 @@ async function refreshAttention(){
   const week=currentMonday();
   const results=await Promise.all(clients.map(async client=>{
     const id=encodeURIComponent(client.id);
-    const [progressResult,checkinResult]=await Promise.allSettled([
+    const [progressResult,checkinResult,heatmapResult]=await Promise.allSettled([
       apiGet("/v1/coach/clients/"+id+"/progress"),
-      apiGet("/v1/coach/clients/"+id+"/checkins")
+      apiGet("/v1/coach/clients/"+id+"/checkins"),
+      apiGet("/v1/coach/clients/"+id+"/heatmap")
     ]);
     const flags=[];
     if(progressResult.status==="fulfilled"){
@@ -559,8 +563,9 @@ async function refreshAttention(){
       const routinePending=pending.filter(item=>!item.requestReview&&Number(item.completionRating)>2&&!concernFrom(item.comment)).length;
       if(routinePending)flags.push({priority:"medium",text:routinePending+" routine check-in"+(routinePending===1?"":"s")+" awaiting review."});
     }else flags.push({priority:"medium",text:"Weekly check-ins could not be checked."});
-    return {client,flags,high:flags.filter(flag=>flag.priority==="high").length};
+    return {client,flags,high:flags.filter(flag=>flag.priority==="high").length,heat:heatmapResult.status==="fulfilled"?heatmapResult.value.heat:null};
   }));
+  if(token!==session||!session)return;
   results.sort((a,b)=>b.high-a.high||b.flags.length-a.flags.length);
   const urgent=results.reduce((sum,item)=>sum+item.high,0);
   const open=results.reduce((sum,item)=>sum+item.flags.length,0);
@@ -578,7 +583,18 @@ async function refreshAttention(){
       for(const flag of item.flags)list.append(textNode("li",flag.text));
       card.append(list);
     }
-    root.append(card);
+    const heatPanel=textNode("div",undefined,"mh-panel mh-coach-board");
+    heatPanel.append(textNode("h3","Muscle heatmap · 7 days"));
+    if(item.heat){
+      const neglected=MUSCLES.filter(m=>item.heat.muscles?.[m]?.weightedSets===0);
+      const below=MUSCLES.filter(m=>{const r=item.heat.muscles?.[m];return r&&r.weightedSets>0&&r.weightedSets<r.target;});
+      heatPanel.append(textNode("p",neglected.length?"No logged sets: "+neglected.join(", "):"Every mapped muscle has logged work.","mh-note"));
+      if(below.length)heatPanel.append(textNode("p","Below weighted-set target: "+below.join(", "),"mh-note"));
+      const detail=textNode("details"),summary=textNode("summary","View front and back"),boardRoot=textNode("div");
+      detail.append(summary,boardRoot);detail.addEventListener("toggle",()=>{if(detail.open&&!boardRoot.childElementCount)createMuscleBoard(boardRoot).update(item.heat)});
+      heatPanel.append(detail);
+    }else heatPanel.append(textNode("p","Heatmap unavailable; no inactivity inferred.","mh-note"));
+    card.append(heatPanel);root.append(card);
   }
 }
 el("refreshAttention").addEventListener("click",async()=>{
@@ -590,6 +606,55 @@ el("refreshAttention").addEventListener("click",async()=>{
 function rootAttentionError(){
   el("attentionList").replaceChildren(textNode("p","Needs Attention is temporarily unavailable. No coaching records were changed.","small"));
 }
+let heatConfig=null;
+function loadExerciseOptions(){
+  const sel=el("heatmapExercise"),query=el("heatmapExerciseSearch").value.trim().toLowerCase(),prior=sel.value;
+  sel.replaceChildren(textNode("option","Select an exercise"));sel.firstChild.value="";
+  const matches=Object.values(MUSCLE_CATALOG).filter(m=>!query||m.name.toLowerCase().includes(query)||m.id.includes(query));
+  for(const m of matches){const opt=textNode("option",m.id+" · "+m.name);opt.value=m.id;sel.append(opt);}
+  if(matches.some(x=>x.id===prior))sel.value=prior;
+  renderMappingEditor();
+}
+function renderMappingEditor(){
+  const id=el("heatmapExercise").value,root=el("heatmapMappingFields");root.replaceChildren();
+  const m=id&&heatConfig?mapping(id,heatConfig):null;
+  el("saveHeatmapMapping").disabled=!m;
+  el("heatmapMappingStatus").textContent=m?m.status+" · Primary 1.0 / secondary 0.4. Leave non-strength entries unselected.":"Choose an exercise.";
+  if(!m)return;
+  const grid=textNode("div",undefined,"mh-checkgrid");
+  for(const muscle of MUSCLES){
+    const label=textNode("label",muscle),select=textNode("select");
+    select.dataset.muscle=muscle;select.setAttribute("aria-label",muscle+" weight");
+    for(const [v,n] of [["","None"],["primary","Primary"],["secondary","Secondary"]]){const option=textNode("option",n);option.value=v;select.append(option);}
+    select.value=m.primary.includes(muscle)?"primary":m.secondary.includes(muscle)?"secondary":"";
+    label.append(select);grid.append(label);
+  }
+  root.append(grid);
+}
+el("loadHeatmapSettings").addEventListener("click",async()=>{
+  try{
+    const data=await apiGet("/v1/coach/heatmap-settings");heatConfig=data.config;
+    const root=el("heatmapTargets");root.replaceChildren();
+    for(const m of MUSCLES){const lab=textNode("label",m),input=textNode("input");input.type="number";input.min="1";input.max="100";input.step="1";input.value=heatConfig.targets[m]??DEFAULT_TARGET;input.dataset.muscle=m;input.setAttribute("aria-label",m+" weekly target");lab.append(input);root.append(lab);}
+    loadExerciseOptions();el("heatmapEditor").hidden=false;el("heatmapSettingsStatus").textContent="Private owner settings loaded.";
+  }catch{el("heatmapEditor").hidden=true;el("heatmapSettingsStatus").textContent="Owner-only heatmap settings unavailable."}
+});
+el("heatmapExerciseSearch").addEventListener("input",loadExerciseOptions);
+el("heatmapExercise").addEventListener("change",renderMappingEditor);
+el("saveHeatmapTargets").addEventListener("click",async()=>{
+  const inputs=[...el("heatmapTargets").querySelectorAll("input")];
+  if(inputs.some(x=>!x.value||!x.validity.valid)){el("heatmapSettingsStatus").textContent="Targets must be whole numbers from 1 to 100.";return}
+  const targets=Object.fromEntries(inputs.map(x=>[x.dataset.muscle,Number(x.value)]));
+  try{heatConfig=(await apiPost("/v1/coach/heatmap-settings",{targets})).config;el("heatmapSettingsStatus").textContent="Saved weekly targets. Heat recomputes from stored sets.";await refreshAttention();}
+  catch{el("heatmapSettingsStatus").textContent="Targets not saved."}
+});
+el("saveHeatmapMapping").addEventListener("click",async()=>{
+  const exerciseId=el("heatmapExercise").value,fields=[...el("heatmapMappingFields").querySelectorAll("select")];
+  const primary=fields.filter(x=>x.value==="primary").map(x=>x.dataset.muscle),secondary=fields.filter(x=>x.value==="secondary").map(x=>x.dataset.muscle);
+  if(!primary.length&&secondary.length){el("heatmapSettingsStatus").textContent="Secondary regions require a primary muscle.";return}
+  try{heatConfig=(await apiPost("/v1/coach/heatmap-settings",{exerciseId,primary,secondary})).config;renderMappingEditor();el("heatmapSettingsStatus").textContent="Saved coach-reviewed exercise mapping.";await refreshAttention();}
+  catch{el("heatmapSettingsStatus").textContent="Mapping not saved."}
+});
 function populatePublished(){
   const select=el("publishedProgram");
   select.replaceChildren();
@@ -883,7 +948,7 @@ el("reload").addEventListener("click",async()=>{
 });
 el("endSession").addEventListener("click",()=>{
   clearBackupDraft();
-  token=null;
+  token=null;heatConfig=null;el("heatmapEditor").hidden=true;el("heatmapTargets").replaceChildren();el("heatmapMappingFields").replaceChildren();el("heatmapExerciseSearch").value="";
   login.cancel();
   el("programList").replaceChildren();
   el("attentionList").replaceChildren(textNode("p","Sign in to review coaching activity.","small"));

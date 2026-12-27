@@ -1,6 +1,7 @@
 // TriValley Coaching: private, deny-by-default Wix-member staging API.
 // Runtime credentials are supplied by Supabase, never stored in Git or sent to clients.
 // Production rollout is gated by real Wix-member site binding + end-to-end acceptance.
+import {normalizeConfig,EMPTY_CONFIG} from "./heatmap.mjs";
 import postgres from "npm:postgres@3.4.3";
 import {CoachingService,InMemoryCoachingStore,CoachingError} from "./domain.mjs";
 import {makeWixMemberVerifier} from "./wix-verify.mjs";
@@ -85,6 +86,9 @@ function decodeSnapshot(json,members) {
   if(!Array.isArray(json.exerciseCatalog)||json.exerciseCatalog.length>5000)
     throw new Error("Bad exercise catalog");
   store.exerciseCatalog=new Set(json.exerciseCatalog);
+  store.heatmapConfig=normalizeConfig(json.heatmapConfig??EMPTY_CONFIG());
+  if(!Array.isArray(json.habitEntries??[])||(json.habitEntries??[]).length>20000)throw new Error("Bad habits snapshot");
+  store.habitEntries=new Map(json.habitEntries??[]);
   store.audit=[];
   for(const row of members){
     store.members.set(row.member_id,{
@@ -98,12 +102,17 @@ function encodeSnapshot(store) {
   const value={};
   for(const name of MAP_KEYS)value[name]=Array.from(store[name].entries());
   value.exerciseCatalog=Array.from(store.exerciseCatalog.values());
+  value.heatmapConfig=store.heatmapConfig;value.habitEntries=Array.from(store.habitEntries.entries());
   return JSON.stringify(value);
 }
 function dispatch(service,actor,method,path,body) {
   if(method==="GET") {
     if(path==="/v1/me")return {member:service.publicMember(actor)};
     if(path==="/v1/me/assignments")return {items:service.activeAssignments(actor)};
+    if(path==="/v1/me/heatmap")return service.heatmapFor(actor,actor.sub);
+    if(path==="/v1/coach/heatmap-settings"){requireCoachingOwner(actor);return service.getHeatmapSettings(actor);}
+    let heat=path.match(/^\/v1\/coach\/clients\/([^/]+)\/heatmap$/);
+    if(heat){service.requireCoach(actor);return service.heatmapFor(actor,decodeURIComponent(heat[1]));}
     if(path==="/v1/me/progress")return {progress:service.clientProgress(actor,actor.sub)};
     if(path==="/v1/me/export")return {data:service.clientExport(actor)};
     if(path==="/v1/me/deletion-requests")return {requests:service.ownDeletionRequests(actor)};
@@ -115,6 +124,8 @@ function dispatch(service,actor,method,path,body) {
     if(m)return {items:service.coachCheckins(actor,decodeURIComponent(m[1]))};
   }
   if(method==="POST") {
+    if(path==="/v1/me/habits")return service.saveHabits(actor,body);
+    if(path==="/v1/coach/heatmap-settings"){requireCoachingOwner(actor);return service.saveHeatmapSettings(actor,body);}
     if(path==="/v1/me/workouts")return service.logWorkout(actor,body);
     if(path==="/v1/me/checkins")return service.submitCheckin(actor,body);
     if(path==="/v1/me/deletion-requests")return service.requestDataDeletion(actor,body);
@@ -529,7 +540,7 @@ async function handle(req) {
         if(gates.length!==1)throw new CoachingError(503,"SERVICE_NOT_READY","Missing release controls");
         return {stage:"staging", ...gates[0], realClientMigration:false};
       }
-      const clientWrite=req.method==="POST"&&(path==="/v1/me/workouts"||path==="/v1/me/checkins");
+      const clientWrite=req.method==="POST"&&(path==="/v1/me/workouts"||path==="/v1/me/checkins"||path==="/v1/me/habits");
       if(clientWrite) {
         const gate=await tx.unsafe(
           "select workout_sync_enabled from coaching_private.release_controls where org_id=$1::uuid",
