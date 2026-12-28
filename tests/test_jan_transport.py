@@ -68,7 +68,7 @@ class Jan(BaseHTTPRequestHandler):
 
 
 class JanTransportTests(unittest.TestCase):
-    def invoke(self, fault=""):
+    def invoke(self, fault="", key=KEY, args=None):
         with tempfile.TemporaryDirectory() as folder, HTTPServer(("127.0.0.1", 0), Jan) as server:
             root = server.root = Path(folder)
             server.fault, server.posts, server.listings = fault, [], 0
@@ -94,16 +94,37 @@ class JanTransportTests(unittest.TestCase):
             worker.start()
             try:
                 result = subprocess.run(
-                    ["/bin/bash", "adapter", "--swarm", "summarize", "example-1"],
-                    env={"TMPDIR": folder, "JAN_LOCAL_API_KEY": KEY, "NODE": shutil.which("node")},
+                    ["/bin/bash", "adapter"] + (args or ["--swarm", "summarize", "example-1"]),
+                    env={"TMPDIR": folder, "JAN_LOCAL_API_KEY": key, "NODE": shutil.which("node")},
                     cwd=root, input=TEXT, text=True, capture_output=True, timeout=30)
             finally:
                 server.shutdown()
                 worker.join()
             self.assertFalse((root / "injected").exists())
             self.assertFalse(list(root.glob("nick-qwen.*")))
-            self.assertNotIn(KEY, result.stdout + result.stderr + json.dumps(server.posts))
+            self.assertNotIn(key, result.stdout + result.stderr + json.dumps(server.posts))
             return result, server.posts
+
+    def test_key_length_and_header_safety(self):
+        for key in ("a" * 513, "test\nheader", "tab\there"):
+            result, posts = self.invoke(key=key)
+            self.assertIn("Invalid local API key", result.stderr)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(posts)
+        result, posts = self.invoke(key="a" * 512)
+        self.assertIn("403", result.stderr)  # valid syntax made it to the simulated server
+        self.assertFalse(posts)
+
+    def test_permission_boundaries_and_diagnostic(self):
+        for args in (["--ask"], ["--swarm", "send", "id"], ["--swarm", "draft", "../id"],
+                     ["--swarm", "draft", "id", "--url"], ["--smoke", "untrusted"]):
+            result, posts = self.invoke(args=args)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(posts)
+        result, posts = self.invoke(args=["--diagnose"])
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("No model request", result.stdout)
+        self.assertFalse(posts)
 
     def test_verified_same_process_job_is_only_a_draft(self):
         result, posts = self.invoke()

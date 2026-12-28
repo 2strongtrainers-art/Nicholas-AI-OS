@@ -74,7 +74,8 @@ if [ -z "$key" ]; then
   IFS= read -r -s key </dev/tty || die 'Missing local key. Do not put it in chat.'
   printf '\n' >&2
 fi
-[[ "$key" =~ ^[[:graph:]]{1,512}$ ]] || die 'Invalid local API key.'
+# BSD regex bounds may stop at 255. Check length independently on Apple Bash.
+[[ "$key" =~ ^[[:graph:]]+$ ]] && [ "${#key}" -le 512 ] || die 'Invalid local API key.'
 printf 'Authorization: Bearer %s\n' "$key" > "$tmp/auth"
 unset key
 
