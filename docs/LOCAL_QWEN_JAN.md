@@ -21,7 +21,17 @@ Only the loopback address should listen. Stop immediately if it listens on other
 
 ## Call the registered adapter on the Mac
 
-Use a reviewed copy of this repository, or download just the adapter from the reviewed branch. Python 3.9+ is required; no pip dependencies. If Python is absent, check before installing anything. A Mac without Python can test the model in Jan itself, but cannot run this adapter until a trusted free Python runtime is installed.
+Use a reviewed copy of this repository, or download just the adapter from the reviewed branch. **Prefer the Mac-native adapter when Python is absent.** It relies on macOS system Bash, curl, lsof and JavaScript for Automation via osascript. No Xcode, Homebrew, Python, other runtime, or package install is required. Live JXA acceptance on the owner's Mac is pending; development tests use a mocked Foundation read.
+
+```sh
+/bin/bash scripts/jan_local_qwen_mac.sh --list-models
+/bin/bash scripts/jan_local_qwen_mac.sh --smoke
+printf '%s\n' 'Summarize this fictional task: prepare a two-sentence draft for review.' | /bin/bash scripts/jan_local_qwen_mac.sh --ask
+```
+
+The Mac-native script checks all reported listeners, permitting IPv4 and optional IPv6 loopback only, and requires an unauthenticated 401/403 response before requesting the key. It uses private temporary files, clears the key variable, rejects remote redirects and tool output, and deletes its temporary data on exit. If the listener is absent, check Jan in the foreground; if its host/port differs, restore the declared local configuration instead of opening it to the LAN.
+
+On machines with working Python 3.9+, the alternative adapter remains available with no pip dependencies.
 
 ```sh
 python3 --version
@@ -47,4 +57,4 @@ The adapter sends only bounded text to the fixed loopback endpoint, with no tool
 
 `BUILT` = code exists. `TESTED_LOCAL` = mocked HTTP contract tests ran in development, not on Mac. `VERIFIED_SCOPE` = real selected model responds to the synthetic acceptance checks on Mac. `END_TO_END` = the same task output is independently acknowledged by Chief/Phil. Default remains evaluation-only until those gates pass and the owner approves.
 
-Mocked check: `python3 -m unittest discover -s tests -p 'test_jan_local_qwen.py' -v`. No provider calls or credentials.
+Development checks: `python3 -m unittest discover -s tests -p 'test_jan_local_qwen.py' -v`, `bash -n scripts/jan_local_qwen_mac.sh`, and `node --test tests/test_jan_local_qwen_mac.mjs` (mocked Foundation/JSON logic; does not validate actual Apple JXA). No provider calls or credentials.

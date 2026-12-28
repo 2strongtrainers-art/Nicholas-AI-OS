@@ -102,7 +102,7 @@ The daytrade and risk policy files are the sole authoritative execution safeguar
 - Advanced/cinematic production -> OpenMontage `full_production`.
 - Current public research -> web; deep web/data research -> Exa; academic -> Sider Scholar; freshness/unknown-unknown support -> Acumen when useful.
 - Durable automation / scripts / versioned workflows -> GitHub.
-- Owner-requested local draft evaluation on a verified Mac -> [Jan Qwen3.5-9B](docs/LOCAL_QWEN_JAN.md) through `scripts/jan_local_qwen.py`. Evaluation-only; no unattended selection, hosted alias changes, external tools, or remote fallback. If Jan is stopped or unreachable, return to Chief for manual review.
+- Owner-requested local draft evaluation on a verified Mac -> [Jan Qwen3.5-9B](docs/LOCAL_QWEN_JAN.md) through `scripts/jan_local_qwen_mac.sh` or `scripts/jan_local_qwen.py`. Evaluation-only; no unattended selection, hosted alias changes, external tools, or remote fallback. If Jan is stopped or unreachable, return to Chief for manual review.
 
 ## Tool Intelligence safety
 Tool Intelligence is queried by capability or tool name, not primarily by Lucas Part number. Confirmed records may be suggested with their access restrictions and evidence provenance. Probable records remain in `probable-review.json`; pending evidence remains in `pending-evidence.json`. Neither queue is eligible for normal routing. Public website access is distinct from a structured API, MCP server, or CLI, and no structured interface may be inferred from a working website.

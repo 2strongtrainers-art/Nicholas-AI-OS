@@ -8,7 +8,7 @@ Verify one bounded local inference route through the existing Jan runtime on the
 
 ## Inputs
 
-Read `docs/LOCAL_QWEN_JAN.md`, `capabilities.yaml`, `WORKFLOW_ROUTER.md`, `scripts/jan_local_qwen.py`, and the existing swarm policy. Use only synthetic text. Confirm verified local 9B model, loopback binding, local authentication, disabled tools, and a working Python runtime. Do not request any key via an insecure channel.
+Read `docs/LOCAL_QWEN_JAN.md`, `capabilities.yaml`, `WORKFLOW_ROUTER.md`, `scripts/jan_local_qwen_mac.sh` (or `scripts/jan_local_qwen.py`), and the existing swarm policy. Use only synthetic text. Confirm verified local 9B model, loopback binding, local authentication, disabled tools, and a working Mac-native script or Python runtime. No Xcode installation is required for the Mac-native route. Do not request any key via an insecure channel.
 
 ## Constraints
 

@@ -7,6 +7,8 @@ on:
       - 'scripts/workflow_ops.py'
       - 'scripts/panel_health.py'
       - 'scripts/jan_local_qwen.py'
+      - 'scripts/jan_local_qwen_mac.sh'
+      - 'tests/test_jan_local_qwen_mac.mjs'
       - 'tests/test_jan_local_qwen.py'
       - 'tests/test_panel_health.py'
       - 'swarm/**'
@@ -22,6 +24,8 @@ on:
       - 'scripts/workflow_ops.py'
       - 'scripts/panel_health.py'
       - 'scripts/jan_local_qwen.py'
+      - 'scripts/jan_local_qwen_mac.sh'
+      - 'tests/test_jan_local_qwen_mac.mjs'
       - 'tests/test_jan_local_qwen.py'
       - 'tests/test_panel_health.py'
       - 'swarm/**'
@@ -61,6 +65,10 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_workflow_ops.py' -v
       - name: Test loopback Jan adapter with mocked HTTP only
         run: python3 -m unittest discover -s tests -p 'test_jan_local_qwen.py' -v
+      - name: Validate native Mac adapter syntax and JSON logic without model calls
+        run: |
+          bash -n scripts/jan_local_qwen_mac.sh
+          node --test tests/test_jan_local_qwen_mac.mjs
       - name: Test read-only panel reporting audit
         run: |
           python3 -m unittest discover -s tests -p 'test_panel_health.py' -v
