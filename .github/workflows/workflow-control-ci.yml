@@ -10,6 +10,9 @@ on:
       - 'scripts/jan_local_qwen_mac.sh'
       - 'tests/test_jan_local_qwen_mac.mjs'
       - 'tests/test_jan_local_qwen.py'
+      - 'tests/test_jan_transport.py'
+      - 'scripts/verify_jan_receipt.py'
+      - 'tests/test_verify_jan_receipt.py'
       - 'tests/test_panel_health.py'
       - 'swarm/**'
       - 'scripts/master_system.*'
@@ -27,6 +30,9 @@ on:
       - 'scripts/jan_local_qwen_mac.sh'
       - 'tests/test_jan_local_qwen_mac.mjs'
       - 'tests/test_jan_local_qwen.py'
+      - 'tests/test_jan_transport.py'
+      - 'scripts/verify_jan_receipt.py'
+      - 'tests/test_verify_jan_receipt.py'
       - 'tests/test_panel_health.py'
       - 'swarm/**'
       - 'scripts/master_system.*'
@@ -63,8 +69,11 @@ jobs:
         run: python3 -m pip install PyYAML==6.0.3
       - name: Verify evidence classification, API failures and policy regression cases
         run: python3 -m unittest discover -s tests -p 'test_workflow_ops.py' -v
-      - name: Test loopback Jan adapter with mocked HTTP only
-        run: python3 -m unittest discover -s tests -p 'test_jan_local_qwen.py' -v
+      - name: Test local-only Jan routing, simulated transport and receipt checks
+        run: |
+          python3 -m unittest discover -s tests -p 'test_jan_local_qwen.py' -v
+          python3 -m unittest discover -s tests -p 'test_jan_transport.py' -v
+          python3 -m unittest discover -s tests -p 'test_verify_jan_receipt.py' -v
       - name: Validate native Mac adapter syntax and JSON logic without model calls
         run: |
           bash -n scripts/jan_local_qwen_mac.sh

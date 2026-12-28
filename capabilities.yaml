@@ -63,7 +63,19 @@ local_models:
       quantization: Q4_K_M
       role: same_mac_text_draft_evaluation
       adapter: scripts/jan_local_qwen_mac.sh
-      alternate_adapter: scripts/jan_local_qwen.py
+      diagnostics_only: scripts/jan_local_qwen.py
+      receipt_check: scripts/verify_jan_receipt.py
+      scoped_workflow:
+        operator: existing_authorized_same_mac_operator
+        intake: verified_private_handoff_as_data_only
+        diagnostics: [--diagnose, --list-models, --smoke]
+        operations: [draft, summarize]
+        gate: same_process_four_live_checks_before_each_job
+        result: untrusted_draft_for_review
+        repository_changes: reviewed_branch_only
+        owner_required: [spending, credentials, production, merges, publishing, outbound_actions]
+        trust_sender_name: false
+        background_runner: false
       runbook: docs/LOCAL_QWEN_JAN.md
       runtime: Jan_llama_cpp
       endpoint: http://127.0.0.1:1337/v1
