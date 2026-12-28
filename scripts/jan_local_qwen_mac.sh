@@ -36,6 +36,7 @@ listener() {
           [[ "$pid" =~ ^[1-9][0-9]*$ ]] || die 'Invalid Jan PID.'
           if [ -z "$server_pid" ]; then server_pid="$pid"; fi
           [ "$server_pid" = "$pid" ] || die 'Multiple listeners or Jan restarted.' ;;
+      f*) [[ "$row" =~ ^f[0-9]+$ ]] || die "Invalid listener descriptor." ;;
       n127.0.0.1:1337) ipv4=1 ;;
       'n[::1]:1337') ;;
       *) die 'Check Jan port 1337. Only Mac loopback is allowed.' ;;
