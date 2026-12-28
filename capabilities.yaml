@@ -58,6 +58,19 @@ external_repositories:
 local_models:
   policy: evaluation_only_until_benchmarked_sandboxed_and_approved
   candidates:
+    - id: unsloth/Qwen3.5-9B-GGUF
+      source: huggingface
+      quantization: Q4_K_M
+      role: same_mac_text_draft_evaluation
+      adapter: scripts/jan_local_qwen.py
+      runbook: docs/LOCAL_QWEN_JAN.md
+      runtime: Jan_llama_cpp
+      endpoint: http://127.0.0.1:1337/v1
+      status: evaluation_only_live_mac_acceptance_pending
+      production_write_access: false
+      unrestricted_credentials: false
+      remote_fallback: false
+      tool_execution: false
     - id: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF
       source: huggingface
       role: isolated_local_research_inference
