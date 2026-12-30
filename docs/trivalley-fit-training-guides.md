@@ -59,28 +59,84 @@ This hub collects every guide, organized by town and by goal.
 - [Fitness Assessment in the Tri-Valley](fitness-assessment-tri-valley-ca.md)
 - [Personal Trainer Near Me: How to Choose](personal-trainer-near-me-tri-valley-ca.md)
 
-## Exercise, program, and nutrition guides
-
-- [How to Start Strength Training After 40](how-to-start-strength-training-after-40.md)
-- [Two-Day Full-Body Workout for Busy Adults](two-day-full-body-workout-busy-adults.md)
-- [Three-Day Strength Program for Beginners](three-day-strength-program-beginners.md)
-- [How Often Should You Work Out?](how-often-should-you-work-out.md)
-- [Deadlift Form Guide for Beginners](deadlift-form-guide-beginners.md)
-- [Squat Form Guide: Knee-Friendly Options](squat-form-guide-knee-friendly.md)
-- [Overhead Press: Shoulder-Friendly Alternatives](overhead-press-shoulder-friendly-alternatives.md)
-- [How Much Protein Do You Need to Build Muscle?](how-much-protein-do-you-need-build-muscle.md)
-- [How to Lose Weight Without Losing Muscle](how-to-lose-weight-without-losing-muscle.md)
-- [GLP-1 Medications and Keeping the Muscle](glp-1-keep-the-muscle-strength-training.md)
-- [Zone 2 Cardio Guide for the Tri-Valley](zone-2-cardio-guide-tri-valley.md)
-- [Sleep and Recovery for Training](sleep-and-recovery-for-training.md)
-- [Home Gym Equipment Guide for Small Spaces](home-gym-equipment-guide-small-space.md)
-- [Online Coaching vs Personal Trainer Apps](online-coaching-vs-personal-trainer-app.md)
-- [New Year Fitness Goals in the Tri-Valley](fitness-goals-new-year-tri-valley-ca.md)
-
 ## AI setup for small businesses
 
 - [Best AI Tools for Small Business Owners 2026](best-ai-tools-small-business-2026.md)
 - [AI Setup for Small Businesses: What It Costs in 2026](ai-setup-small-business-costs-2026.md)
+
+## Exercise and program guides
+
+- [How To Start Strength Training After 40](how-to-start-strength-training-after-40.md)
+- [Two Day Full Body Workout Busy Adults](two-day-full-body-workout-busy-adults.md)
+- [Three Day Strength Program Beginners](three-day-strength-program-beginners.md)
+- [How Much Protein Do You Need Build Muscle](how-much-protein-do-you-need-build-muscle.md)
+- [Zone 2 CArdio Guide Tri Valley](zone-2-cardio-guide-tri-valley.md)
+- [Deadlift Form Guide Beginners](deadlift-form-guide-beginners.md)
+- [Squat Form Guide Knee Friendly](squat-form-guide-knee-friendly.md)
+- [Overhead Press Shoulder Friendly Alternatives](overhead-press-shoulder-friendly-alternatives.md)
+- [How To Lose Weight Without Losing Muscle](how-to-lose-weight-without-losing-muscle.md)
+- [GLP-1 Keep The Muscle Strength Training](glp-1-keep-the-muscle-strength-training.md)
+- [Sleep And Recovery For Training](sleep-and-recovery-for-training.md)
+- [Home Gym Equipment Guide Small Space](home-gym-equipment-guide-small-space.md)
+- [Online Coaching Vs Personal Trainer App](online-coaching-vs-personal-trainer-app.md)
+- [How Often Should You Work Out](how-often-should-you-work-out.md)
+- [Fitness Goals New Year Tri Valley CA](fitness-goals-new-year-tri-valley-ca.md)
+- [Grip Strength Training Guide](grip-strength-training-guide.md)
+- [Hip Mobility Strength Guide](hip-mobility-strength-guide.md)
+- [Core Training Guide Busy Adults](core-training-guide-busy-adults.md)
+- [Walking For Fat Loss Guide](walking-for-fat-loss-guide.md)
+- [Creatine Basics General Guide](creatine-basics-general-guide.md)
+- [Meal Prep Basics Busy Professionals](meal-prep-basics-busy-professionals.md)
+- [Deload Week Training Guide](deload-week-training-guide.md)
+- [Progressive Overload Guide](progressive-overload-guide.md)
+
+## Comparisons and decisions
+
+- [Fitness Assessment Vs Free Gym Consultation](fitness-assessment-vs-free-gym-consultation.md)
+- [Gym Membership Vs Personal Training Cost](gym-membership-vs-personal-training-cost.md)
+- [How To Choose Online Fitness Coach](how-to-choose-online-fitness-coach.md)
+- [Online Coaching Vs Big Box Gym](online-coaching-vs-big-box-gym.md)
+- [Online Coaching Vs Group Fitness Classes](online-coaching-vs-group-fitness-classes.md)
+- [Online Coaching Vs In Home Personal Trainer](online-coaching-vs-in-home-personal-trainer.md)
+- [Online Coaching Vs Youtube Workouts](online-coaching-vs-youtube-workouts.md)
+- [Personal Trainer Vs Fitness App](personal-trainer-vs-fitness-app.md)
+- [Personal Trainer Vs Physical Therapist](personal-trainer-vs-physical-therapist.md)
+- [Private Coaching Vs Semi Private Training](private-coaching-vs-semi-private-training.md)
+- [Strength Coaching Vs Bootcamp Classes](strength-coaching-vs-bootcamp-classes.md)
+
+## Frequently asked questions
+
+- [Accountability Check Ins Coaching FAQ](accountability-check-ins-coaching-faq.md)
+- [Equipment Needed Online Coaching FAQ](equipment-needed-online-coaching-faq.md)
+- [Fitness Assessment What To Expect FAQ](fitness-assessment-what-to-expect-faq.md)
+- [Getting Started Personal Training FAQ](getting-started-personal-training-faq.md)
+- [Nutrition Coaching Scope FAQ](nutrition-coaching-scope-faq.md)
+- [Online Coaching How It Works FAQ](online-coaching-how-it-works-faq.md)
+- [Personal Training Pricing Packages FAQ](personal-training-pricing-packages-faq.md)
+- [Personal Training Scheduling FAQ](personal-training-scheduling-faq.md)
+- [Rescheduling Personal Training FAQ](rescheduling-personal-training-faq.md)
+- [Tracking Progress Fitness Coaching FAQ](tracking-progress-fitness-coaching-faq.md)
+- [Training Around Injuries FAQ](training-around-injuries-faq.md)
+
+## Seasonal training
+
+- [Back To School Fitness Parents Tri Valley CA](back-to-school-fitness-parents-tri-valley-ca.md)
+- [Golf Season Strength Prep Tri Valley CA](golf-season-strength-prep-tri-valley-ca.md)
+- [Holiday Fitness Maintenance Guide](holiday-fitness-maintenance-guide.md)
+- [January Gym Crowds Alternatives Tri Valley CA](january-gym-crowds-alternatives-tri-valley-ca.md)
+- [Spring Hiking Strength Mount Diablo](spring-hiking-strength-mount-diablo.md)
+- [Summer Strength Training Tri Valley CA](summer-strength-training-tri-valley-ca.md)
+
+## AI for fitness businesses
+
+- [AI Content System Small Gyms](ai-content-system-small-gyms.md)
+- [AI Follow Up Texts Personal Trainers](ai-follow-up-texts-personal-trainers.md)
+- [AI Lead Response Fitness Businesses](ai-lead-response-fitness-businesses.md)
+- [AI Setup Costs Fitness Businesses 2026](ai-setup-costs-fitness-businesses-2026.md)
+- [Chatgpt For Small Gyms Guide](chatgpt-for-small-gyms-guide.md)
+- [AI Booking Reminders Fitness Studios](ai-booking-reminders-fitness-studios.md)
+- [AI Client Check In Systems Trainers](ai-client-check-in-systems-trainers.md)
+- [AI Review Requests Local Gyms](ai-review-requests-local-gyms.md)
 
 Ready to start? Book the $297 assessment at https://trivalley.fit
 
