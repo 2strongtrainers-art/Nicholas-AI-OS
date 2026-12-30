@@ -59,6 +59,24 @@ This hub collects every guide, organized by town and by goal.
 - [Fitness Assessment in the Tri-Valley](fitness-assessment-tri-valley-ca.md)
 - [Personal Trainer Near Me: How to Choose](personal-trainer-near-me-tri-valley-ca.md)
 
+## Exercise, program, and nutrition guides
+
+- [How to Start Strength Training After 40](how-to-start-strength-training-after-40.md)
+- [Two-Day Full-Body Workout for Busy Adults](two-day-full-body-workout-busy-adults.md)
+- [Three-Day Strength Program for Beginners](three-day-strength-program-beginners.md)
+- [How Often Should You Work Out?](how-often-should-you-work-out.md)
+- [Deadlift Form Guide for Beginners](deadlift-form-guide-beginners.md)
+- [Squat Form Guide: Knee-Friendly Options](squat-form-guide-knee-friendly.md)
+- [Overhead Press: Shoulder-Friendly Alternatives](overhead-press-shoulder-friendly-alternatives.md)
+- [How Much Protein Do You Need to Build Muscle?](how-much-protein-do-you-need-build-muscle.md)
+- [How to Lose Weight Without Losing Muscle](how-to-lose-weight-without-losing-muscle.md)
+- [GLP-1 Medications and Keeping the Muscle](glp-1-keep-the-muscle-strength-training.md)
+- [Zone 2 Cardio Guide for the Tri-Valley](zone-2-cardio-guide-tri-valley.md)
+- [Sleep and Recovery for Training](sleep-and-recovery-for-training.md)
+- [Home Gym Equipment Guide for Small Spaces](home-gym-equipment-guide-small-space.md)
+- [Online Coaching vs Personal Trainer Apps](online-coaching-vs-personal-trainer-app.md)
+- [New Year Fitness Goals in the Tri-Valley](fitness-goals-new-year-tri-valley-ca.md)
+
 ## AI setup for small businesses
 
 - [Best AI Tools for Small Business Owners 2026](best-ai-tools-small-business-2026.md)
