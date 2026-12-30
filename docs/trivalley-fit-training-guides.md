@@ -138,6 +138,65 @@ This hub collects every guide, organized by town and by goal.
 - [AI Client Check In Systems Trainers](ai-client-check-in-systems-trainers.md)
 - [AI Review Requests Local Gyms](ai-review-requests-local-gyms.md)
 
+## Exercise library
+
+- [Bench Press Form Guide](bench-press-form-guide.md)
+- [Bent Over Row Guide](bent-over-row-guide.md)
+- [Bird Dog Exercise Guide](bird-dog-exercise-guide.md)
+- [Box Step Up Guide](box-step-up-guide.md)
+- [Bulgarian Split Squat Guide](bulgarian-split-squat-guide.md)
+- [Cable Row Guide](cable-row-guide.md)
+- [Calf Raise Guide](calf-raise-guide.md)
+- [Dead Bug Exercise Guide](dead-bug-exercise-guide.md)
+- [Face Pull Guide](face-pull-guide.md)
+- [Farmers Carry Guide](farmers-carry-guide.md)
+- [Goblet Squat Guide](goblet-squat-guide.md)
+- [Hamstring Curl Guide](hamstring-curl-guide.md)
+- [Hip Thrust Guide](hip-thrust-guide.md)
+- [Kettlebell Swing Form Safety Guide](kettlebell-swing-form-safety-guide.md)
+- [Landmine Press Guide](landmine-press-guide.md)
+- [Lat Pulldown Guide](lat-pulldown-guide.md)
+- [Leg Press Guide](leg-press-guide.md)
+- [Overhead Carry Guide](overhead-carry-guide.md)
+- [Plank Variations Guide](plank-variations-guide.md)
+- [Pull Up Progression Guide](pull-up-progression-guide.md)
+- [Push Up Progression Guide](push-up-progression-guide.md)
+- [Romanian Deadlift Guide](romanian-deadlift-guide.md)
+- [Sled Push Guide](sled-push-guide.md)
+- [Trap Bar Deadlift Guide](trap-bar-deadlift-guide.md)
+- [Turkish Get Up Guide](turkish-get-up-guide.md)
+
+## Nutrition and habits
+
+- [Alcohol And Training Guide](alcohol-and-training-guide.md)
+- [Caffeine Timing Guide](caffeine-timing-guide.md)
+- [Calorie Deficit Basics Guide](calorie-deficit-basics-guide.md)
+- [Eating Out Without Derailing Guide](eating-out-without-derailing-guide.md)
+- [Fiber Basics Guide](fiber-basics-guide.md)
+- [Food Tracking Pros And Cons](food-tracking-pros-and-cons.md)
+- [Grocery List Basics Guide](grocery-list-basics-guide.md)
+- [Hydration For Training Guide](hydration-for-training-guide.md)
+- [Maintenance Calories Guide](maintenance-calories-guide.md)
+- [Meal Timing Basics Guide](meal-timing-basics-guide.md)
+- [Protein At Breakfast Guide](protein-at-breakfast-guide.md)
+- [Snacking Strategy Guide](snacking-strategy-guide.md)
+- [Supplements Basics General Guide](supplements-basics-general-guide.md)
+- [Travel Nutrition Guide](travel-nutrition-guide.md)
+- [Weekend Eating Strategy Guide](weekend-eating-strategy-guide.md)
+
+## Four-week program templates
+
+- [Four Week Beginner Full Body Program](four-week-beginner-full-body-program.md)
+- [Four Week Busy Professional Two Day Program](four-week-busy-professional-two-day-program.md)
+- [Four Week Dumbbell Only Program](four-week-dumbbell-only-program.md)
+- [Four Week Fat Loss Strength Program](four-week-fat-loss-strength-program.md)
+- [Four Week Golf Strength Program](four-week-golf-strength-program.md)
+- [Four Week Home Gym Program](four-week-home-gym-program.md)
+- [Four Week Muscle Building Upper Lower Program](four-week-muscle-building-upper-lower-program.md)
+- [Four Week Over 40 Strength Program](four-week-over-40-strength-program.md)
+- [Four Week Returning After Break Program](four-week-returning-after-break-program.md)
+- [Four Week Walking And Strength Program](four-week-walking-and-strength-program.md)
+
 Ready to start? Book the $297 assessment at https://trivalley.fit
 
 — Nick Kaplan, TriValley.fit
