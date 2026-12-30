@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://2strongtrainers-art.github.io/Nicholas-AI-OS/sitemap.xml
